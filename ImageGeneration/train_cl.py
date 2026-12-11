@@ -23,6 +23,7 @@ import os
 
 from models import DiT_models
 from diffusion import create_diffusion
+from figure5 import VAE_REVISION
 from diffusers.models import AutoencoderKL
 
 # my
@@ -310,7 +311,11 @@ def main(args):
 
     # load checkpoint if provided:
     if args.ckpt_path is not None:
-        checkpoint = torch.load(args.ckpt_path, map_location=lambda storage, loc: storage.cuda(rank))
+        checkpoint = torch.load(
+            args.ckpt_path,
+            map_location=lambda storage, loc: storage.cuda(rank),
+            weights_only=False,
+        )
         model.load_state_dict(checkpoint["model"])
 
         logger.info(f"Loaded checkpoint from {args.ckpt_path}")
@@ -334,13 +339,17 @@ def main(args):
     model = DDP(model.to(device), device_ids=[rank], find_unused_parameters=False)
     diffusion = create_diffusion(timestep_respacing="")  # default: 1000 steps, linear noise schedule
 
-    vae = AutoencoderKL.from_pretrained(f"stabilityai/sd-vae-ft-{args.vae}").to(device)
+    vae = AutoencoderKL.from_pretrained(
+        f"stabilityai/sd-vae-ft-{args.vae}",
+        revision=VAE_REVISION if args.vae == "ema" else None,
+    ).to(device)
     # load_path = "local_vae/"
     # vae = AutoencoderKL.from_pretrained(load_path).to(device)
 
     logger.info(f"DiT Parameters: {sum(p.numel() for p in model.parameters()):,}")
 
-    opt = torch.optim.AdamW(model.parameters(), lr=1e-4, weight_decay=0)        
+    logger.info(f"Trainable parameters: {sum(p.numel() for p in model.parameters() if p.requires_grad):,}")
+    opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0)
 
 
     if args.ckpt_lora_path is not None:
@@ -364,6 +373,27 @@ def main(args):
                     param.data.copy_(lora_params[name])
             logger.info(f"Loaded single LoRA parameters from {args.ckpt_lora_path}")
         
+        dist.barrier()
+
+    if args.resume_lora_path is not None:
+        resume_checkpoint = torch.load(
+            args.resume_lora_path,
+            map_location=lambda storage, loc: storage.cuda(rank),
+        )
+        resume_params = resume_checkpoint["lora_params"]
+        matched_params = 0
+        for name, param in model.named_parameters():
+            if name in resume_params:
+                param.data.copy_(resume_params[name])
+                matched_params += 1
+        if matched_params != len(resume_params):
+            raise RuntimeError(
+                f"Only matched {matched_params}/{len(resume_params)} resumed LoRA tensors."
+            )
+        logger.info(
+            f"Resumed {matched_params} LoRA tensors from {args.resume_lora_path} "
+            f"at step {args.resume_step}"
+        )
         dist.barrier()
 
     # Setup data:
@@ -411,7 +441,7 @@ def main(args):
     ema.eval()  # EMA model should always be in eval mode
 
     # Variables for monitoring/logging purposes:
-    train_steps = 0
+    train_steps = args.resume_step
     log_steps = 0
     running_loss = 0
     start_time = time()
@@ -424,7 +454,8 @@ def main(args):
         logger.info(f"Machine Unlearning type: {mu_type}, classes: {mu_classes}")
 
     logger.info(f"Training for {args.epochs} epochs...")
-    for epoch in range(args.epochs):
+    start_epoch = args.resume_step // len(loader)
+    for epoch in range(start_epoch, args.epochs):
         sampler.set_epoch(epoch)
         logger.info(f"Beginning epoch {epoch}...")
         for x, y in loader:
@@ -471,7 +502,8 @@ def main(args):
 
             
             # Save DiT checkpoint:
-            if train_steps % args.ckpt_every == 0 and train_steps > 0:
+            reached_limit = train_steps == args.max_steps
+            if reached_limit or train_steps % args.ckpt_every == 0:
                 if rank == 0:
                     if args.lora:
                         # get LoRA parameters
@@ -492,7 +524,16 @@ def main(args):
                         checkpoint_path = f"{checkpoint_dir}/{train_steps:07d}.pt"
                         torch.save(checkpoint, checkpoint_path)
                         logger.info(f"Saved checkpoint to {checkpoint_path}")
+                    if args.keep_last_checkpoints > 0:
+                        saved_paths = sorted(glob(f"{checkpoint_dir}/[0-9]*.pt"))
+                        for old_path in saved_paths[:-args.keep_last_checkpoints]:
+                            os.remove(old_path)
+                            logger.info(f"Removed old checkpoint: {old_path}")
                 dist.barrier()
+            if reached_limit:
+                break
+        if train_steps == args.max_steps:
+            break
 
     model.eval()  # important! This disables randomized embedding dropout
     # do any sampling/FID calculation/etc. with ema (or model) in eval mode ...
@@ -509,6 +550,7 @@ if __name__ == "__main__":
     parser.add_argument("--model", type=str, choices=list(DiT_models.keys()), default="DiT-XL/2")
     parser.add_argument("--image-size", type=int, choices=[128, 256, 512], default=256)
     parser.add_argument("--num-classes", type=int, default=1000)
+    parser.add_argument("--max-steps", type=int, help="Save and stop at this optimizer step")
     parser.add_argument("--epochs", type=int, default=1400)
     parser.add_argument("--global-batch-size", type=int, default=256)
     parser.add_argument("--lr", type=float, default=1e-4)
@@ -518,8 +560,12 @@ if __name__ == "__main__":
     parser.add_argument("--log-every", type=int, default=100)
     parser.add_argument("--ckpt-every", type=int, default=50_000)
 
+    parser.add_argument("--keep-last-checkpoints", type=int, default=0,
+                        help="Keep only the latest N checkpoints in this run; 0 keeps all")
     parser.add_argument("--ckpt-path", type=str, default=None)
     parser.add_argument("--ckpt-lora-path", type=str, default=None)
+    parser.add_argument("--resume-lora-path", type=str, default=None)
+    parser.add_argument("--resume-step", type=int, default=0)
     parser.add_argument("--subfolders", type=str, nargs='+', default=None,
                     help="A list of subfolder names")
     parser.add_argument("--test", action='store_true', default=False)
@@ -548,6 +594,8 @@ if __name__ == "__main__":
     parser.add_argument("--fc-only", action='store_true', default=False)
 
     args = parser.parse_args()
+    if args.max_steps is not None and args.max_steps <= args.resume_step:
+        parser.error("--max-steps must exceed --resume-step")
 
     assert not (args.cl and args.ul), "Cannot use CL and UL at the same time."
     main(args)

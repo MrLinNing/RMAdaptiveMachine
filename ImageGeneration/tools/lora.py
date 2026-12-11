@@ -126,7 +126,7 @@ def update_model(model: nn.Module, rank: int = 4, alpha: float = 4.0, device: st
             setattr(model, name, LoRALinear(module, rank, alpha)) # replace it with a LoRALinear layer
             print(f"Replaced {name} with LoRALinear layer.")
         else: # otherwise
-            update_model(module, rank, alpha) # recursively call the function on the module
+            update_model(module, rank, alpha, device)
 
         # move the model to the device
         model.to(device)
@@ -178,3 +178,19 @@ def update_model_selective(model: nn.Module, rank: int = 4, alpha: float = 4.0, 
         if isinstance(module, LoRALinear):
             module.A.weight.requires_grad = True
             module.B.weight.requires_grad = True
+
+
+def merge_lora_weights(model, saved, scaling):
+    """Merge exactly one complete adapter into the wrapped base weights."""
+    import torch
+    expected = {f'{name}.{part}.weight' for name, module in model.named_modules()
+                if isinstance(module, LoRALinear) for part in ('A', 'B')}
+    if expected != set(saved):
+        raise ValueError(f'Task 2 adapter key mismatch: {expected.symmetric_difference(saved)}')
+    with torch.no_grad():
+        for name, module in model.named_modules():
+            if isinstance(module, LoRALinear):
+                a, b = saved[f'{name}.A.weight'], saved[f'{name}.B.weight']
+                if a.shape != module.A.weight.shape or b.shape != module.B.weight.shape:
+                    raise ValueError(f'Task 2 adapter shape mismatch: {name}')
+                module.pretrained.weight.add_((b @ a).to(module.pretrained.weight) * scaling)

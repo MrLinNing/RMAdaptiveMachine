@@ -1,0 +1,13 @@
+stage,style,lpips,class_count,generated_count
+full_finetune,Abstractionism,0.6235140363375345,3,3
+lora,Abstractionism,0.6026838819185892,3,3
+full_finetune,Cartoon,0.6290036042531332,3,3
+lora,Cartoon,0.6191356182098389,3,3
+full_finetune,Dadaism,0.12604296207427979,3,3
+lora,Dadaism,0.07218434164921443,3,3
+full_finetune,Expressionism,0.09118380894263585,3,3
+lora,Expressionism,0.07586309562126796,3,3
+full_finetune,Impressionism,0.6806862155596415,3,3
+lora,Impressionism,0.7002721230189005,3,3
+full_finetune,Monet,0.718937893708547,3,3
+lora,Monet,0.6202480792999268,3,3

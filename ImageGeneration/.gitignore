@@ -1,0 +1,5 @@
+__pycache__/
+outputs/
+dataset/
+weights/dit_backbone.pt
+weights/learn_noisy_backbone.pt

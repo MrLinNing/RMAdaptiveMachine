@@ -1,0 +1,13 @@
+stage,style,lpips,class_count,generated_count
+noisy,Abstractionism,0.14867127190033594,3,3
+recovered,Abstractionism,0.13176260640223822,3,3
+noisy,Cartoon,0.2845028763016065,3,3
+recovered,Cartoon,0.0873803620537122,3,3
+noisy,Dadaism,0.11422899862130483,3,3
+recovered,Dadaism,0.09984500706195831,3,3
+noisy,Expressionism,0.10074057181676228,3,3
+recovered,Expressionism,0.1026219055056572,3,3
+noisy,Impressionism,0.6618938644727071,3,3
+recovered,Impressionism,0.6651232441266378,3,3
+noisy,Monet,0.5821901162465414,3,3
+recovered,Monet,0.5828143159548441,3,3

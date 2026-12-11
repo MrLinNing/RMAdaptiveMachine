@@ -1,0 +1,32 @@
+{
+  "dit_backbone.pt": {
+    "original_path": "model/task1/002-DiT-B-2/checkpoints/0230000.pt",
+    "sha256": "a4afe87deab5f9bd81794a38ae689e9db8e17a17cfed181b02a1d3185faa4077",
+    "bytes": 1627497421,
+    "included": false
+  },
+  "learn_noisy_backbone.pt": {
+    "original_path": "model/task1_rram_lora_std0p5_r4_20260926_gpu3/noisy_base.pt",
+    "sha256": "7ce556daa2abbc60792df35be5244289479a3709172f84188364923dd2facb53",
+    "bytes": 406963581,
+    "included": false
+  },
+  "learn_adapter.pt": {
+    "original_path": "model/task1_rram_lora_std0p5_r4_20260926_gpu3/lora_best.pt",
+    "sha256": "63d9d367c643c22aa0210290e7cde9de9d301c739dc6b05d6b1ad8840e3db3ae",
+    "bytes": 1490495,
+    "included": true
+  },
+  "unlearn_adapter.pt": {
+    "original_path": "model/task2/001-DiT-B-2/checkpoints/0300000.pt",
+    "sha256": "9ce09cee36e60dc2db03e678da3b33b1fbd32f4f26700e03f8ca1e57dabbabd5",
+    "bytes": 1489427,
+    "included": true
+  },
+  "continual_learn_adapter.pt": {
+    "original_path": "model/task3_from_task2_0300000_ckpt100000/001-DiT-B-2/checkpoints/1100000.pt",
+    "sha256": "a0efba8341bba12d95d69e38e9a7f8735ec3e00c418118d9b15b91b5ec2639c9",
+    "bytes": 1489427,
+    "included": true
+  }
+}
