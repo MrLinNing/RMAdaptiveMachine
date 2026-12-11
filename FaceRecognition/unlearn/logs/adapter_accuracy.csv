@@ -1,0 +1,6 @@
+stage,face_id,correct,total,accuracy
+unlearn,0,60,60,1.0
+unlearn,1,56,60,0.9333333333333333
+unlearn,2,0,60,0.0
+unlearn,3,59,60,0.9833333333333333
+unlearn,4,60,60,1.0

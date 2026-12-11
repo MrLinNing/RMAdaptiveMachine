@@ -1,0 +1,7 @@
+stage,face_id,correct,total,accuracy
+continual,0,57,60,0.95
+continual,1,59,60,0.9833333333333333
+continual,2,0,60,0.0
+continual,3,58,60,0.9666666666666667
+continual,4,57,60,0.95
+continual,5,58,60,0.9666666666666667

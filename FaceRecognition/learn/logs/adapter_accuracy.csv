@@ -1,0 +1,6 @@
+stage,face_id,correct,total,accuracy
+learn_rram_lora,0,60,60,1.0
+learn_rram_lora,1,58,60,0.9666666666666667
+learn_rram_lora,2,59,60,0.9833333333333333
+learn_rram_lora,3,58,60,0.9666666666666667
+learn_rram_lora,4,57,60,0.95

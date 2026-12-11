@@ -45,3 +45,21 @@ python -m common.evaluate_baseline_write_noise --stage continual --checkpoint co
 ```
 
 The Learn evaluator uses the fixed replacement weights. The two write-noise commands reproduce the archived CSVs on CPU with the pinned dependencies. To select CPU on a CUDA host, prefix the commands with `CUDA_VISIBLE_DEVICES=""`. CUDA uses a different random stream. The [Fig. 3g plotting script](common/reported_figure/plot_accuracy.py) redraws all bars from the [archived figure values](common/reported_figure/accuracy_data.csv).
+
+## Reproduce the Fig. 3g RM-DLoRA accuracy
+
+Evaluate the saved adapters on CPU from `FaceRecognition`:
+
+```bash
+python -m common.evaluate_accuracy --stage learn_rram_lora --output outputs/learn_adapter_accuracy.csv
+python -m common.evaluate_accuracy --stage unlearn --output outputs/unlearn_adapter_accuracy.csv
+python -m common.evaluate_accuracy --stage continual --output outputs/continual_learn_adapter_accuracy.csv
+```
+
+| Stage | Checkpoint evaluation | Training log |
+| --- | --- | --- |
+| Learn | [Accuracy CSV](learn/logs/adapter_accuracy.csv) | [Original run](learn/logs/adapter.log) |
+| Unlearn | [Accuracy CSV](unlearn/logs/adapter_accuracy.csv) | [Original run](unlearn/logs/adapter.log) · [Rerun](unlearn/logs/adapter_rerun.log) |
+| Continual Learn | [Accuracy CSV](continual_learn/logs/adapter_accuracy.csv) | [Original run](continual_learn/logs/adapter.log) |
+
+These CSVs record CPU inference with the saved weights, including the correct prediction count and total validation views per identity. The Learn checkpoint includes the conductance-derived backbone weights and the compensation adapter. The Continual Learn evaluator activates both the Unlearn and Continual Learn branches. The resulting accuracy fractions reproduce all 16 evaluated RM-DLoRA bar values in Fig. 3g after truncation to two decimal places.
