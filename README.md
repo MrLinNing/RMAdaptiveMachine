@@ -1,14 +1,17 @@
 # Parameter Efficient Machine Unlearning on Hybrid Resistive Memory based Compute-in-Memory Accelerators
-Resistive memory compute-in-memory accelerators provide energy efficient analogue matrix vector multiplication for neural network inference, but frequent reprogramming of analogue weights remains costly because of device variability and iterative write and verify operations. This limitation hinders their use in edge model adaptation, including approximate machine unlearning and continual learning, where model parameters may need to be updated repeatedly in response to data deletion requests or newly arriving tasks. Here we present a co-design approach across hardware and software that maps frozen pretrained weights to analogue resistive memory arrays while placing trainable low rank adaptation branches in SRAM connected digital compute. By using LoRA style parameter efficient updates, the proposed scheme confines adaptation to a small set of digital parameters and avoids repeated reprogramming of the analogue backbone. 
-To our knowledge, this represents an experimental demonstration of approximate machine unlearning on a fabricated resistive memory compute-in-memory accelerator. We validate the approach on a fabricated 180 nm 128x128 1T1R resistive-memory macro using face recognition, speaker authentication and stylized image generation workloads. Compared with a baseline that updates analogue weights, the proposed mapping reduces analogue training/update cost by up to 148x, on-chip deployment overhead by up to 388x, and inference energy by up to 48x, while maintaining competitive task performance. These results show that hybrid analogue–digital LoRA mapping can enable efficient post-deployment adaptation on RM-CIM hardware, although formal machine-unlearning guarantees and large-scale system integration remain open challenges.
+
+Resistive memory compute-in-memory (RM-CIM) accelerators deliver energy-efficient inference, yet stochastic write-and-verify programming makes post-deployment updates costly. Here, we introduce a hybrid analogue–digital architecture that decouples static inference from dynamic adaptation by freezing pretrained weights in resistive memory (RM) arrays while storing trainable low-rank adaptation (LoRA) parameters in static random-access memory (SRAM). Across all workloads, digital LoRA branches first compensate for programming noise in the RM arrays and subsequently support approximate machine unlearning and continual learning without reprogramming the analogue backbone.
+
+We demonstrate face recognition on a fabricated 180-nm RM-CIM chip. For speaker authentication and stylized image generation, we evaluate task performance and use architecture-level modeling to estimate inference energy. Relative to full-parameter RM updates, our approach reduces parameter-update operations by up to 99.64% and estimated deployment write energy by up to 99.996%, with up to 99.4% lower estimated inference energy than a GPU reference—reconciling nonvolatile in-memory computing with agile edge adaptation.
 
 ![framework](Figs/figure1.png)
 
 
-## Tasks Demo
-- 🧑‍🤝‍🧑 Face Recognition 
-- 🗣️  Speaker Authentication
-- 🖼️  Image Generation
+## Task guides
+
+- [Face recognition](FaceRecognition/README.md)
+- [Speaker authentication](SpeakerAuthentication/README.md)
+- [Stylized image generation](ImageGeneration/readme.md)
 
 ### LICENSE
 MIT License
