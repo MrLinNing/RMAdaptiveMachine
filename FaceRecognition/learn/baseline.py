@@ -6,11 +6,11 @@ import torch
 from torch import nn
 import torch.nn.functional as F
 import numpy as np
-from utils import train
+from common.utils import train
 import argparse
 import os
 from torchvision import transforms
-from model_mixer import MLP_Mixer
+from common.model_mixer import MLP_Mixer
 from sklearn.model_selection import train_test_split
 
 from torchinfo import summary

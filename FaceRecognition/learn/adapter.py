@@ -6,16 +6,16 @@ import torch
 from torch import nn
 import torch.nn.functional as F
 import numpy as np
-from utils import train
+from common.utils import train
 import argparse
 import os
 from torchvision import transforms
-from model_mixer import MLP_Mixer
+from common.model_mixer import MLP_Mixer
 from sklearn.model_selection import train_test_split
 from tqdm import tqdm
-from lora_utils_multi import get_updated_model,print_params,LoRALinear_Attention
+from common.lora_utils_multi import get_updated_model,print_params,LoRALinear_Attention
 
-from model_mixer import TokenMixingMLP, ChannelMixingMLP, OutputMLP
+from common.model_mixer import TokenMixingMLP, ChannelMixingMLP, OutputMLP
 from torchinfo import summary
 import pandas as pd
 
@@ -168,7 +168,7 @@ model = MLP_Mixer(
         n_image_channel=1
         ).to(device)
 
-model_path = "./checkpoint/model_mixer.pth"
+model_path = "./common/checkpoint/model_mixer.pth"
 
 model.load_state_dict(torch.load(model_path, map_location=device))
 model = model.to(device)
@@ -184,16 +184,16 @@ print("✅ 模型加载完成")
 # 2. 定义权重文件路径
 # ======================
 csv_paths = [
-    "./RRAM_weights_learn/processed_add_(final-results)-PerPatchMLP.mlp.weight.csv",
-    "./RRAM_weights_learn/processed_add_(final-results)-MixerStack.0.0.mlp1.weight.csv",
-    "./RRAM_weights_learn/processed_add_(final-results)-MixerStack.0.0.mlp2.weight.csv",
-    "./RRAM_weights_learn/processed_add_(final-results)-MixerStack.0.1.mlp3.weight.csv",
-    "./RRAM_weights_learn/processed_add_(final-results)-MixerStack.0.1.mlp4.weight.csv",
-    "./RRAM_weights_learn/processed_add_(final-results)-MixerStack.1.0.mlp1.weight.csv",
-    "./RRAM_weights_learn/processed_add_(final-results)-MixerStack.1.0.mlp2.weight.csv",
-    "./RRAM_weights_learn/processed_add_(final-results)-MixerStack.1.1.mlp3.weight.csv",
-    "./RRAM_weights_learn/processed_add_(final-results)-MixerStack.1.1.mlp4.weight.csv",
-    "./RRAM_weights_learn/processed_add_(final-results)-OutputMLP.out_mlp.weight.csv"
+    "./learn/conductances/processed_add_(final-results)-PerPatchMLP.mlp.weight.csv",
+    "./learn/conductances/processed_add_(final-results)-MixerStack.0.0.mlp1.weight.csv",
+    "./learn/conductances/processed_add_(final-results)-MixerStack.0.0.mlp2.weight.csv",
+    "./learn/conductances/processed_add_(final-results)-MixerStack.0.1.mlp3.weight.csv",
+    "./learn/conductances/processed_add_(final-results)-MixerStack.0.1.mlp4.weight.csv",
+    "./learn/conductances/processed_add_(final-results)-MixerStack.1.0.mlp1.weight.csv",
+    "./learn/conductances/processed_add_(final-results)-MixerStack.1.0.mlp2.weight.csv",
+    "./learn/conductances/processed_add_(final-results)-MixerStack.1.1.mlp3.weight.csv",
+    "./learn/conductances/processed_add_(final-results)-MixerStack.1.1.mlp4.weight.csv",
+    "./learn/conductances/processed_add_(final-results)-OutputMLP.out_mlp.weight.csv"
 ]
 # 获取模型权重层名称
 weight_layers = []

@@ -1,7 +1,6 @@
 import argparse
 import json
 from pathlib import Path
-import sys
 
 import numpy as np
 import pandas as pd
@@ -11,10 +10,8 @@ from sklearn.datasets import fetch_olivetti_faces
 from sklearn.model_selection import train_test_split
 from torchvision import transforms
 
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT))
 
-from model_mixer import MLP_Mixer
+from common.model_mixer import MLP_Mixer
 
 
 def parse_args():

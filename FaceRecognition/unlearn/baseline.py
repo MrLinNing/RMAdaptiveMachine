@@ -4,14 +4,14 @@ import torch
 from torch import nn
 import torch.nn.functional as F
 import numpy as np
-from model_mixer import MLP_Mixer,MLP_Mixer
-from utils import train_from_scratch
+from common.model_mixer import MLP_Mixer,MLP_Mixer
+from common.utils import train_from_scratch
 from sklearn.datasets import fetch_olivetti_faces
 from sklearn.model_selection import StratifiedKFold
 from torchvision import transforms
-from lora_utils import print_params,get_updated_model
+from common.lora_utils import print_params,get_updated_model
 from sklearn.model_selection import train_test_split
-from model_mixer import TokenMixingMLP, ChannelMixingMLP, OutputMLP
+from common.model_mixer import TokenMixingMLP, ChannelMixingMLP, OutputMLP
 
 import argparse
 
@@ -197,7 +197,7 @@ model = MLP_Mixer(
     patch_size  = 4,  # 2         4           4
     n_image_channel=1 # 1
     ).to(device)
-# best_model_state = torch.load("./checkpoint/model_mixer.pth")
+# best_model_state = torch.load("./common/checkpoint/model_mixer.pth")
 # model.load_state_dict(best_model_state)
 
 

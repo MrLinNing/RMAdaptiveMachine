@@ -6,13 +6,13 @@ import math
 mpl.rcParams['pdf.fonttype'] = 42
 mpl.rcParams['ps.fonttype'] = 42
 
-from model_mixer import TokenMixingMLP, ChannelMixingMLP, OutputMLP
+from common.model_mixer import TokenMixingMLP, ChannelMixingMLP, OutputMLP
 
 
 def freeze_parameters(model: nn.Module):
     """
     Freeze all parameters in the model.
-    
+
     Args:
         model: The model to freeze the parameters of.
     """
@@ -22,7 +22,7 @@ def freeze_parameters(model: nn.Module):
 def unfreeze_parameters(model: nn.Module):
     """
     Unfreeze all parameters in the model.
-    
+
     Args:
         model: The model to unfreeze the parameters of.
     """
@@ -32,7 +32,7 @@ def unfreeze_parameters(model: nn.Module):
 def print_params(model: nn.Module):
     """
     Print the number of trainable and untrainable parameters in the model.
-    
+
     Args:
         model: The model to print the parameters of.
     """
@@ -70,11 +70,11 @@ class LoRALinear_Attention(nn.Module):
         self.in_dim = module.in_features
         self.out_dim = module.out_features
         self.mode = mode  # Store the mode ("attention" or "add")
-        
+
         # Validate mode
         if self.mode not in ["attention", "add"]:
             raise ValueError("Mode must be 'attention' or 'add'")
-        
+
         # Create frozen pretrained layer (including bias)
         self.pretrained = nn.Linear(self.in_dim, self.out_dim, bias=module.bias is not None)
         self.pretrained.weight = nn.Parameter(module.weight.detach().clone())
@@ -82,13 +82,13 @@ class LoRALinear_Attention(nn.Module):
         if module.bias is not None:
             self.pretrained.bias = nn.Parameter(module.bias.detach().clone())
             self.pretrained.bias.requires_grad = False
-        
+
         # Encoder and decoder for LoRA
         self.A = nn.Linear(self.in_dim, rank, bias=False)
         self.B = nn.Linear(rank, self.out_dim, bias=False)
         nn.init.kaiming_uniform_(self.A.weight, a=math.sqrt(5))
         nn.init.zeros_(self.B.weight)
-        
+
         self.is_lora = True  # Identification flag
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
@@ -112,7 +112,7 @@ def get_updated_model(
 ):
     """
     Returns a new model with LoRA added to specified target modules.
-    
+
     Args:
         model: Original model
         target_modules: Tuple of module types to apply LoRA to
@@ -135,7 +135,7 @@ def update_model(
 ):
     """
     Adds LoRA to linear layers within specified target modules.
-    
+
     Args:
         model: Original model
         target_modules: Tuple of module types to apply LoRA to
@@ -168,7 +168,7 @@ def update_model(
                     print(f"  Replaced linear layer: {full_name} with mode={mode}")
                 elif isinstance(child_module, nn.Module):
                     process_module(module, child_module, full_name)
-        
+
         # Continue recursion for non-target modules
         elif isinstance(module, nn.Module):
             for child_name, child_module in module.named_children():
@@ -180,4 +180,3 @@ def update_model(
         process_module(model, child, name)
 
     model.to(device)
-

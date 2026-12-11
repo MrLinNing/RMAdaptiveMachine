@@ -1,6 +1,6 @@
 #!/bin/bash
 set -o pipefail
-ROOT="$(cd "$(dirname "$0")" && pwd)"
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT" || exit 1
 # From Unlearn Epoch 18; lr=0.02 selected Epoch 147 in an 800-epoch run.
 export MPLBACKEND=Agg
@@ -8,7 +8,7 @@ export OMP_NUM_THREADS=4
 export MKL_NUM_THREADS=4
 export OPENBLAS_NUM_THREADS=4
 # Set the log directory path
-LOG_DIR="$ROOT/Log_version_1"
+LOG_DIR="$ROOT/outputs/logs"
 
 # Create log directory if it doesn't exist
 if [ ! -d "$LOG_DIR" ]; then
@@ -22,7 +22,7 @@ fi
 
 OPT_TUNE_PYTHON="python"
 
-"$OPT_TUNE_PYTHON" -u main_mixer_continual_learn.py \
+"$OPT_TUNE_PYTHON" -u -m continual_learn.adapter \
     --lr 0.02 \
     --seed 10 \
     --gpu_id "${GPU_ID:-0}" \
@@ -32,10 +32,10 @@ OPT_TUNE_PYTHON="python"
     --lora_layers last_block \
     --continual_lora_rank 8 \
     --continual_lora_layers all \
-    --unlearn_checkpoint $ROOT/Fig_version_1/run_unlearn/model.pth \
+    --unlearn_checkpoint "$ROOT/outputs/run_unlearn/model.pth" \
     --model_name continual_epoch18_lr0.02 \
-    --save_path $ROOT/Fig_version_1/run_continual/model.pth \
-    --tsne_save_dir $ROOT/Fig_version_1/run_continual \
+    --save_path "$ROOT/outputs/run_continual/model.pth" \
+    --tsne_save_dir "$ROOT/outputs/run_continual" \
     --selection_metric min_retain \
     --max_forget_acc 0.0 \
     --loss_mode worst_class \

@@ -4,7 +4,7 @@ import copy
 import math
 
 # Assuming model_mixer contains the original MLP_Mixer, TokenMixingMLP, ChannelMixingMLP, OutputMLP
-from model_mixer import TokenMixingMLP, ChannelMixingMLP, OutputMLP
+from common.model_mixer import TokenMixingMLP, ChannelMixingMLP, OutputMLP
 
 def freeze_parameters(model: nn.Module):
     """

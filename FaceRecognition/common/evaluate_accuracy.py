@@ -5,9 +5,9 @@ from pathlib import Path
 
 import torch
 
-from lora_utils_multi import LoRALinear_Attention, get_updated_model
-from model_mixer import ChannelMixingMLP, MLP_Mixer, OutputMLP
-from revised_V1.scripts.evaluate_baseline_write_noise import set_seed, validation_data
+from common.lora_utils_multi import LoRALinear_Attention, get_updated_model
+from common.model_mixer import ChannelMixingMLP, MLP_Mixer, OutputMLP
+from common.evaluate_baseline_write_noise import set_seed, validation_data
 
 ROOT = Path(__file__).resolve().parent
 # The compensation trainer constructs the six-ID split before selecting Learn IDs.
@@ -43,7 +43,9 @@ def load_model(stage, checkpoint):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--stage", choices=SPLITS, action="append",
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--phase", choices=("learn", "unlearn", "continual_learn"))
+    group.add_argument("--stage", choices=SPLITS, action="append",
                         help="Select one or more stages. Default: all six.")
     parser.add_argument("--retrained-dir", type=Path,
                         help="Read run_<stage>/model.pth under this directory.")
@@ -51,7 +53,12 @@ def main():
     args = parser.parse_args()
     rows = []
     inputs = {}
-    for stage in args.stage or SPLITS:
+    phases = {
+        "learn": ("learn_software", "learn_rram_lora"),
+        "unlearn": ("baseline_unlearn", "unlearn"),
+        "continual_learn": ("baseline_continual", "continual"),
+    }
+    for stage in args.stage or phases.get(args.phase, SPLITS):
         split = SPLITS[stage]
         if split not in inputs:
             set_seed(10)

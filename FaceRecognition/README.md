@@ -1,80 +1,29 @@
-# Face Recognition Task
+# Face recognition
 
-## Compute Figure 3 per-identity accuracy
+| Stage | Task | Training launchers |
+| --- | --- | --- |
+| [Learn](learn/) | Recognize IDs 0–4 and train the rank-4 adapter using measured conductances. | [Baseline](learn/train_baseline.sh) · [Adapter](learn/train_adapter.sh) |
+| [Unlearn](unlearn/) | Suppress ID 2 and evaluate the remaining identities. | [Baseline](unlearn/train_baseline.sh) · [Adapter](unlearn/train_adapter.sh) |
+| [Continual Learn](continual_learn/) | Introduce ID 5 and evaluate whether ID 2 stays suppressed. | [Baseline](continual_learn/train_baseline.sh) · [Adapter](continual_learn/train_adapter.sh) |
 
-From the repository root, use Python 3.10 and run the following commands. The first evaluation downloads Olivetti Faces through scikit-learn unless the dataset is already cached. Set `SCIKIT_LEARN_DATA` to use an existing cache.
+## Evaluate accuracy
 
-```bash
-cd FaceRecognition/figure_3g/experiment
-python -m pip install -r requirements.txt
-python evaluate_accuracy.py --output software_accuracy.csv
-```
-
-The [evaluator](figure_3g/experiment/evaluate_accuracy.py) loads six stage checkpoints, predicts an identity for each validation input on CPU, and writes the correct count, sample count and accuracy for each enrolled identity. Learn uses IDs 0–4, Unlearn targets ID 2, and Continual Learn adds ID 5 while continuing to evaluate ID 2. Each identity contributes 60 validation views. To reproduce the training protocol, we generate 29 augmented views per original and perform a stratified 80/20 split of the resulting views with seed 10. Views of the same source photograph can therefore appear in both splits.
-
-The software CSV evaluates the stored weights directly. The baseline Unlearn and Continual Learn launchers also run a separate 100-trial simulation with 1 µS write-noise standard deviation. The published Fig. 3g values are archived separately in [accuracy_data.csv](figure_3g/accuracy_data.csv). The figure archive contains rounded summaries and does not provide per-sample hardware predictions for an independent reconstruction of every plotted value.
-
-### Train the Figure 3 models
-
-Run these commands in the same experiment directory, in order. The launchers use the archived hyperparameters. Learn compensation reads the ten supplied measured conductance tables. Unlearn starts from the supplied backbone. Each Continual Learn launcher reads the corresponding newly trained Unlearn checkpoint.
+From the repository root, use Python 3.10 and run:
 
 ```bash
-bash run_learn_software.sh
-bash run_learn_rram_lora.sh
-bash run_unlearn.sh
-bash run_continual.sh
-bash run_baseline_unlearn.sh
-bash run_baseline_continual.sh
-python evaluate_accuracy.py --retrained-dir Fig_version_1 --output retrained_accuracy.csv
+cd FaceRecognition
+python -m pip install -r common/requirements.txt
+python -m common.evaluate_accuracy --phase learn --output outputs/learn.csv
+python -m common.evaluate_accuracy --phase unlearn --output outputs/unlearn.csv
+python -m common.evaluate_accuracy --phase continual_learn --output outputs/continual_learn.csv
 ```
 
-To evaluate a single stage, for example the adapter after forgetting ID 2, use `python evaluate_accuracy.py --stage unlearn`.
+Each command evaluates the baseline and adapter checkpoints on CPU and writes correct predictions, total validation views and accuracy per identity. The first run downloads Olivetti Faces unless it is already cached. Set `SCIKIT_LEARN_DATA` to use an existing cache. For each original photograph, the experiment creates 29 augmented views, then splits the pooled views 80/20 using identity-stratified sampling and seed 10. Each identity contributes 60 validation views. Views from the same photograph can occur in both splits.
 
-## System information
+## Retrain a stage
 
-```
-Python version: 3.10.16 (main, Dec 11 2024, 16:24:50) [GCC 11.2.0]
-NumPy version: 1.26.4
-PyTorch version: 2.7.1+cu126
-CUDA version: 12.6
-GPU device name: NVIDIA GeForce RTX 4090
-```
+From `FaceRecognition`, run the linked launchers, for example `bash unlearn/train_adapter.sh`. The Unlearn adapter starts from the archived backbone. Before training Continual Learn, run the corresponding Unlearn launcher to create its input checkpoint. To evaluate newly trained weights for both models in a phase, train both variants and pass `--retrained-dir outputs` to the evaluation command. For a single model, use, for example, `python -m common.evaluate_accuracy --stage unlearn --retrained-dir outputs --output outputs/retrained_unlearn.csv`.
 
-## Initial Learn
+The baseline Unlearn and Continual Learn launchers also simulate 100 independent trials of conductance write noise with a standard deviation of 1 µS. The Learn adapter reads the [measured conductance tables](learn/conductances/). Shared model code and [stage checkpoints](common/saved_models/) are under `common/`.
 
-```
-bash run_learn.sh
-```
-
-## Machine Unlearn (baseline software)
-```
-bash run_baseline_unlearn.sh
-```
-
-## Machine Unlearn (our software)
-```
-bash run_unlearn.sh
-```
-
-## Continual Learn (baseline software)
-```
-bash run_baseline_continual.sh
-```
-
-## Continual Learn (our software)
-```
-bash run_continual.sh
-```
-
-## Reproduce Figure 3g
-
-Figure 3g compares per-identity accuracy for RM and RM-DLoRA across Learn, Unlearn and Continual Learn. The [plotting script](figure_3g/plot_accuracy.py) reads the [reported accuracy values](figure_3g/accuracy_data.csv), rounded to two decimal places. ID 5 is introduced during Continual Learn and is plotted as zero in the two earlier panels.
-
-From the repository root, run:
-
-```bash
-python -m pip install numpy==1.26.4 matplotlib==3.10.3
-python FaceRecognition/figure_3g/plot_accuracy.py
-```
-
-The script writes `FaceRecognition/figure_3g/outputs/Figure_3g.pdf`. Use `--output DIRECTORY` to choose another output directory.
+The [Fig. 3g plotting script](common/reported_figure/plot_accuracy.py) uses the archived, rounded figure values. Running it with `python common/reported_figure/plot_accuracy.py` redraws the published comparison. The software evaluation above computes predictions from weights. The figure archive contains no per-sample hardware predictions.
