@@ -1,0 +1,247 @@
+Namespace(epochs=100, lr=0.01, model_name='learn_rram_lora_head_r4', save_path='./Fig_version_1/run_learn_rram_lora/model.pth', lora_rank=4, lora_layers='head', tsne_exclude_classes=[5], tsne_save_dir='./Fig_version_1/run_learn_rram_lora', test_size=0.2, cuda='cuda:0', seed=10, gpu_id=0)
+cpu
+X shape: torch.Size([60, 1, 64, 64])
+y shape: torch.Size([60])
+./main_mixer_learn_ft.py:122: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:254.)
+  augmented_X = torch.tensor(augmented_X, dtype=torch.float32).reshape(-1, 1, 64, 64)
+augmented_X shape: torch.Size([1800, 1, 64, 64])
+augmented_y shape: torch.Size([1800])
+
+Dataset split:
+Training set size: 1200 samples (classes 0–4)
+Validation set size: 360 samples (classes 0–5)
+Training set class distribution:
+Class 0: 240 samples
+Class 1: 240 samples
+Class 2: 240 samples
+Class 3: 240 samples
+Class 4: 240 samples
+Class 5: 0 samples
+Validation set class distribution:
+Class 0: 60 samples
+Class 1: 60 samples
+Class 2: 60 samples
+Class 3: 60 samples
+Class 4: 60 samples
+Class 5: 60 samples
+PerPatchMLP.mlp.weight
+MixerStack.0.0.layer_norm.gamma
+MixerStack.0.0.mlp1.weight
+MixerStack.0.0.mlp2.weight
+MixerStack.0.1.layer_norm.gamma
+MixerStack.0.1.mlp3.weight
+MixerStack.0.1.mlp4.weight
+MixerStack.1.0.layer_norm.gamma
+MixerStack.1.0.mlp1.weight
+MixerStack.1.0.mlp2.weight
+MixerStack.1.1.layer_norm.gamma
+MixerStack.1.1.mlp3.weight
+MixerStack.1.1.mlp4.weight
+OutputMLP.layer_norm.gamma
+OutputMLP.out_mlp.weight
+✅ 模型加载完成
+检测到的权重层:
+1. PerPatchMLP.mlp.weight
+2. MixerStack.0.0.mlp1.weight
+3. MixerStack.0.0.mlp2.weight
+4. MixerStack.0.1.mlp3.weight
+5. MixerStack.0.1.mlp4.weight
+6. MixerStack.1.0.mlp1.weight
+7. MixerStack.1.0.mlp2.weight
+8. MixerStack.1.1.mlp3.weight
+9. MixerStack.1.1.mlp4.weight
+10. OutputMLP.out_mlp.weight
+替换权重:   0%|          | 0/10 [00:00<?, ?it/s]替换权重: 100%|██████████| 10/10 [00:00<00:00, 543.12it/s]
+===================================================================================================================
+Layer (type:depth-idx)                   Input Shape               Output Shape              Param #
+===================================================================================================================
+MLP_Mixer                                [1, 1, 16, 16]            [1, 6]                    --
+├─ImageToPatches: 1-1                    [1, 1, 16, 16]            [1, 16, 16]               --
+├─PerPatchMLP: 1-2                       [1, 16, 16]               [1, 16, 20]               --
+│    └─Linear: 2-1                       [1, 16, 16]               [1, 16, 20]               320
+├─Sequential: 1-3                        [1, 16, 20]               [1, 16, 20]               --
+│    └─Sequential: 2-2                   [1, 16, 20]               [1, 16, 20]               --
+│    │    └─TokenMixingMLP: 3-1          [1, 16, 20]               [1, 16, 20]               1,044
+│    │    └─ChannelMixingMLP: 3-2        [1, 16, 20]               [1, 16, 20]               1,300
+│    └─Sequential: 2-3                   [1, 16, 20]               [1, 16, 20]               --
+│    │    └─TokenMixingMLP: 3-3          [1, 16, 20]               [1, 16, 20]               1,044
+│    │    └─ChannelMixingMLP: 3-4        [1, 16, 20]               [1, 16, 20]               1,300
+├─OutputMLP: 1-4                         [1, 16, 20]               [1, 6]                    --
+│    └─RMSNorm: 2-4                      [1, 16, 20]               [1, 16, 20]               20
+│    └─Linear: 2-5                       [1, 20]                   [1, 6]                    120
+===================================================================================================================
+Total params: 5,148
+Trainable params: 5,148
+Non-trainable params: 0
+Total mult-adds (M): 0.01
+===================================================================================================================
+Input size (MB): 0.00
+Forward/backward pass size (MB): 0.04
+Params size (MB): 0.02
+Estimated Total Size (MB): 0.07
+===================================================================================================================
+Processing target module: MixerStack.0.1
+Processing target module: MixerStack.1.1
+Processing target module: OutputMLP
+Added LoRA branch: lora1 with rank=4
+  Created LoRALinear_Attention with branch 'lora1' at: OutputMLP.out_mlp
+
+Updated model parameters:
+Layers:
+- PerPatchMLP.mlp.weight of size torch.Size([20, 16]) -> untrainable
+- MixerStack.0.0.layer_norm.gamma of size torch.Size([20]) -> untrainable
+- MixerStack.0.0.mlp1.weight of size torch.Size([32, 16]) -> untrainable
+- MixerStack.0.0.mlp2.weight of size torch.Size([16, 32]) -> untrainable
+- MixerStack.0.1.layer_norm.gamma of size torch.Size([20]) -> untrainable
+- MixerStack.0.1.mlp3.weight of size torch.Size([32, 20]) -> untrainable
+- MixerStack.0.1.mlp4.weight of size torch.Size([20, 32]) -> untrainable
+- MixerStack.1.0.layer_norm.gamma of size torch.Size([20]) -> untrainable
+- MixerStack.1.0.mlp1.weight of size torch.Size([32, 16]) -> untrainable
+- MixerStack.1.0.mlp2.weight of size torch.Size([16, 32]) -> untrainable
+- MixerStack.1.1.layer_norm.gamma of size torch.Size([20]) -> untrainable
+- MixerStack.1.1.mlp3.weight of size torch.Size([32, 20]) -> untrainable
+- MixerStack.1.1.mlp4.weight of size torch.Size([20, 32]) -> untrainable
+- OutputMLP.layer_norm.gamma of size torch.Size([20]) -> untrainable
+- OutputMLP.out_mlp.lora_branches.lora1.A.weight of size torch.Size([4, 20]) -> trainable
+- OutputMLP.out_mlp.lora_branches.lora1.B.weight of size torch.Size([6, 4]) -> trainable
+- OutputMLP.out_mlp.pretrained.weight of size torch.Size([6, 20]) -> untrainable
+
+Trainable parameters: 104
+Untrainable parameters: 5148
+Total parameters: 5252
+Percent trainable: 1.9801980198019802%
+Size of trainable parameters: 0.00 mb
+
+Trainable parameters by LoRA branch:
+  lora1: 104
+
+Parameter gradient status:
+PerPatchMLP.mlp.weight: requires_grad=False
+MixerStack.0.0.layer_norm.gamma: requires_grad=False
+MixerStack.0.0.mlp1.weight: requires_grad=False
+MixerStack.0.0.mlp2.weight: requires_grad=False
+MixerStack.0.1.layer_norm.gamma: requires_grad=False
+MixerStack.0.1.mlp3.weight: requires_grad=False
+MixerStack.0.1.mlp4.weight: requires_grad=False
+MixerStack.1.0.layer_norm.gamma: requires_grad=False
+MixerStack.1.0.mlp1.weight: requires_grad=False
+MixerStack.1.0.mlp2.weight: requires_grad=False
+MixerStack.1.1.layer_norm.gamma: requires_grad=False
+MixerStack.1.1.mlp3.weight: requires_grad=False
+MixerStack.1.1.mlp4.weight: requires_grad=False
+OutputMLP.layer_norm.gamma: requires_grad=False
+OutputMLP.out_mlp.lora_branches.lora1.A.weight: requires_grad=True
+OutputMLP.out_mlp.lora_branches.lora1.B.weight: requires_grad=True
+OutputMLP.out_mlp.pretrained.weight: requires_grad=False
+Epoch 0: Training Loss = 0.2025 | Test Loss = 1.6491 | Training Acc = 0.9525 | Test Acc = 0.7861 | Best Test Acc = 0.7861
+Epoch 1: Training Loss = 0.1984 | Test Loss = 1.6595 | Training Acc = 0.9533 | Test Acc = 0.7889 | Best Test Acc = 0.7889
+Epoch 2: Training Loss = 0.1932 | Test Loss = 1.6668 | Training Acc = 0.9525 | Test Acc = 0.7889 | Best Test Acc = 0.7889
+Epoch 3: Training Loss = 0.1868 | Test Loss = 1.6696 | Training Acc = 0.9533 | Test Acc = 0.7889 | Best Test Acc = 0.7889
+Epoch 4: Training Loss = 0.1793 | Test Loss = 1.6688 | Training Acc = 0.9558 | Test Acc = 0.7972 | Best Test Acc = 0.7972
+Epoch 5: Training Loss = 0.1709 | Test Loss = 1.6637 | Training Acc = 0.9567 | Test Acc = 0.7972 | Best Test Acc = 0.7972
+Epoch 6: Training Loss = 0.1622 | Test Loss = 1.6546 | Training Acc = 0.9583 | Test Acc = 0.7972 | Best Test Acc = 0.7972
+Epoch 7: Training Loss = 0.1537 | Test Loss = 1.6435 | Training Acc = 0.9617 | Test Acc = 0.7972 | Best Test Acc = 0.7972
+Epoch 8: Training Loss = 0.1469 | Test Loss = 1.6312 | Training Acc = 0.9600 | Test Acc = 0.7972 | Best Test Acc = 0.7972
+Epoch 9: Training Loss = 0.1430 | Test Loss = 1.6146 | Training Acc = 0.9617 | Test Acc = 0.7944 | Best Test Acc = 0.7972
+Epoch 10: Training Loss = 0.1424 | Test Loss = 1.5905 | Training Acc = 0.9592 | Test Acc = 0.7944 | Best Test Acc = 0.7972
+Epoch 11: Training Loss = 0.1431 | Test Loss = 1.5612 | Training Acc = 0.9592 | Test Acc = 0.7944 | Best Test Acc = 0.7972
+Epoch 12: Training Loss = 0.1424 | Test Loss = 1.5311 | Training Acc = 0.9592 | Test Acc = 0.7972 | Best Test Acc = 0.7972
+Epoch 13: Training Loss = 0.1396 | Test Loss = 1.5036 | Training Acc = 0.9608 | Test Acc = 0.8028 | Best Test Acc = 0.8028
+Epoch 14: Training Loss = 0.1360 | Test Loss = 1.4812 | Training Acc = 0.9608 | Test Acc = 0.8000 | Best Test Acc = 0.8028
+Epoch 15: Training Loss = 0.1329 | Test Loss = 1.4650 | Training Acc = 0.9633 | Test Acc = 0.8000 | Best Test Acc = 0.8028
+Epoch 16: Training Loss = 0.1305 | Test Loss = 1.4547 | Training Acc = 0.9650 | Test Acc = 0.8000 | Best Test Acc = 0.8028
+Epoch 17: Training Loss = 0.1289 | Test Loss = 1.4478 | Training Acc = 0.9658 | Test Acc = 0.8000 | Best Test Acc = 0.8028
+Epoch 18: Training Loss = 0.1276 | Test Loss = 1.4411 | Training Acc = 0.9667 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 19: Training Loss = 0.1263 | Test Loss = 1.4327 | Training Acc = 0.9650 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 20: Training Loss = 0.1248 | Test Loss = 1.4224 | Training Acc = 0.9642 | Test Acc = 0.8083 | Best Test Acc = 0.8083
+Epoch 21: Training Loss = 0.1232 | Test Loss = 1.4111 | Training Acc = 0.9642 | Test Acc = 0.8083 | Best Test Acc = 0.8083
+Epoch 22: Training Loss = 0.1216 | Test Loss = 1.3999 | Training Acc = 0.9633 | Test Acc = 0.8083 | Best Test Acc = 0.8083
+Epoch 23: Training Loss = 0.1199 | Test Loss = 1.3906 | Training Acc = 0.9642 | Test Acc = 0.8083 | Best Test Acc = 0.8083
+Epoch 24: Training Loss = 0.1184 | Test Loss = 1.3850 | Training Acc = 0.9625 | Test Acc = 0.8083 | Best Test Acc = 0.8083
+Epoch 25: Training Loss = 0.1169 | Test Loss = 1.3850 | Training Acc = 0.9608 | Test Acc = 0.8083 | Best Test Acc = 0.8083
+Epoch 26: Training Loss = 0.1156 | Test Loss = 1.3919 | Training Acc = 0.9625 | Test Acc = 0.8083 | Best Test Acc = 0.8083
+Epoch 27: Training Loss = 0.1144 | Test Loss = 1.4058 | Training Acc = 0.9633 | Test Acc = 0.8083 | Best Test Acc = 0.8083
+Epoch 28: Training Loss = 0.1131 | Test Loss = 1.4249 | Training Acc = 0.9625 | Test Acc = 0.8083 | Best Test Acc = 0.8083
+Epoch 29: Training Loss = 0.1119 | Test Loss = 1.4464 | Training Acc = 0.9625 | Test Acc = 0.8083 | Best Test Acc = 0.8083
+Epoch 30: Training Loss = 0.1108 | Test Loss = 1.4674 | Training Acc = 0.9642 | Test Acc = 0.8083 | Best Test Acc = 0.8083
+Epoch 31: Training Loss = 0.1097 | Test Loss = 1.4857 | Training Acc = 0.9633 | Test Acc = 0.8083 | Best Test Acc = 0.8083
+Epoch 32: Training Loss = 0.1086 | Test Loss = 1.4996 | Training Acc = 0.9650 | Test Acc = 0.8083 | Best Test Acc = 0.8083
+Epoch 33: Training Loss = 0.1076 | Test Loss = 1.5084 | Training Acc = 0.9650 | Test Acc = 0.8083 | Best Test Acc = 0.8083
+Epoch 34: Training Loss = 0.1066 | Test Loss = 1.5123 | Training Acc = 0.9650 | Test Acc = 0.8083 | Best Test Acc = 0.8083
+Epoch 35: Training Loss = 0.1056 | Test Loss = 1.5121 | Training Acc = 0.9650 | Test Acc = 0.8083 | Best Test Acc = 0.8083
+Epoch 36: Training Loss = 0.1047 | Test Loss = 1.5090 | Training Acc = 0.9658 | Test Acc = 0.8083 | Best Test Acc = 0.8083
+Epoch 37: Training Loss = 0.1037 | Test Loss = 1.5047 | Training Acc = 0.9650 | Test Acc = 0.8083 | Best Test Acc = 0.8083
+Epoch 38: Training Loss = 0.1028 | Test Loss = 1.5006 | Training Acc = 0.9658 | Test Acc = 0.8083 | Best Test Acc = 0.8083
+Epoch 39: Training Loss = 0.1020 | Test Loss = 1.4982 | Training Acc = 0.9650 | Test Acc = 0.8083 | Best Test Acc = 0.8083
+Epoch 40: Training Loss = 0.1012 | Test Loss = 1.4985 | Training Acc = 0.9658 | Test Acc = 0.8083 | Best Test Acc = 0.8083
+Epoch 41: Training Loss = 0.1005 | Test Loss = 1.5019 | Training Acc = 0.9658 | Test Acc = 0.8083 | Best Test Acc = 0.8083
+Epoch 42: Training Loss = 0.0999 | Test Loss = 1.5083 | Training Acc = 0.9658 | Test Acc = 0.8083 | Best Test Acc = 0.8083
+Epoch 43: Training Loss = 0.0992 | Test Loss = 1.5168 | Training Acc = 0.9675 | Test Acc = 0.8083 | Best Test Acc = 0.8083
+Epoch 44: Training Loss = 0.0985 | Test Loss = 1.5268 | Training Acc = 0.9667 | Test Acc = 0.8083 | Best Test Acc = 0.8083
+Epoch 45: Training Loss = 0.0979 | Test Loss = 1.5375 | Training Acc = 0.9667 | Test Acc = 0.8083 | Best Test Acc = 0.8083
+Epoch 46: Training Loss = 0.0972 | Test Loss = 1.5483 | Training Acc = 0.9667 | Test Acc = 0.8111 | Best Test Acc = 0.8111
+Epoch 47: Training Loss = 0.0967 | Test Loss = 1.5589 | Training Acc = 0.9667 | Test Acc = 0.8111 | Best Test Acc = 0.8111
+Epoch 48: Training Loss = 0.0962 | Test Loss = 1.5690 | Training Acc = 0.9675 | Test Acc = 0.8111 | Best Test Acc = 0.8111
+Epoch 49: Training Loss = 0.0958 | Test Loss = 1.5783 | Training Acc = 0.9675 | Test Acc = 0.8111 | Best Test Acc = 0.8111
+Epoch 50: Training Loss = 0.0953 | Test Loss = 1.5865 | Training Acc = 0.9683 | Test Acc = 0.8111 | Best Test Acc = 0.8111
+Epoch 51: Training Loss = 0.0948 | Test Loss = 1.5936 | Training Acc = 0.9683 | Test Acc = 0.8111 | Best Test Acc = 0.8111
+Epoch 52: Training Loss = 0.0943 | Test Loss = 1.5994 | Training Acc = 0.9683 | Test Acc = 0.8111 | Best Test Acc = 0.8111
+Epoch 53: Training Loss = 0.0939 | Test Loss = 1.6040 | Training Acc = 0.9692 | Test Acc = 0.8111 | Best Test Acc = 0.8111
+Epoch 54: Training Loss = 0.0934 | Test Loss = 1.6077 | Training Acc = 0.9683 | Test Acc = 0.8111 | Best Test Acc = 0.8111
+Epoch 55: Training Loss = 0.0930 | Test Loss = 1.6110 | Training Acc = 0.9692 | Test Acc = 0.8111 | Best Test Acc = 0.8111
+Epoch 56: Training Loss = 0.0926 | Test Loss = 1.6146 | Training Acc = 0.9692 | Test Acc = 0.8111 | Best Test Acc = 0.8111
+Epoch 57: Training Loss = 0.0922 | Test Loss = 1.6189 | Training Acc = 0.9683 | Test Acc = 0.8111 | Best Test Acc = 0.8111
+Epoch 58: Training Loss = 0.0918 | Test Loss = 1.6241 | Training Acc = 0.9683 | Test Acc = 0.8111 | Best Test Acc = 0.8111
+Epoch 59: Training Loss = 0.0914 | Test Loss = 1.6298 | Training Acc = 0.9692 | Test Acc = 0.8111 | Best Test Acc = 0.8111
+Epoch 60: Training Loss = 0.0910 | Test Loss = 1.6354 | Training Acc = 0.9692 | Test Acc = 0.8111 | Best Test Acc = 0.8111
+Epoch 61: Training Loss = 0.0906 | Test Loss = 1.6400 | Training Acc = 0.9692 | Test Acc = 0.8111 | Best Test Acc = 0.8111
+Epoch 62: Training Loss = 0.0902 | Test Loss = 1.6431 | Training Acc = 0.9700 | Test Acc = 0.8111 | Best Test Acc = 0.8111
+Epoch 63: Training Loss = 0.0898 | Test Loss = 1.6442 | Training Acc = 0.9700 | Test Acc = 0.8111 | Best Test Acc = 0.8111
+Epoch 64: Training Loss = 0.0894 | Test Loss = 1.6434 | Training Acc = 0.9708 | Test Acc = 0.8083 | Best Test Acc = 0.8111
+Epoch 65: Training Loss = 0.0890 | Test Loss = 1.6412 | Training Acc = 0.9700 | Test Acc = 0.8083 | Best Test Acc = 0.8111
+Epoch 66: Training Loss = 0.0886 | Test Loss = 1.6383 | Training Acc = 0.9700 | Test Acc = 0.8083 | Best Test Acc = 0.8111
+Epoch 67: Training Loss = 0.0882 | Test Loss = 1.6354 | Training Acc = 0.9708 | Test Acc = 0.8083 | Best Test Acc = 0.8111
+Epoch 68: Training Loss = 0.0878 | Test Loss = 1.6331 | Training Acc = 0.9717 | Test Acc = 0.8083 | Best Test Acc = 0.8111
+Epoch 69: Training Loss = 0.0874 | Test Loss = 1.6319 | Training Acc = 0.9717 | Test Acc = 0.8083 | Best Test Acc = 0.8111
+Epoch 70: Training Loss = 0.0870 | Test Loss = 1.6319 | Training Acc = 0.9717 | Test Acc = 0.8083 | Best Test Acc = 0.8111
+Epoch 71: Training Loss = 0.0866 | Test Loss = 1.6333 | Training Acc = 0.9708 | Test Acc = 0.8083 | Best Test Acc = 0.8111
+Epoch 72: Training Loss = 0.0862 | Test Loss = 1.6357 | Training Acc = 0.9717 | Test Acc = 0.8083 | Best Test Acc = 0.8111
+Epoch 73: Training Loss = 0.0858 | Test Loss = 1.6391 | Training Acc = 0.9717 | Test Acc = 0.8083 | Best Test Acc = 0.8111
+Epoch 74: Training Loss = 0.0854 | Test Loss = 1.6432 | Training Acc = 0.9717 | Test Acc = 0.8083 | Best Test Acc = 0.8111
+Epoch 75: Training Loss = 0.0850 | Test Loss = 1.6478 | Training Acc = 0.9708 | Test Acc = 0.8083 | Best Test Acc = 0.8111
+Epoch 76: Training Loss = 0.0846 | Test Loss = 1.6526 | Training Acc = 0.9708 | Test Acc = 0.8083 | Best Test Acc = 0.8111
+Epoch 77: Training Loss = 0.0842 | Test Loss = 1.6571 | Training Acc = 0.9708 | Test Acc = 0.8083 | Best Test Acc = 0.8111
+Epoch 78: Training Loss = 0.0838 | Test Loss = 1.6611 | Training Acc = 0.9708 | Test Acc = 0.8083 | Best Test Acc = 0.8111
+Epoch 79: Training Loss = 0.0834 | Test Loss = 1.6641 | Training Acc = 0.9708 | Test Acc = 0.8083 | Best Test Acc = 0.8111
+Epoch 80: Training Loss = 0.0830 | Test Loss = 1.6662 | Training Acc = 0.9708 | Test Acc = 0.8083 | Best Test Acc = 0.8111
+Epoch 81: Training Loss = 0.0826 | Test Loss = 1.6673 | Training Acc = 0.9708 | Test Acc = 0.8083 | Best Test Acc = 0.8111
+Epoch 82: Training Loss = 0.0823 | Test Loss = 1.6678 | Training Acc = 0.9708 | Test Acc = 0.8083 | Best Test Acc = 0.8111
+Epoch 83: Training Loss = 0.0819 | Test Loss = 1.6681 | Training Acc = 0.9717 | Test Acc = 0.8083 | Best Test Acc = 0.8111
+Epoch 84: Training Loss = 0.0815 | Test Loss = 1.6688 | Training Acc = 0.9717 | Test Acc = 0.8083 | Best Test Acc = 0.8111
+Epoch 85: Training Loss = 0.0811 | Test Loss = 1.6703 | Training Acc = 0.9717 | Test Acc = 0.8083 | Best Test Acc = 0.8111
+Epoch 86: Training Loss = 0.0807 | Test Loss = 1.6728 | Training Acc = 0.9717 | Test Acc = 0.8083 | Best Test Acc = 0.8111
+Epoch 87: Training Loss = 0.0804 | Test Loss = 1.6760 | Training Acc = 0.9717 | Test Acc = 0.8083 | Best Test Acc = 0.8111
+Epoch 88: Training Loss = 0.0800 | Test Loss = 1.6798 | Training Acc = 0.9717 | Test Acc = 0.8083 | Best Test Acc = 0.8111
+Epoch 89: Training Loss = 0.0796 | Test Loss = 1.6838 | Training Acc = 0.9717 | Test Acc = 0.8083 | Best Test Acc = 0.8111
+Epoch 90: Training Loss = 0.0792 | Test Loss = 1.6875 | Training Acc = 0.9717 | Test Acc = 0.8083 | Best Test Acc = 0.8111
+Epoch 91: Training Loss = 0.0789 | Test Loss = 1.6908 | Training Acc = 0.9717 | Test Acc = 0.8083 | Best Test Acc = 0.8111
+Epoch 92: Training Loss = 0.0785 | Test Loss = 1.6936 | Training Acc = 0.9717 | Test Acc = 0.8083 | Best Test Acc = 0.8111
+Epoch 93: Training Loss = 0.0781 | Test Loss = 1.6961 | Training Acc = 0.9717 | Test Acc = 0.8083 | Best Test Acc = 0.8111
+Epoch 94: Training Loss = 0.0778 | Test Loss = 1.6986 | Training Acc = 0.9717 | Test Acc = 0.8083 | Best Test Acc = 0.8111
+Epoch 95: Training Loss = 0.0774 | Test Loss = 1.7014 | Training Acc = 0.9717 | Test Acc = 0.8083 | Best Test Acc = 0.8111
+Epoch 96: Training Loss = 0.0770 | Test Loss = 1.7046 | Training Acc = 0.9717 | Test Acc = 0.8083 | Best Test Acc = 0.8111
+Epoch 97: Training Loss = 0.0767 | Test Loss = 1.7083 | Training Acc = 0.9717 | Test Acc = 0.8083 | Best Test Acc = 0.8111
+Epoch 98: Training Loss = 0.0763 | Test Loss = 1.7124 | Training Acc = 0.9717 | Test Acc = 0.8083 | Best Test Acc = 0.8111
+Epoch 99: Training Loss = 0.0760 | Test Loss = 1.7168 | Training Acc = 0.9717 | Test Acc = 0.8083 | Best Test Acc = 0.8111
+Restored best checkpoint from Epoch 46 using overall selection
+Class 0: 1.0000 (60/60)
+Class 1: 0.9667 (58/60)
+Class 2: 0.9833 (59/60)
+Class 3: 0.9667 (58/60)
+Class 4: 0.9500 (57/60)
+Class 5: 0.0000 (0/60)
+Generating t-SNE visualization for test data:
+Excluding classes from t-SNE: [5]
+./utils.py:216: UserWarning: The palette list has more values (6) than needed (5), which may not be intended.
+  scatter = sns.scatterplot(
+Best RRAM+LoRA checkpoint saved to: ./Fig_version_1/run_learn_rram_lora/model.pth

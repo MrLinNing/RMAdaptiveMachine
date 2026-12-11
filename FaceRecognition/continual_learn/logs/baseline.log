@@ -1,0 +1,245 @@
+Namespace(epochs=200, lr=0.005, model_name='baseline_continual_class2', unlearn_checkpoint='./Fig_version_1/run_baseline_unlearn/model.pth', save_path='./Fig_version_1/run_baseline_continual/model.pth', tsne_save_dir='./Fig_version_1/run_baseline_continual', unlearn_class=2, test_size=0.2, cuda='cuda:0', seed=10, gpu_id=3)
+cpu
+./main_mixer_baseline_continual_learn.py:109: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:254.)
+  augmented_X = torch.tensor(augmented_X, dtype=torch.float32).reshape(-1, 1, 64, 64)
+
+Dataset split:
+Training set size: 1440 samples
+Validation set size: 360 samples
+===================================================================================================================
+Layer (type:depth-idx)                   Input Shape               Output Shape              Param #
+===================================================================================================================
+MLP_Mixer                                [1, 1, 16, 16]            [1, 6]                    --
+├─ImageToPatches: 1-1                    [1, 1, 16, 16]            [1, 16, 16]               --
+├─PerPatchMLP: 1-2                       [1, 16, 16]               [1, 16, 20]               --
+│    └─Linear: 2-1                       [1, 16, 16]               [1, 16, 20]               320
+├─Sequential: 1-3                        [1, 16, 20]               [1, 16, 20]               --
+│    └─Sequential: 2-2                   [1, 16, 20]               [1, 16, 20]               --
+│    │    └─TokenMixingMLP: 3-1          [1, 16, 20]               [1, 16, 20]               1,044
+│    │    └─ChannelMixingMLP: 3-2        [1, 16, 20]               [1, 16, 20]               1,300
+│    └─Sequential: 2-3                   [1, 16, 20]               [1, 16, 20]               --
+│    │    └─TokenMixingMLP: 3-3          [1, 16, 20]               [1, 16, 20]               1,044
+│    │    └─ChannelMixingMLP: 3-4        [1, 16, 20]               [1, 16, 20]               1,300
+├─OutputMLP: 1-4                         [1, 16, 20]               [1, 6]                    --
+│    └─RMSNorm: 2-4                      [1, 16, 20]               [1, 16, 20]               20
+│    └─Linear: 2-5                       [1, 20]                   [1, 6]                    120
+===================================================================================================================
+Total params: 5,148
+Trainable params: 5,148
+Non-trainable params: 0
+Total mult-adds (M): 0.01
+===================================================================================================================
+Input size (MB): 0.00
+Forward/backward pass size (MB): 0.04
+Params size (MB): 0.02
+Estimated Total Size (MB): 0.07
+===================================================================================================================
+Epoch 0: Training Loss = 1.9590 | Test Loss = 4.7835 | Training Acc = 0.7733 | Test Acc = 0.4222 | Best Test Acc = 0.4222
+Epoch 1: Training Loss = 3.9032 | Test Loss = 3.5967 | Training Acc = 0.5350 | Test Acc = 0.4333 | Best Test Acc = 0.4333
+Epoch 2: Training Loss = 3.1858 | Test Loss = 2.2533 | Training Acc = 0.4958 | Test Acc = 0.6306 | Best Test Acc = 0.6306
+Epoch 3: Training Loss = 1.3441 | Test Loss = 2.9238 | Training Acc = 0.7383 | Test Acc = 0.4306 | Best Test Acc = 0.6306
+Epoch 4: Training Loss = 2.2424 | Test Loss = 2.3581 | Training Acc = 0.5283 | Test Acc = 0.5000 | Best Test Acc = 0.6306
+Epoch 5: Training Loss = 1.6282 | Test Loss = 1.7736 | Training Acc = 0.5950 | Test Acc = 0.5806 | Best Test Acc = 0.6306
+Epoch 6: Training Loss = 0.9060 | Test Loss = 1.6231 | Training Acc = 0.7025 | Test Acc = 0.5917 | Best Test Acc = 0.6306
+Epoch 7: Training Loss = 0.6827 | Test Loss = 1.6306 | Training Acc = 0.7217 | Test Acc = 0.6000 | Best Test Acc = 0.6306
+Epoch 8: Training Loss = 0.6853 | Test Loss = 1.6521 | Training Acc = 0.7142 | Test Acc = 0.5694 | Best Test Acc = 0.6306
+Epoch 9: Training Loss = 0.7429 | Test Loss = 1.6459 | Training Acc = 0.7083 | Test Acc = 0.5722 | Best Test Acc = 0.6306
+Epoch 10: Training Loss = 0.7686 | Test Loss = 1.5677 | Training Acc = 0.7058 | Test Acc = 0.6056 | Best Test Acc = 0.6306
+Epoch 11: Training Loss = 0.6742 | Test Loss = 1.5054 | Training Acc = 0.7442 | Test Acc = 0.6222 | Best Test Acc = 0.6306
+Epoch 12: Training Loss = 0.5781 | Test Loss = 1.4655 | Training Acc = 0.7742 | Test Acc = 0.6306 | Best Test Acc = 0.6306
+Epoch 13: Training Loss = 0.5362 | Test Loss = 1.4428 | Training Acc = 0.8000 | Test Acc = 0.6278 | Best Test Acc = 0.6306
+Epoch 14: Training Loss = 0.5230 | Test Loss = 1.4409 | Training Acc = 0.8042 | Test Acc = 0.6194 | Best Test Acc = 0.6306
+Epoch 15: Training Loss = 0.5152 | Test Loss = 1.4407 | Training Acc = 0.8125 | Test Acc = 0.6361 | Best Test Acc = 0.6361
+Epoch 16: Training Loss = 0.5056 | Test Loss = 1.4332 | Training Acc = 0.8225 | Test Acc = 0.6472 | Best Test Acc = 0.6472
+Epoch 17: Training Loss = 0.4779 | Test Loss = 1.4275 | Training Acc = 0.8333 | Test Acc = 0.6750 | Best Test Acc = 0.6750
+Epoch 18: Training Loss = 0.4341 | Test Loss = 1.4418 | Training Acc = 0.8458 | Test Acc = 0.6778 | Best Test Acc = 0.6778
+Epoch 19: Training Loss = 0.3960 | Test Loss = 1.4736 | Training Acc = 0.8692 | Test Acc = 0.6833 | Best Test Acc = 0.6833
+Epoch 20: Training Loss = 0.3792 | Test Loss = 1.5043 | Training Acc = 0.8692 | Test Acc = 0.6861 | Best Test Acc = 0.6861
+Epoch 21: Training Loss = 0.3786 | Test Loss = 1.5253 | Training Acc = 0.8675 | Test Acc = 0.6889 | Best Test Acc = 0.6889
+Epoch 22: Training Loss = 0.3794 | Test Loss = 1.5296 | Training Acc = 0.8600 | Test Acc = 0.6861 | Best Test Acc = 0.6889
+Epoch 23: Training Loss = 0.3710 | Test Loss = 1.5140 | Training Acc = 0.8583 | Test Acc = 0.6944 | Best Test Acc = 0.6944
+Epoch 24: Training Loss = 0.3525 | Test Loss = 1.4860 | Training Acc = 0.8683 | Test Acc = 0.7056 | Best Test Acc = 0.7056
+Epoch 25: Training Loss = 0.3303 | Test Loss = 1.4582 | Training Acc = 0.8733 | Test Acc = 0.7111 | Best Test Acc = 0.7111
+Epoch 26: Training Loss = 0.3128 | Test Loss = 1.4370 | Training Acc = 0.8758 | Test Acc = 0.7139 | Best Test Acc = 0.7139
+Epoch 27: Training Loss = 0.3035 | Test Loss = 1.4230 | Training Acc = 0.8892 | Test Acc = 0.7056 | Best Test Acc = 0.7139
+Epoch 28: Training Loss = 0.2999 | Test Loss = 1.4147 | Training Acc = 0.8892 | Test Acc = 0.7056 | Best Test Acc = 0.7139
+Epoch 29: Training Loss = 0.2963 | Test Loss = 1.4108 | Training Acc = 0.9008 | Test Acc = 0.7083 | Best Test Acc = 0.7139
+Epoch 30: Training Loss = 0.2886 | Test Loss = 1.4114 | Training Acc = 0.9033 | Test Acc = 0.7167 | Best Test Acc = 0.7167
+Epoch 31: Training Loss = 0.2764 | Test Loss = 1.4167 | Training Acc = 0.9092 | Test Acc = 0.7250 | Best Test Acc = 0.7250
+Epoch 32: Training Loss = 0.2626 | Test Loss = 1.4262 | Training Acc = 0.9067 | Test Acc = 0.7278 | Best Test Acc = 0.7278
+Epoch 33: Training Loss = 0.2503 | Test Loss = 1.4374 | Training Acc = 0.9100 | Test Acc = 0.7306 | Best Test Acc = 0.7306
+Epoch 34: Training Loss = 0.2419 | Test Loss = 1.4450 | Training Acc = 0.9125 | Test Acc = 0.7361 | Best Test Acc = 0.7361
+Epoch 35: Training Loss = 0.2363 | Test Loss = 1.4447 | Training Acc = 0.9092 | Test Acc = 0.7417 | Best Test Acc = 0.7417
+Epoch 36: Training Loss = 0.2299 | Test Loss = 1.4354 | Training Acc = 0.9108 | Test Acc = 0.7417 | Best Test Acc = 0.7417
+Epoch 37: Training Loss = 0.2203 | Test Loss = 1.4195 | Training Acc = 0.9183 | Test Acc = 0.7472 | Best Test Acc = 0.7472
+Epoch 38: Training Loss = 0.2089 | Test Loss = 1.4015 | Training Acc = 0.9242 | Test Acc = 0.7472 | Best Test Acc = 0.7472
+Epoch 39: Training Loss = 0.1992 | Test Loss = 1.3860 | Training Acc = 0.9292 | Test Acc = 0.7472 | Best Test Acc = 0.7472
+Epoch 40: Training Loss = 0.1928 | Test Loss = 1.3757 | Training Acc = 0.9342 | Test Acc = 0.7500 | Best Test Acc = 0.7500
+Epoch 41: Training Loss = 0.1877 | Test Loss = 1.3716 | Training Acc = 0.9375 | Test Acc = 0.7528 | Best Test Acc = 0.7528
+Epoch 42: Training Loss = 0.1810 | Test Loss = 1.3739 | Training Acc = 0.9400 | Test Acc = 0.7611 | Best Test Acc = 0.7611
+Epoch 43: Training Loss = 0.1725 | Test Loss = 1.3816 | Training Acc = 0.9400 | Test Acc = 0.7528 | Best Test Acc = 0.7611
+Epoch 44: Training Loss = 0.1646 | Test Loss = 1.3903 | Training Acc = 0.9450 | Test Acc = 0.7528 | Best Test Acc = 0.7611
+Epoch 45: Training Loss = 0.1593 | Test Loss = 1.3923 | Training Acc = 0.9450 | Test Acc = 0.7500 | Best Test Acc = 0.7611
+Epoch 46: Training Loss = 0.1550 | Test Loss = 1.3820 | Training Acc = 0.9433 | Test Acc = 0.7472 | Best Test Acc = 0.7611
+Epoch 47: Training Loss = 0.1493 | Test Loss = 1.3619 | Training Acc = 0.9483 | Test Acc = 0.7611 | Best Test Acc = 0.7611
+Epoch 48: Training Loss = 0.1426 | Test Loss = 1.3403 | Training Acc = 0.9483 | Test Acc = 0.7694 | Best Test Acc = 0.7694
+Epoch 49: Training Loss = 0.1371 | Test Loss = 1.3246 | Training Acc = 0.9550 | Test Acc = 0.7750 | Best Test Acc = 0.7750
+Epoch 50: Training Loss = 0.1336 | Test Loss = 1.3174 | Training Acc = 0.9600 | Test Acc = 0.7750 | Best Test Acc = 0.7750
+Epoch 51: Training Loss = 0.1303 | Test Loss = 1.3184 | Training Acc = 0.9625 | Test Acc = 0.7778 | Best Test Acc = 0.7778
+Epoch 52: Training Loss = 0.1257 | Test Loss = 1.3261 | Training Acc = 0.9633 | Test Acc = 0.7806 | Best Test Acc = 0.7806
+Epoch 53: Training Loss = 0.1208 | Test Loss = 1.3370 | Training Acc = 0.9658 | Test Acc = 0.7833 | Best Test Acc = 0.7833
+Epoch 54: Training Loss = 0.1173 | Test Loss = 1.3451 | Training Acc = 0.9675 | Test Acc = 0.7889 | Best Test Acc = 0.7889
+Epoch 55: Training Loss = 0.1144 | Test Loss = 1.3456 | Training Acc = 0.9642 | Test Acc = 0.7861 | Best Test Acc = 0.7889
+Epoch 56: Training Loss = 0.1106 | Test Loss = 1.3398 | Training Acc = 0.9658 | Test Acc = 0.7833 | Best Test Acc = 0.7889
+Epoch 57: Training Loss = 0.1061 | Test Loss = 1.3331 | Training Acc = 0.9692 | Test Acc = 0.7806 | Best Test Acc = 0.7889
+Epoch 58: Training Loss = 0.1026 | Test Loss = 1.3303 | Training Acc = 0.9733 | Test Acc = 0.7833 | Best Test Acc = 0.7889
+Epoch 59: Training Loss = 0.0998 | Test Loss = 1.3330 | Training Acc = 0.9758 | Test Acc = 0.7861 | Best Test Acc = 0.7889
+Epoch 60: Training Loss = 0.0965 | Test Loss = 1.3408 | Training Acc = 0.9767 | Test Acc = 0.7806 | Best Test Acc = 0.7889
+Epoch 61: Training Loss = 0.0929 | Test Loss = 1.3510 | Training Acc = 0.9750 | Test Acc = 0.7806 | Best Test Acc = 0.7889
+Epoch 62: Training Loss = 0.0899 | Test Loss = 1.3585 | Training Acc = 0.9742 | Test Acc = 0.7806 | Best Test Acc = 0.7889
+Epoch 63: Training Loss = 0.0875 | Test Loss = 1.3597 | Training Acc = 0.9725 | Test Acc = 0.7806 | Best Test Acc = 0.7889
+Epoch 64: Training Loss = 0.0847 | Test Loss = 1.3553 | Training Acc = 0.9742 | Test Acc = 0.7806 | Best Test Acc = 0.7889
+Epoch 65: Training Loss = 0.0817 | Test Loss = 1.3500 | Training Acc = 0.9775 | Test Acc = 0.7861 | Best Test Acc = 0.7889
+Epoch 66: Training Loss = 0.0793 | Test Loss = 1.3482 | Training Acc = 0.9792 | Test Acc = 0.7917 | Best Test Acc = 0.7917
+Epoch 67: Training Loss = 0.0771 | Test Loss = 1.3512 | Training Acc = 0.9800 | Test Acc = 0.7917 | Best Test Acc = 0.7917
+Epoch 68: Training Loss = 0.0746 | Test Loss = 1.3578 | Training Acc = 0.9817 | Test Acc = 0.7889 | Best Test Acc = 0.7917
+Epoch 69: Training Loss = 0.0721 | Test Loss = 1.3646 | Training Acc = 0.9817 | Test Acc = 0.7944 | Best Test Acc = 0.7944
+Epoch 70: Training Loss = 0.0701 | Test Loss = 1.3673 | Training Acc = 0.9775 | Test Acc = 0.7944 | Best Test Acc = 0.7944
+Epoch 71: Training Loss = 0.0681 | Test Loss = 1.3650 | Training Acc = 0.9817 | Test Acc = 0.7944 | Best Test Acc = 0.7944
+Epoch 72: Training Loss = 0.0659 | Test Loss = 1.3607 | Training Acc = 0.9817 | Test Acc = 0.7944 | Best Test Acc = 0.7944
+Epoch 73: Training Loss = 0.0638 | Test Loss = 1.3586 | Training Acc = 0.9825 | Test Acc = 0.7972 | Best Test Acc = 0.7972
+Epoch 74: Training Loss = 0.0621 | Test Loss = 1.3606 | Training Acc = 0.9833 | Test Acc = 0.7972 | Best Test Acc = 0.7972
+Epoch 75: Training Loss = 0.0603 | Test Loss = 1.3664 | Training Acc = 0.9842 | Test Acc = 0.7944 | Best Test Acc = 0.7972
+Epoch 76: Training Loss = 0.0584 | Test Loss = 1.3738 | Training Acc = 0.9850 | Test Acc = 0.7972 | Best Test Acc = 0.7972
+Epoch 77: Training Loss = 0.0566 | Test Loss = 1.3798 | Training Acc = 0.9858 | Test Acc = 0.8000 | Best Test Acc = 0.8000
+Epoch 78: Training Loss = 0.0550 | Test Loss = 1.3828 | Training Acc = 0.9858 | Test Acc = 0.8000 | Best Test Acc = 0.8000
+Epoch 79: Training Loss = 0.0533 | Test Loss = 1.3838 | Training Acc = 0.9883 | Test Acc = 0.7972 | Best Test Acc = 0.8000
+Epoch 80: Training Loss = 0.0515 | Test Loss = 1.3855 | Training Acc = 0.9900 | Test Acc = 0.7972 | Best Test Acc = 0.8000
+Epoch 81: Training Loss = 0.0500 | Test Loss = 1.3896 | Training Acc = 0.9917 | Test Acc = 0.8000 | Best Test Acc = 0.8000
+Epoch 82: Training Loss = 0.0485 | Test Loss = 1.3964 | Training Acc = 0.9933 | Test Acc = 0.8000 | Best Test Acc = 0.8000
+Epoch 83: Training Loss = 0.0469 | Test Loss = 1.4045 | Training Acc = 0.9933 | Test Acc = 0.8000 | Best Test Acc = 0.8000
+Epoch 84: Training Loss = 0.0454 | Test Loss = 1.4110 | Training Acc = 0.9933 | Test Acc = 0.7972 | Best Test Acc = 0.8000
+Epoch 85: Training Loss = 0.0441 | Test Loss = 1.4142 | Training Acc = 0.9933 | Test Acc = 0.7972 | Best Test Acc = 0.8000
+Epoch 86: Training Loss = 0.0427 | Test Loss = 1.4149 | Training Acc = 0.9933 | Test Acc = 0.7972 | Best Test Acc = 0.8000
+Epoch 87: Training Loss = 0.0414 | Test Loss = 1.4156 | Training Acc = 0.9933 | Test Acc = 0.7972 | Best Test Acc = 0.8000
+Epoch 88: Training Loss = 0.0401 | Test Loss = 1.4186 | Training Acc = 0.9933 | Test Acc = 0.7972 | Best Test Acc = 0.8000
+Epoch 89: Training Loss = 0.0389 | Test Loss = 1.4241 | Training Acc = 0.9933 | Test Acc = 0.7944 | Best Test Acc = 0.8000
+Epoch 90: Training Loss = 0.0377 | Test Loss = 1.4302 | Training Acc = 0.9942 | Test Acc = 0.7944 | Best Test Acc = 0.8000
+Epoch 91: Training Loss = 0.0365 | Test Loss = 1.4343 | Training Acc = 0.9958 | Test Acc = 0.7917 | Best Test Acc = 0.8000
+Epoch 92: Training Loss = 0.0355 | Test Loss = 1.4354 | Training Acc = 0.9958 | Test Acc = 0.7917 | Best Test Acc = 0.8000
+Epoch 93: Training Loss = 0.0344 | Test Loss = 1.4352 | Training Acc = 0.9967 | Test Acc = 0.7917 | Best Test Acc = 0.8000
+Epoch 94: Training Loss = 0.0333 | Test Loss = 1.4361 | Training Acc = 0.9967 | Test Acc = 0.7917 | Best Test Acc = 0.8000
+Epoch 95: Training Loss = 0.0323 | Test Loss = 1.4393 | Training Acc = 0.9967 | Test Acc = 0.7889 | Best Test Acc = 0.8000
+Epoch 96: Training Loss = 0.0314 | Test Loss = 1.4441 | Training Acc = 0.9967 | Test Acc = 0.7889 | Best Test Acc = 0.8000
+Epoch 97: Training Loss = 0.0304 | Test Loss = 1.4485 | Training Acc = 0.9967 | Test Acc = 0.7917 | Best Test Acc = 0.8000
+Epoch 98: Training Loss = 0.0295 | Test Loss = 1.4509 | Training Acc = 0.9983 | Test Acc = 0.7917 | Best Test Acc = 0.8000
+Epoch 99: Training Loss = 0.0286 | Test Loss = 1.4516 | Training Acc = 0.9983 | Test Acc = 0.7917 | Best Test Acc = 0.8000
+Epoch 100: Training Loss = 0.0277 | Test Loss = 1.4524 | Training Acc = 0.9983 | Test Acc = 0.7917 | Best Test Acc = 0.8000
+Epoch 101: Training Loss = 0.0269 | Test Loss = 1.4549 | Training Acc = 0.9983 | Test Acc = 0.7917 | Best Test Acc = 0.8000
+Epoch 102: Training Loss = 0.0261 | Test Loss = 1.4592 | Training Acc = 0.9992 | Test Acc = 0.7972 | Best Test Acc = 0.8000
+Epoch 103: Training Loss = 0.0253 | Test Loss = 1.4638 | Training Acc = 0.9992 | Test Acc = 0.7944 | Best Test Acc = 0.8000
+Epoch 104: Training Loss = 0.0246 | Test Loss = 1.4672 | Training Acc = 0.9992 | Test Acc = 0.7972 | Best Test Acc = 0.8000
+Epoch 105: Training Loss = 0.0238 | Test Loss = 1.4689 | Training Acc = 0.9992 | Test Acc = 0.7972 | Best Test Acc = 0.8000
+Epoch 106: Training Loss = 0.0231 | Test Loss = 1.4699 | Training Acc = 0.9992 | Test Acc = 0.7972 | Best Test Acc = 0.8000
+Epoch 107: Training Loss = 0.0225 | Test Loss = 1.4716 | Training Acc = 0.9992 | Test Acc = 0.7972 | Best Test Acc = 0.8000
+Epoch 108: Training Loss = 0.0218 | Test Loss = 1.4744 | Training Acc = 0.9992 | Test Acc = 0.8000 | Best Test Acc = 0.8000
+Epoch 109: Training Loss = 0.0211 | Test Loss = 1.4778 | Training Acc = 0.9992 | Test Acc = 0.8000 | Best Test Acc = 0.8000
+Epoch 110: Training Loss = 0.0205 | Test Loss = 1.4807 | Training Acc = 0.9992 | Test Acc = 0.8000 | Best Test Acc = 0.8000
+Epoch 111: Training Loss = 0.0199 | Test Loss = 1.4824 | Training Acc = 0.9992 | Test Acc = 0.8000 | Best Test Acc = 0.8000
+Epoch 112: Training Loss = 0.0193 | Test Loss = 1.4831 | Training Acc = 0.9992 | Test Acc = 0.8000 | Best Test Acc = 0.8000
+Epoch 113: Training Loss = 0.0188 | Test Loss = 1.4838 | Training Acc = 0.9992 | Test Acc = 0.7972 | Best Test Acc = 0.8000
+Epoch 114: Training Loss = 0.0182 | Test Loss = 1.4854 | Training Acc = 0.9992 | Test Acc = 0.7972 | Best Test Acc = 0.8000
+Epoch 115: Training Loss = 0.0177 | Test Loss = 1.4876 | Training Acc = 0.9992 | Test Acc = 0.7972 | Best Test Acc = 0.8000
+Epoch 116: Training Loss = 0.0172 | Test Loss = 1.4899 | Training Acc = 0.9992 | Test Acc = 0.7972 | Best Test Acc = 0.8000
+Epoch 117: Training Loss = 0.0167 | Test Loss = 1.4917 | Training Acc = 0.9992 | Test Acc = 0.7972 | Best Test Acc = 0.8000
+Epoch 118: Training Loss = 0.0163 | Test Loss = 1.4927 | Training Acc = 0.9992 | Test Acc = 0.7972 | Best Test Acc = 0.8000
+Epoch 119: Training Loss = 0.0158 | Test Loss = 1.4933 | Training Acc = 0.9992 | Test Acc = 0.7972 | Best Test Acc = 0.8000
+Epoch 120: Training Loss = 0.0154 | Test Loss = 1.4942 | Training Acc = 0.9992 | Test Acc = 0.8000 | Best Test Acc = 0.8000
+Epoch 121: Training Loss = 0.0149 | Test Loss = 1.4954 | Training Acc = 0.9992 | Test Acc = 0.8000 | Best Test Acc = 0.8000
+Epoch 122: Training Loss = 0.0145 | Test Loss = 1.4970 | Training Acc = 0.9992 | Test Acc = 0.8000 | Best Test Acc = 0.8000
+Epoch 123: Training Loss = 0.0141 | Test Loss = 1.4984 | Training Acc = 1.0000 | Test Acc = 0.8000 | Best Test Acc = 0.8000
+Epoch 124: Training Loss = 0.0138 | Test Loss = 1.4994 | Training Acc = 1.0000 | Test Acc = 0.8000 | Best Test Acc = 0.8000
+Epoch 125: Training Loss = 0.0134 | Test Loss = 1.4999 | Training Acc = 1.0000 | Test Acc = 0.8000 | Best Test Acc = 0.8000
+Epoch 126: Training Loss = 0.0130 | Test Loss = 1.5002 | Training Acc = 1.0000 | Test Acc = 0.8000 | Best Test Acc = 0.8000
+Epoch 127: Training Loss = 0.0127 | Test Loss = 1.5005 | Training Acc = 1.0000 | Test Acc = 0.8000 | Best Test Acc = 0.8000
+Epoch 128: Training Loss = 0.0124 | Test Loss = 1.5011 | Training Acc = 1.0000 | Test Acc = 0.8000 | Best Test Acc = 0.8000
+Epoch 129: Training Loss = 0.0121 | Test Loss = 1.5018 | Training Acc = 1.0000 | Test Acc = 0.8000 | Best Test Acc = 0.8000
+Epoch 130: Training Loss = 0.0118 | Test Loss = 1.5024 | Training Acc = 1.0000 | Test Acc = 0.8000 | Best Test Acc = 0.8000
+Epoch 131: Training Loss = 0.0115 | Test Loss = 1.5028 | Training Acc = 1.0000 | Test Acc = 0.8000 | Best Test Acc = 0.8000
+Epoch 132: Training Loss = 0.0112 | Test Loss = 1.5030 | Training Acc = 1.0000 | Test Acc = 0.8000 | Best Test Acc = 0.8000
+Epoch 133: Training Loss = 0.0109 | Test Loss = 1.5031 | Training Acc = 1.0000 | Test Acc = 0.8028 | Best Test Acc = 0.8028
+Epoch 134: Training Loss = 0.0107 | Test Loss = 1.5032 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 135: Training Loss = 0.0104 | Test Loss = 1.5034 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 136: Training Loss = 0.0102 | Test Loss = 1.5037 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 137: Training Loss = 0.0099 | Test Loss = 1.5042 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 138: Training Loss = 0.0097 | Test Loss = 1.5047 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 139: Training Loss = 0.0095 | Test Loss = 1.5050 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 140: Training Loss = 0.0093 | Test Loss = 1.5051 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 141: Training Loss = 0.0091 | Test Loss = 1.5051 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 142: Training Loss = 0.0089 | Test Loss = 1.5052 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 143: Training Loss = 0.0087 | Test Loss = 1.5055 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 144: Training Loss = 0.0085 | Test Loss = 1.5058 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 145: Training Loss = 0.0084 | Test Loss = 1.5062 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 146: Training Loss = 0.0082 | Test Loss = 1.5064 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 147: Training Loss = 0.0080 | Test Loss = 1.5066 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 148: Training Loss = 0.0079 | Test Loss = 1.5066 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 149: Training Loss = 0.0077 | Test Loss = 1.5065 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 150: Training Loss = 0.0076 | Test Loss = 1.5065 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 151: Training Loss = 0.0074 | Test Loss = 1.5067 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 152: Training Loss = 0.0073 | Test Loss = 1.5069 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 153: Training Loss = 0.0071 | Test Loss = 1.5071 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 154: Training Loss = 0.0070 | Test Loss = 1.5073 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 155: Training Loss = 0.0069 | Test Loss = 1.5073 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 156: Training Loss = 0.0068 | Test Loss = 1.5073 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 157: Training Loss = 0.0066 | Test Loss = 1.5073 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 158: Training Loss = 0.0065 | Test Loss = 1.5073 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 159: Training Loss = 0.0064 | Test Loss = 1.5074 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 160: Training Loss = 0.0063 | Test Loss = 1.5076 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 161: Training Loss = 0.0062 | Test Loss = 1.5077 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 162: Training Loss = 0.0061 | Test Loss = 1.5078 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 163: Training Loss = 0.0060 | Test Loss = 1.5078 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 164: Training Loss = 0.0059 | Test Loss = 1.5078 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 165: Training Loss = 0.0058 | Test Loss = 1.5078 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 166: Training Loss = 0.0057 | Test Loss = 1.5077 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 167: Training Loss = 0.0056 | Test Loss = 1.5078 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 168: Training Loss = 0.0055 | Test Loss = 1.5078 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 169: Training Loss = 0.0055 | Test Loss = 1.5079 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 170: Training Loss = 0.0054 | Test Loss = 1.5079 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 171: Training Loss = 0.0053 | Test Loss = 1.5079 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 172: Training Loss = 0.0052 | Test Loss = 1.5078 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 173: Training Loss = 0.0051 | Test Loss = 1.5078 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 174: Training Loss = 0.0051 | Test Loss = 1.5078 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 175: Training Loss = 0.0050 | Test Loss = 1.5077 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 176: Training Loss = 0.0049 | Test Loss = 1.5077 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 177: Training Loss = 0.0049 | Test Loss = 1.5078 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 178: Training Loss = 0.0048 | Test Loss = 1.5078 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 179: Training Loss = 0.0047 | Test Loss = 1.5078 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 180: Training Loss = 0.0047 | Test Loss = 1.5078 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 181: Training Loss = 0.0046 | Test Loss = 1.5078 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 182: Training Loss = 0.0045 | Test Loss = 1.5078 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 183: Training Loss = 0.0045 | Test Loss = 1.5078 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 184: Training Loss = 0.0044 | Test Loss = 1.5078 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 185: Training Loss = 0.0044 | Test Loss = 1.5078 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 186: Training Loss = 0.0043 | Test Loss = 1.5078 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 187: Training Loss = 0.0042 | Test Loss = 1.5078 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 188: Training Loss = 0.0042 | Test Loss = 1.5079 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 189: Training Loss = 0.0041 | Test Loss = 1.5079 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 190: Training Loss = 0.0041 | Test Loss = 1.5079 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 191: Training Loss = 0.0040 | Test Loss = 1.5080 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 192: Training Loss = 0.0040 | Test Loss = 1.5080 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 193: Training Loss = 0.0039 | Test Loss = 1.5080 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 194: Training Loss = 0.0039 | Test Loss = 1.5081 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 195: Training Loss = 0.0039 | Test Loss = 1.5081 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 196: Training Loss = 0.0038 | Test Loss = 1.5082 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 197: Training Loss = 0.0038 | Test Loss = 1.5082 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 198: Training Loss = 0.0037 | Test Loss = 1.5083 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Epoch 199: Training Loss = 0.0037 | Test Loss = 1.5084 | Training Acc = 1.0000 | Test Acc = 0.8056 | Best Test Acc = 0.8056
+Restored best checkpoint from Epoch 134 using overall selection
+Class 0: 0.9667 (58/60)
+Class 1: 0.9500 (57/60)
+Class 2: 0.0000 (0/60)
+Class 3: 0.9833 (59/60)
+Class 4: 0.9667 (58/60)
+Class 5: 0.9667 (58/60)
+Generating t-SNE visualization for test data:
+Saved best baseline continual checkpoint to: ./Fig_version_1/run_baseline_continual/model.pth

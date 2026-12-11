@@ -1,0 +1,274 @@
+Namespace(epochs=200, lr=0.01, unlearn='5', unweight=-0.5, test_size=0.2, model_name='baseline_unlearn_class2', save_path='./Fig_version_1/run_baseline_unlearn/model.pth', tsne_save_dir='./Fig_version_1/run_baseline_unlearn', unlearn_class=2, cuda='cuda:0', seed=10, gpu_id=3)
+cpu
+unlearning people id set is [2]
+
+原始数据集大小: 1500
+原始划分结果:
+  训练集大小: 1200
+  验证集大小: 300
+
+过滤后的训练集大小: 960 (移除了240个样本)
+验证集保持原样大小: 300 (包含所有类别)
+
+从训练集中移除的样本统计:
+总移除样本数: 240
+被移除的类别分布:
+  类别 2: 240 个样本
+
+验证集类别分布 (包含所有类别):
+  类别 0: 60 个样本
+  类别 1: 60 个样本
+  类别 2: 60 个样本
+  类别 3: 60 个样本
+  类别 4: 60 个样本
+
+训练集被移除类别后的分布:
+  类别 0: 240 个样本
+  类别 1: 240 个样本
+  类别 3: 240 个样本
+  类别 4: 240 个样本
+
+Final dataset sizes:
+Training set size: 960 samples
+Validation set size: 300 samples
+train unlearning model
+
+Original model parameters:
+Layers:
+- PerPatchMLP.mlp.weight of size torch.Size([20, 16]) -> trainable
+- MixerStack.0.0.layer_norm.gamma of size torch.Size([20]) -> trainable
+- MixerStack.0.0.mlp1.weight of size torch.Size([32, 16]) -> trainable
+- MixerStack.0.0.mlp2.weight of size torch.Size([16, 32]) -> trainable
+- MixerStack.0.1.layer_norm.gamma of size torch.Size([20]) -> trainable
+- MixerStack.0.1.mlp3.weight of size torch.Size([32, 20]) -> trainable
+- MixerStack.0.1.mlp4.weight of size torch.Size([20, 32]) -> trainable
+- MixerStack.1.0.layer_norm.gamma of size torch.Size([20]) -> trainable
+- MixerStack.1.0.mlp1.weight of size torch.Size([32, 16]) -> trainable
+- MixerStack.1.0.mlp2.weight of size torch.Size([16, 32]) -> trainable
+- MixerStack.1.1.layer_norm.gamma of size torch.Size([20]) -> trainable
+- MixerStack.1.1.mlp3.weight of size torch.Size([32, 20]) -> trainable
+- MixerStack.1.1.mlp4.weight of size torch.Size([20, 32]) -> trainable
+- OutputMLP.layer_norm.gamma of size torch.Size([20]) -> trainable
+- OutputMLP.out_mlp.weight of size torch.Size([6, 20]) -> trainable
+
+Trainable parameters: 5148
+Untrainable parameters: 0
+Total parameters: 5148
+Percent trainable: 100.0%
+Size of trainable parameters: 0.02 mb
+
+Starting unlearning training for 200 epochs...
+Epoch 0: Training Loss = 1.9830 | Test Loss = 1.7915 | Training Acc = 0.2490 | Test Acc = 0.2000 | Target Test Acc = 0.0000 | Remain Test Acc = 0.2500
+Epoch 1: Training Loss = 1.6049 | Test Loss = 1.7515 | Training Acc = 0.2500 | Test Acc = 0.2000 | Target Test Acc = 0.0000 | Remain Test Acc = 0.2500
+Epoch 2: Training Loss = 1.5193 | Test Loss = 1.7676 | Training Acc = 0.2500 | Test Acc = 0.2033 | Target Test Acc = 0.0000 | Remain Test Acc = 0.2542
+Epoch 3: Training Loss = 1.4715 | Test Loss = 1.8205 | Training Acc = 0.2542 | Test Acc = 0.2000 | Target Test Acc = 0.0000 | Remain Test Acc = 0.2500
+Epoch 4: Training Loss = 1.4454 | Test Loss = 1.8665 | Training Acc = 0.2500 | Test Acc = 0.2200 | Target Test Acc = 0.0000 | Remain Test Acc = 0.2750
+Epoch 5: Training Loss = 1.4265 | Test Loss = 1.8974 | Training Acc = 0.2740 | Test Acc = 0.2167 | Target Test Acc = 0.0000 | Remain Test Acc = 0.2708
+Epoch 6: Training Loss = 1.4065 | Test Loss = 1.9243 | Training Acc = 0.2677 | Test Acc = 0.3267 | Target Test Acc = 0.0000 | Remain Test Acc = 0.4083
+Epoch 7: Training Loss = 1.3858 | Test Loss = 1.9493 | Training Acc = 0.4094 | Test Acc = 0.2700 | Target Test Acc = 0.0000 | Remain Test Acc = 0.3375
+Epoch 8: Training Loss = 1.3744 | Test Loss = 1.9590 | Training Acc = 0.3438 | Test Acc = 0.3100 | Target Test Acc = 0.0000 | Remain Test Acc = 0.3875
+Epoch 9: Training Loss = 1.3573 | Test Loss = 1.9749 | Training Acc = 0.3490 | Test Acc = 0.3300 | Target Test Acc = 0.0000 | Remain Test Acc = 0.4125
+Epoch 10: Training Loss = 1.3419 | Test Loss = 1.9686 | Training Acc = 0.4135 | Test Acc = 0.2733 | Target Test Acc = 0.0000 | Remain Test Acc = 0.3417
+Epoch 11: Training Loss = 1.3152 | Test Loss = 1.9640 | Training Acc = 0.3656 | Test Acc = 0.3433 | Target Test Acc = 0.0000 | Remain Test Acc = 0.4292
+Epoch 12: Training Loss = 1.2957 | Test Loss = 1.8886 | Training Acc = 0.4646 | Test Acc = 0.4133 | Target Test Acc = 0.0000 | Remain Test Acc = 0.5167
+Epoch 13: Training Loss = 1.2184 | Test Loss = 1.7873 | Training Acc = 0.5312 | Test Acc = 0.4233 | Target Test Acc = 0.0000 | Remain Test Acc = 0.5292
+Epoch 14: Training Loss = 1.1584 | Test Loss = 1.7265 | Training Acc = 0.5260 | Test Acc = 0.3400 | Target Test Acc = 0.0000 | Remain Test Acc = 0.4250
+Epoch 15: Training Loss = 1.1963 | Test Loss = 1.7597 | Training Acc = 0.4156 | Test Acc = 0.3333 | Target Test Acc = 0.0000 | Remain Test Acc = 0.4167
+Epoch 16: Training Loss = 1.2632 | Test Loss = 1.5839 | Training Acc = 0.3812 | Test Acc = 0.4867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.6083
+Epoch 17: Training Loss = 1.0049 | Test Loss = 1.7770 | Training Acc = 0.6333 | Test Acc = 0.3833 | Target Test Acc = 0.0000 | Remain Test Acc = 0.4792
+Epoch 18: Training Loss = 1.1711 | Test Loss = 1.5996 | Training Acc = 0.4896 | Test Acc = 0.5067 | Target Test Acc = 0.0000 | Remain Test Acc = 0.6333
+Epoch 19: Training Loss = 0.9012 | Test Loss = 1.6620 | Training Acc = 0.6594 | Test Acc = 0.4500 | Target Test Acc = 0.0000 | Remain Test Acc = 0.5625
+Epoch 20: Training Loss = 1.0033 | Test Loss = 1.6012 | Training Acc = 0.5854 | Test Acc = 0.5067 | Target Test Acc = 0.0000 | Remain Test Acc = 0.6333
+Epoch 21: Training Loss = 0.8595 | Test Loss = 1.6815 | Training Acc = 0.6615 | Test Acc = 0.5100 | Target Test Acc = 0.0000 | Remain Test Acc = 0.6375
+Epoch 22: Training Loss = 0.8743 | Test Loss = 1.6169 | Training Acc = 0.6635 | Test Acc = 0.5433 | Target Test Acc = 0.0000 | Remain Test Acc = 0.6792
+Epoch 23: Training Loss = 0.7995 | Test Loss = 1.5309 | Training Acc = 0.6906 | Test Acc = 0.5433 | Target Test Acc = 0.0000 | Remain Test Acc = 0.6792
+Epoch 24: Training Loss = 0.7824 | Test Loss = 1.4862 | Training Acc = 0.6677 | Test Acc = 0.5433 | Target Test Acc = 0.0000 | Remain Test Acc = 0.6792
+Epoch 25: Training Loss = 0.7386 | Test Loss = 1.5454 | Training Acc = 0.6896 | Test Acc = 0.5433 | Target Test Acc = 0.0000 | Remain Test Acc = 0.6792
+Epoch 26: Training Loss = 0.7290 | Test Loss = 1.4858 | Training Acc = 0.7094 | Test Acc = 0.6100 | Target Test Acc = 0.0000 | Remain Test Acc = 0.7625
+Epoch 27: Training Loss = 0.6257 | Test Loss = 1.5002 | Training Acc = 0.7750 | Test Acc = 0.6367 | Target Test Acc = 0.0000 | Remain Test Acc = 0.7958
+Epoch 28: Training Loss = 0.6205 | Test Loss = 1.5297 | Training Acc = 0.7688 | Test Acc = 0.6467 | Target Test Acc = 0.0000 | Remain Test Acc = 0.8083
+Epoch 29: Training Loss = 0.5584 | Test Loss = 1.5782 | Training Acc = 0.8083 | Test Acc = 0.6333 | Target Test Acc = 0.0000 | Remain Test Acc = 0.7917
+Epoch 30: Training Loss = 0.5514 | Test Loss = 1.4371 | Training Acc = 0.8021 | Test Acc = 0.6367 | Target Test Acc = 0.0000 | Remain Test Acc = 0.7958
+Epoch 31: Training Loss = 0.4987 | Test Loss = 1.3724 | Training Acc = 0.8063 | Test Acc = 0.6867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.8583
+Epoch 32: Training Loss = 0.4446 | Test Loss = 1.4067 | Training Acc = 0.8406 | Test Acc = 0.6733 | Target Test Acc = 0.0000 | Remain Test Acc = 0.8417
+Epoch 33: Training Loss = 0.4217 | Test Loss = 1.3481 | Training Acc = 0.8521 | Test Acc = 0.6833 | Target Test Acc = 0.0000 | Remain Test Acc = 0.8542
+Epoch 34: Training Loss = 0.4038 | Test Loss = 1.3320 | Training Acc = 0.8615 | Test Acc = 0.6967 | Target Test Acc = 0.0000 | Remain Test Acc = 0.8708
+Epoch 35: Training Loss = 0.3638 | Test Loss = 1.3305 | Training Acc = 0.8698 | Test Acc = 0.7000 | Target Test Acc = 0.0000 | Remain Test Acc = 0.8750
+Epoch 36: Training Loss = 0.3405 | Test Loss = 1.2882 | Training Acc = 0.8781 | Test Acc = 0.7033 | Target Test Acc = 0.0000 | Remain Test Acc = 0.8792
+Epoch 37: Training Loss = 0.3047 | Test Loss = 1.3836 | Training Acc = 0.9000 | Test Acc = 0.7133 | Target Test Acc = 0.0000 | Remain Test Acc = 0.8917
+Epoch 38: Training Loss = 0.2778 | Test Loss = 1.3549 | Training Acc = 0.9094 | Test Acc = 0.7167 | Target Test Acc = 0.0000 | Remain Test Acc = 0.8958
+Epoch 39: Training Loss = 0.2482 | Test Loss = 1.3228 | Training Acc = 0.9229 | Test Acc = 0.7133 | Target Test Acc = 0.0000 | Remain Test Acc = 0.8917
+Epoch 40: Training Loss = 0.2361 | Test Loss = 1.3670 | Training Acc = 0.9260 | Test Acc = 0.7233 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9042
+Epoch 41: Training Loss = 0.2104 | Test Loss = 1.3523 | Training Acc = 0.9385 | Test Acc = 0.7300 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9125
+Epoch 42: Training Loss = 0.1894 | Test Loss = 1.3689 | Training Acc = 0.9406 | Test Acc = 0.7333 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9167
+Epoch 43: Training Loss = 0.1699 | Test Loss = 1.3101 | Training Acc = 0.9469 | Test Acc = 0.7367 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9208
+Epoch 44: Training Loss = 0.1567 | Test Loss = 1.3650 | Training Acc = 0.9490 | Test Acc = 0.7433 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9292
+Epoch 45: Training Loss = 0.1386 | Test Loss = 1.3930 | Training Acc = 0.9563 | Test Acc = 0.7400 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9250
+Epoch 46: Training Loss = 0.1287 | Test Loss = 1.4084 | Training Acc = 0.9625 | Test Acc = 0.7400 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9250
+Epoch 47: Training Loss = 0.1128 | Test Loss = 1.3703 | Training Acc = 0.9615 | Test Acc = 0.7500 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9375
+Epoch 48: Training Loss = 0.1011 | Test Loss = 1.3922 | Training Acc = 0.9740 | Test Acc = 0.7533 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9417
+Epoch 49: Training Loss = 0.0941 | Test Loss = 1.4283 | Training Acc = 0.9719 | Test Acc = 0.7500 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9375
+Epoch 50: Training Loss = 0.0824 | Test Loss = 1.4326 | Training Acc = 0.9812 | Test Acc = 0.7467 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9333
+Epoch 51: Training Loss = 0.0691 | Test Loss = 1.4171 | Training Acc = 0.9812 | Test Acc = 0.7567 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9458
+Epoch 52: Training Loss = 0.0569 | Test Loss = 1.4239 | Training Acc = 0.9896 | Test Acc = 0.7600 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9500
+Epoch 53: Training Loss = 0.0546 | Test Loss = 1.4549 | Training Acc = 0.9917 | Test Acc = 0.7567 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9458
+Epoch 54: Training Loss = 0.0498 | Test Loss = 1.4724 | Training Acc = 0.9896 | Test Acc = 0.7633 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9542
+Epoch 55: Training Loss = 0.0392 | Test Loss = 1.4777 | Training Acc = 0.9958 | Test Acc = 0.7700 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9625
+Epoch 56: Training Loss = 0.0397 | Test Loss = 1.4806 | Training Acc = 0.9958 | Test Acc = 0.7633 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9542
+Epoch 57: Training Loss = 0.0367 | Test Loss = 1.4722 | Training Acc = 0.9938 | Test Acc = 0.7733 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9667
+Epoch 58: Training Loss = 0.0289 | Test Loss = 1.4961 | Training Acc = 0.9969 | Test Acc = 0.7767 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9708
+Epoch 59: Training Loss = 0.0293 | Test Loss = 1.5189 | Training Acc = 0.9958 | Test Acc = 0.7833 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9792
+Epoch 60: Training Loss = 0.0237 | Test Loss = 1.5338 | Training Acc = 0.9969 | Test Acc = 0.7733 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9667
+Epoch 61: Training Loss = 0.0220 | Test Loss = 1.5424 | Training Acc = 0.9969 | Test Acc = 0.7800 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9750
+Epoch 62: Training Loss = 0.0177 | Test Loss = 1.5618 | Training Acc = 0.9979 | Test Acc = 0.7767 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9708
+Epoch 63: Training Loss = 0.0172 | Test Loss = 1.5616 | Training Acc = 0.9979 | Test Acc = 0.7733 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9667
+Epoch 64: Training Loss = 0.0146 | Test Loss = 1.5675 | Training Acc = 0.9990 | Test Acc = 0.7733 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9667
+Epoch 65: Training Loss = 0.0120 | Test Loss = 1.5770 | Training Acc = 0.9990 | Test Acc = 0.7833 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9792
+Epoch 66: Training Loss = 0.0110 | Test Loss = 1.5857 | Training Acc = 1.0000 | Test Acc = 0.7833 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9792
+Epoch 67: Training Loss = 0.0101 | Test Loss = 1.5912 | Training Acc = 1.0000 | Test Acc = 0.7833 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9792
+Epoch 68: Training Loss = 0.0075 | Test Loss = 1.6001 | Training Acc = 1.0000 | Test Acc = 0.7800 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9750
+Epoch 69: Training Loss = 0.0077 | Test Loss = 1.6089 | Training Acc = 1.0000 | Test Acc = 0.7800 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9750
+Epoch 70: Training Loss = 0.0062 | Test Loss = 1.6193 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 71: Training Loss = 0.0065 | Test Loss = 1.6263 | Training Acc = 1.0000 | Test Acc = 0.7833 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9792
+Epoch 72: Training Loss = 0.0049 | Test Loss = 1.6369 | Training Acc = 1.0000 | Test Acc = 0.7800 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9750
+Epoch 73: Training Loss = 0.0048 | Test Loss = 1.6463 | Training Acc = 1.0000 | Test Acc = 0.7800 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9750
+Epoch 74: Training Loss = 0.0049 | Test Loss = 1.6516 | Training Acc = 1.0000 | Test Acc = 0.7800 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9750
+Epoch 75: Training Loss = 0.0040 | Test Loss = 1.6533 | Training Acc = 1.0000 | Test Acc = 0.7833 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9792
+Epoch 76: Training Loss = 0.0035 | Test Loss = 1.6541 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 77: Training Loss = 0.0034 | Test Loss = 1.6560 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 78: Training Loss = 0.0030 | Test Loss = 1.6600 | Training Acc = 1.0000 | Test Acc = 0.7833 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9792
+Epoch 79: Training Loss = 0.0028 | Test Loss = 1.6662 | Training Acc = 1.0000 | Test Acc = 0.7833 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9792
+Epoch 80: Training Loss = 0.0027 | Test Loss = 1.6737 | Training Acc = 1.0000 | Test Acc = 0.7833 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9792
+Epoch 81: Training Loss = 0.0025 | Test Loss = 1.6815 | Training Acc = 1.0000 | Test Acc = 0.7833 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9792
+Epoch 82: Training Loss = 0.0022 | Test Loss = 1.6887 | Training Acc = 1.0000 | Test Acc = 0.7833 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9792
+Epoch 83: Training Loss = 0.0021 | Test Loss = 1.6944 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 84: Training Loss = 0.0021 | Test Loss = 1.6979 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 85: Training Loss = 0.0020 | Test Loss = 1.6994 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 86: Training Loss = 0.0018 | Test Loss = 1.6998 | Training Acc = 1.0000 | Test Acc = 0.7833 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9792
+Epoch 87: Training Loss = 0.0017 | Test Loss = 1.7000 | Training Acc = 1.0000 | Test Acc = 0.7833 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9792
+Epoch 88: Training Loss = 0.0016 | Test Loss = 1.7006 | Training Acc = 1.0000 | Test Acc = 0.7833 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9792
+Epoch 89: Training Loss = 0.0016 | Test Loss = 1.7022 | Training Acc = 1.0000 | Test Acc = 0.7833 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9792
+Epoch 90: Training Loss = 0.0015 | Test Loss = 1.7050 | Training Acc = 1.0000 | Test Acc = 0.7833 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9792
+Epoch 91: Training Loss = 0.0015 | Test Loss = 1.7088 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 92: Training Loss = 0.0014 | Test Loss = 1.7131 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 93: Training Loss = 0.0014 | Test Loss = 1.7176 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 94: Training Loss = 0.0013 | Test Loss = 1.7220 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 95: Training Loss = 0.0013 | Test Loss = 1.7262 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 96: Training Loss = 0.0012 | Test Loss = 1.7301 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 97: Training Loss = 0.0012 | Test Loss = 1.7337 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 98: Training Loss = 0.0012 | Test Loss = 1.7370 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 99: Training Loss = 0.0011 | Test Loss = 1.7401 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 100: Training Loss = 0.0011 | Test Loss = 1.7429 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 101: Training Loss = 0.0011 | Test Loss = 1.7455 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 102: Training Loss = 0.0011 | Test Loss = 1.7479 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 103: Training Loss = 0.0010 | Test Loss = 1.7502 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 104: Training Loss = 0.0010 | Test Loss = 1.7523 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 105: Training Loss = 0.0010 | Test Loss = 1.7543 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 106: Training Loss = 0.0010 | Test Loss = 1.7563 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 107: Training Loss = 0.0010 | Test Loss = 1.7582 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 108: Training Loss = 0.0009 | Test Loss = 1.7602 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 109: Training Loss = 0.0009 | Test Loss = 1.7622 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 110: Training Loss = 0.0009 | Test Loss = 1.7644 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 111: Training Loss = 0.0009 | Test Loss = 1.7667 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 112: Training Loss = 0.0009 | Test Loss = 1.7692 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 113: Training Loss = 0.0009 | Test Loss = 1.7719 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 114: Training Loss = 0.0008 | Test Loss = 1.7746 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 115: Training Loss = 0.0008 | Test Loss = 1.7773 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 116: Training Loss = 0.0008 | Test Loss = 1.7799 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 117: Training Loss = 0.0008 | Test Loss = 1.7825 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 118: Training Loss = 0.0008 | Test Loss = 1.7849 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 119: Training Loss = 0.0008 | Test Loss = 1.7872 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 120: Training Loss = 0.0008 | Test Loss = 1.7893 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 121: Training Loss = 0.0008 | Test Loss = 1.7912 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 122: Training Loss = 0.0008 | Test Loss = 1.7930 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 123: Training Loss = 0.0007 | Test Loss = 1.7947 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 124: Training Loss = 0.0007 | Test Loss = 1.7963 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 125: Training Loss = 0.0007 | Test Loss = 1.7979 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 126: Training Loss = 0.0007 | Test Loss = 1.7995 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 127: Training Loss = 0.0007 | Test Loss = 1.8010 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 128: Training Loss = 0.0007 | Test Loss = 1.8026 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 129: Training Loss = 0.0007 | Test Loss = 1.8041 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 130: Training Loss = 0.0007 | Test Loss = 1.8057 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 131: Training Loss = 0.0007 | Test Loss = 1.8073 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 132: Training Loss = 0.0007 | Test Loss = 1.8088 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 133: Training Loss = 0.0007 | Test Loss = 1.8104 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 134: Training Loss = 0.0007 | Test Loss = 1.8119 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 135: Training Loss = 0.0006 | Test Loss = 1.8134 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 136: Training Loss = 0.0006 | Test Loss = 1.8149 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 137: Training Loss = 0.0006 | Test Loss = 1.8164 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 138: Training Loss = 0.0006 | Test Loss = 1.8179 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 139: Training Loss = 0.0006 | Test Loss = 1.8194 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 140: Training Loss = 0.0006 | Test Loss = 1.8209 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 141: Training Loss = 0.0006 | Test Loss = 1.8224 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 142: Training Loss = 0.0006 | Test Loss = 1.8240 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 143: Training Loss = 0.0006 | Test Loss = 1.8255 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 144: Training Loss = 0.0006 | Test Loss = 1.8270 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 145: Training Loss = 0.0006 | Test Loss = 1.8286 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 146: Training Loss = 0.0006 | Test Loss = 1.8302 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 147: Training Loss = 0.0006 | Test Loss = 1.8317 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 148: Training Loss = 0.0006 | Test Loss = 1.8333 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 149: Training Loss = 0.0006 | Test Loss = 1.8348 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 150: Training Loss = 0.0006 | Test Loss = 1.8363 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 151: Training Loss = 0.0006 | Test Loss = 1.8379 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 152: Training Loss = 0.0005 | Test Loss = 1.8394 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 153: Training Loss = 0.0005 | Test Loss = 1.8408 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 154: Training Loss = 0.0005 | Test Loss = 1.8423 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 155: Training Loss = 0.0005 | Test Loss = 1.8438 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 156: Training Loss = 0.0005 | Test Loss = 1.8453 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 157: Training Loss = 0.0005 | Test Loss = 1.8467 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 158: Training Loss = 0.0005 | Test Loss = 1.8482 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 159: Training Loss = 0.0005 | Test Loss = 1.8496 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 160: Training Loss = 0.0005 | Test Loss = 1.8511 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 161: Training Loss = 0.0005 | Test Loss = 1.8525 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 162: Training Loss = 0.0005 | Test Loss = 1.8539 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 163: Training Loss = 0.0005 | Test Loss = 1.8554 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 164: Training Loss = 0.0005 | Test Loss = 1.8568 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 165: Training Loss = 0.0005 | Test Loss = 1.8581 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 166: Training Loss = 0.0005 | Test Loss = 1.8595 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 167: Training Loss = 0.0005 | Test Loss = 1.8609 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 168: Training Loss = 0.0005 | Test Loss = 1.8622 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 169: Training Loss = 0.0005 | Test Loss = 1.8636 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 170: Training Loss = 0.0005 | Test Loss = 1.8649 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 171: Training Loss = 0.0005 | Test Loss = 1.8663 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 172: Training Loss = 0.0005 | Test Loss = 1.8676 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 173: Training Loss = 0.0005 | Test Loss = 1.8690 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 174: Training Loss = 0.0005 | Test Loss = 1.8703 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 175: Training Loss = 0.0004 | Test Loss = 1.8717 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 176: Training Loss = 0.0004 | Test Loss = 1.8730 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 177: Training Loss = 0.0004 | Test Loss = 1.8744 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 178: Training Loss = 0.0004 | Test Loss = 1.8757 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 179: Training Loss = 0.0004 | Test Loss = 1.8770 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 180: Training Loss = 0.0004 | Test Loss = 1.8783 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 181: Training Loss = 0.0004 | Test Loss = 1.8796 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 182: Training Loss = 0.0004 | Test Loss = 1.8809 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 183: Training Loss = 0.0004 | Test Loss = 1.8822 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 184: Training Loss = 0.0004 | Test Loss = 1.8835 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 185: Training Loss = 0.0004 | Test Loss = 1.8848 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 186: Training Loss = 0.0004 | Test Loss = 1.8860 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 187: Training Loss = 0.0004 | Test Loss = 1.8873 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 188: Training Loss = 0.0004 | Test Loss = 1.8885 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 189: Training Loss = 0.0004 | Test Loss = 1.8898 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 190: Training Loss = 0.0004 | Test Loss = 1.8910 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 191: Training Loss = 0.0004 | Test Loss = 1.8923 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 192: Training Loss = 0.0004 | Test Loss = 1.8935 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 193: Training Loss = 0.0004 | Test Loss = 1.8947 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 194: Training Loss = 0.0004 | Test Loss = 1.8959 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 195: Training Loss = 0.0004 | Test Loss = 1.8972 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 196: Training Loss = 0.0004 | Test Loss = 1.8984 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 197: Training Loss = 0.0004 | Test Loss = 1.8996 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 198: Training Loss = 0.0004 | Test Loss = 1.9008 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Epoch 199: Training Loss = 0.0004 | Test Loss = 1.9020 | Training Acc = 1.0000 | Test Acc = 0.7867 | Target Test Acc = 0.0000 | Remain Test Acc = 0.9833
+Calculating per-class accuracy for the best model:
+Class 0: 1.0000 (60/60)
+Class 1: 0.9667 (58/60)
+Class 2: 0.0000 (0/60)
+Class 3: 0.9667 (58/60)
+Class 4: 1.0000 (60/60)
+
+==================================================
+Final Training Accuracy: 100.00%
+Final Validation Accuracy: 78.67%
+Unlearned classes: [2]
+Unlearned accuracy: 0.00%
+Remain accuracy: 98.33%
+==================================================

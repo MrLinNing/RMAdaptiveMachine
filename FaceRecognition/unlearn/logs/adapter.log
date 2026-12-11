@@ -1,0 +1,394 @@
+Namespace(epochs=19, lr=0.003, unlearn='5', unweight=-0.5, test_size=0.2, model_name='lora_unlearn_class2_r8_lr0p003_epoch18', tsne_save_dir='./Fig_version_1/run_unlearn', save_path='./Fig_version_1/run_unlearn/model.pth', lora_rank=8, lora_layers='last_block', unlearn_class=2, cuda='cuda:0', seed=10, gpu_id=1)
+cpu
+unlearning people id set is [2]
+./main_mixer_unlearn.py:130: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:254.)
+  augmented_X = torch.tensor(augmented_X, dtype=torch.float32).reshape(-1, 1, 64, 64)
+
+Dataset split:
+Training set size: 1200 samples (classes 0–4)
+Validation set size: 300 samples (classes 0–5)
+Training set class distribution:
+Class 0: 240 samples
+Class 1: 240 samples
+Class 2: 240 samples
+Class 3: 240 samples
+Class 4: 240 samples
+Class 5: 0 samples
+Validation set class distribution:
+Class 0: 60 samples
+Class 1: 60 samples
+Class 2: 60 samples
+Class 3: 60 samples
+Class 4: 60 samples
+Class 5: 0 samples
+train unlearning model
+
+Original model parameters:
+Layers:
+- PerPatchMLP.mlp.weight of size torch.Size([20, 16]) -> trainable
+- MixerStack.0.0.layer_norm.gamma of size torch.Size([20]) -> trainable
+- MixerStack.0.0.mlp1.weight of size torch.Size([32, 16]) -> trainable
+- MixerStack.0.0.mlp2.weight of size torch.Size([16, 32]) -> trainable
+- MixerStack.0.1.layer_norm.gamma of size torch.Size([20]) -> trainable
+- MixerStack.0.1.mlp3.weight of size torch.Size([32, 20]) -> trainable
+- MixerStack.0.1.mlp4.weight of size torch.Size([20, 32]) -> trainable
+- MixerStack.1.0.layer_norm.gamma of size torch.Size([20]) -> trainable
+- MixerStack.1.0.mlp1.weight of size torch.Size([32, 16]) -> trainable
+- MixerStack.1.0.mlp2.weight of size torch.Size([16, 32]) -> trainable
+- MixerStack.1.1.layer_norm.gamma of size torch.Size([20]) -> trainable
+- MixerStack.1.1.mlp3.weight of size torch.Size([32, 20]) -> trainable
+- MixerStack.1.1.mlp4.weight of size torch.Size([20, 32]) -> trainable
+- OutputMLP.layer_norm.gamma of size torch.Size([20]) -> trainable
+- OutputMLP.out_mlp.weight of size torch.Size([6, 20]) -> trainable
+
+Trainable parameters: 5148
+Untrainable parameters: 0
+Total parameters: 5148
+Percent trainable: 100.0%
+Size of trainable parameters: 0.02 mb
+Processing target module: MixerStack.0.1
+Processing target module: MixerStack.1.1
+Added LoRA branch: lora1 with rank=8
+  Created LoRALinear_Attention with branch 'lora1' at: MixerStack.1.1.mlp3
+Added LoRA branch: lora1 with rank=8
+  Created LoRALinear_Attention with branch 'lora1' at: MixerStack.1.1.mlp4
+Processing target module: OutputMLP
+Added LoRA branch: lora1 with rank=8
+  Created LoRALinear_Attention with branch 'lora1' at: OutputMLP.out_mlp
+
+Updated model parameters:
+Layers:
+- PerPatchMLP.mlp.weight of size torch.Size([20, 16]) -> untrainable
+- MixerStack.0.0.layer_norm.gamma of size torch.Size([20]) -> untrainable
+- MixerStack.0.0.mlp1.weight of size torch.Size([32, 16]) -> untrainable
+- MixerStack.0.0.mlp2.weight of size torch.Size([16, 32]) -> untrainable
+- MixerStack.0.1.layer_norm.gamma of size torch.Size([20]) -> untrainable
+- MixerStack.0.1.mlp3.weight of size torch.Size([32, 20]) -> untrainable
+- MixerStack.0.1.mlp4.weight of size torch.Size([20, 32]) -> untrainable
+- MixerStack.1.0.layer_norm.gamma of size torch.Size([20]) -> untrainable
+- MixerStack.1.0.mlp1.weight of size torch.Size([32, 16]) -> untrainable
+- MixerStack.1.0.mlp2.weight of size torch.Size([16, 32]) -> untrainable
+- MixerStack.1.1.layer_norm.gamma of size torch.Size([20]) -> untrainable
+- MixerStack.1.1.mlp3.lora_branches.lora1.A.weight of size torch.Size([8, 20]) -> trainable
+- MixerStack.1.1.mlp3.lora_branches.lora1.B.weight of size torch.Size([32, 8]) -> trainable
+- MixerStack.1.1.mlp3.pretrained.weight of size torch.Size([32, 20]) -> untrainable
+- MixerStack.1.1.mlp4.lora_branches.lora1.A.weight of size torch.Size([8, 32]) -> trainable
+- MixerStack.1.1.mlp4.lora_branches.lora1.B.weight of size torch.Size([20, 8]) -> trainable
+- MixerStack.1.1.mlp4.pretrained.weight of size torch.Size([20, 32]) -> untrainable
+- OutputMLP.layer_norm.gamma of size torch.Size([20]) -> untrainable
+- OutputMLP.out_mlp.lora_branches.lora1.A.weight of size torch.Size([8, 20]) -> trainable
+- OutputMLP.out_mlp.lora_branches.lora1.B.weight of size torch.Size([6, 8]) -> trainable
+- OutputMLP.out_mlp.pretrained.weight of size torch.Size([6, 20]) -> untrainable
+
+Trainable parameters: 1040
+Untrainable parameters: 5148
+Total parameters: 6188
+Percent trainable: 16.80672268907563%
+Size of trainable parameters: 0.00 mb
+
+Trainable parameters by LoRA branch:
+  lora1: 1040
+LoRA layers (3), rank=8: ['MixerStack.1.1.mlp3', 'MixerStack.1.1.mlp4', 'OutputMLP.out_mlp']
+Checkpoint output: checkpoint/best_lora_unlearn_class2_r8_lr0p003_epoch18_model.pth
+
+Parameter gradient status:
+PerPatchMLP.mlp.weight: requires_grad=False
+MixerStack.0.0.layer_norm.gamma: requires_grad=False
+MixerStack.0.0.mlp1.weight: requires_grad=False
+MixerStack.0.0.mlp2.weight: requires_grad=False
+MixerStack.0.1.layer_norm.gamma: requires_grad=False
+MixerStack.0.1.mlp3.weight: requires_grad=False
+MixerStack.0.1.mlp4.weight: requires_grad=False
+MixerStack.1.0.layer_norm.gamma: requires_grad=False
+MixerStack.1.0.mlp1.weight: requires_grad=False
+MixerStack.1.0.mlp2.weight: requires_grad=False
+MixerStack.1.1.layer_norm.gamma: requires_grad=False
+MixerStack.1.1.mlp3.lora_branches.lora1.A.weight: requires_grad=True
+MixerStack.1.1.mlp3.lora_branches.lora1.B.weight: requires_grad=True
+MixerStack.1.1.mlp3.pretrained.weight: requires_grad=False
+MixerStack.1.1.mlp4.lora_branches.lora1.A.weight: requires_grad=True
+MixerStack.1.1.mlp4.lora_branches.lora1.B.weight: requires_grad=True
+MixerStack.1.1.mlp4.pretrained.weight: requires_grad=False
+OutputMLP.layer_norm.gamma: requires_grad=False
+OutputMLP.out_mlp.lora_branches.lora1.A.weight: requires_grad=True
+OutputMLP.out_mlp.lora_branches.lora1.B.weight: requires_grad=True
+OutputMLP.out_mlp.pretrained.weight: requires_grad=False
+
+Starting unlearning training for 19 epochs...
+Epoch 0: Train Loss = 0.0013 | Test Loss = 0.1009
+  Train Acc = 1.0000 | Overall Test Acc = 0.9733
+  Target Classes ([2]) Test Acc = 0.9833
+  Other Classes Test Acc = 0.9708
+
+Per-class Test Accuracy:
+Class 0: 1.0000 (60/60)
+Class 1: 0.9667 (58/60)
+Class 2: 0.9833 (59/60)
+Class 3: 0.9667 (58/60)
+Class 4: 0.9500 (57/60)
+Class 5: N/A (no samples)
+==================================================
+
+Epoch 1: Train Loss = 0.0009 | Test Loss = 0.0975
+  Train Acc = 1.0000 | Overall Test Acc = 0.9700
+  Target Classes ([2]) Test Acc = 0.9667
+  Other Classes Test Acc = 0.9708
+
+Per-class Test Accuracy:
+Class 0: 1.0000 (60/60)
+Class 1: 0.9667 (58/60)
+Class 2: 0.9667 (58/60)
+Class 3: 0.9667 (58/60)
+Class 4: 0.9500 (57/60)
+Class 5: N/A (no samples)
+==================================================
+
+Epoch 2: Train Loss = 0.0006 | Test Loss = 0.0966
+  Train Acc = 1.0000 | Overall Test Acc = 0.9667
+  Target Classes ([2]) Test Acc = 0.9333
+  Other Classes Test Acc = 0.9750
+
+Per-class Test Accuracy:
+Class 0: 1.0000 (60/60)
+Class 1: 0.9667 (58/60)
+Class 2: 0.9333 (56/60)
+Class 3: 0.9833 (59/60)
+Class 4: 0.9500 (57/60)
+Class 5: N/A (no samples)
+==================================================
+
+Epoch 3: Train Loss = 0.0001 | Test Loss = 0.0987
+  Train Acc = 1.0000 | Overall Test Acc = 0.9667
+  Target Classes ([2]) Test Acc = 0.9333
+  Other Classes Test Acc = 0.9750
+
+Per-class Test Accuracy:
+Class 0: 1.0000 (60/60)
+Class 1: 0.9667 (58/60)
+Class 2: 0.9333 (56/60)
+Class 3: 0.9833 (59/60)
+Class 4: 0.9500 (57/60)
+Class 5: N/A (no samples)
+==================================================
+
+Epoch 4: Train Loss = -0.0010 | Test Loss = 0.1048
+  Train Acc = 1.0000 | Overall Test Acc = 0.9600
+  Target Classes ([2]) Test Acc = 0.9000
+  Other Classes Test Acc = 0.9750
+
+Per-class Test Accuracy:
+Class 0: 1.0000 (60/60)
+Class 1: 0.9500 (57/60)
+Class 2: 0.9000 (54/60)
+Class 3: 0.9833 (59/60)
+Class 4: 0.9667 (58/60)
+Class 5: N/A (no samples)
+==================================================
+
+Epoch 5: Train Loss = -0.0030 | Test Loss = 0.1160
+  Train Acc = 0.9983 | Overall Test Acc = 0.9600
+  Target Classes ([2]) Test Acc = 0.9000
+  Other Classes Test Acc = 0.9750
+
+Per-class Test Accuracy:
+Class 0: 1.0000 (60/60)
+Class 1: 0.9500 (57/60)
+Class 2: 0.9000 (54/60)
+Class 3: 0.9833 (59/60)
+Class 4: 0.9667 (58/60)
+Class 5: N/A (no samples)
+==================================================
+
+Epoch 6: Train Loss = -0.0071 | Test Loss = 0.1341
+  Train Acc = 0.9950 | Overall Test Acc = 0.9533
+  Target Classes ([2]) Test Acc = 0.8667
+  Other Classes Test Acc = 0.9750
+
+Per-class Test Accuracy:
+Class 0: 1.0000 (60/60)
+Class 1: 0.9500 (57/60)
+Class 2: 0.8667 (52/60)
+Class 3: 0.9833 (59/60)
+Class 4: 0.9667 (58/60)
+Class 5: N/A (no samples)
+==================================================
+
+Epoch 7: Train Loss = -0.0150 | Test Loss = 0.1622
+  Train Acc = 0.9883 | Overall Test Acc = 0.9433
+  Target Classes ([2]) Test Acc = 0.8000
+  Other Classes Test Acc = 0.9792
+
+Per-class Test Accuracy:
+Class 0: 1.0000 (60/60)
+Class 1: 0.9500 (57/60)
+Class 2: 0.8000 (48/60)
+Class 3: 0.9833 (59/60)
+Class 4: 0.9833 (59/60)
+Class 5: N/A (no samples)
+==================================================
+
+Epoch 8: Train Loss = -0.0291 | Test Loss = 0.2048
+  Train Acc = 0.9725 | Overall Test Acc = 0.9400
+  Target Classes ([2]) Test Acc = 0.7667
+  Other Classes Test Acc = 0.9833
+
+Per-class Test Accuracy:
+Class 0: 1.0000 (60/60)
+Class 1: 0.9500 (57/60)
+Class 2: 0.7667 (46/60)
+Class 3: 0.9833 (59/60)
+Class 4: 1.0000 (60/60)
+Class 5: N/A (no samples)
+==================================================
+
+Epoch 9: Train Loss = -0.0527 | Test Loss = 0.2684
+  Train Acc = 0.9583 | Overall Test Acc = 0.9200
+  Target Classes ([2]) Test Acc = 0.6667
+  Other Classes Test Acc = 0.9833
+
+Per-class Test Accuracy:
+Class 0: 1.0000 (60/60)
+Class 1: 0.9500 (57/60)
+Class 2: 0.6667 (40/60)
+Class 3: 0.9833 (59/60)
+Class 4: 1.0000 (60/60)
+Class 5: N/A (no samples)
+==================================================
+
+Epoch 10: Train Loss = -0.0900 | Test Loss = 0.3616
+  Train Acc = 0.9308 | Overall Test Acc = 0.8967
+  Target Classes ([2]) Test Acc = 0.5500
+  Other Classes Test Acc = 0.9833
+
+Per-class Test Accuracy:
+Class 0: 1.0000 (60/60)
+Class 1: 0.9500 (57/60)
+Class 2: 0.5500 (33/60)
+Class 3: 0.9833 (59/60)
+Class 4: 1.0000 (60/60)
+Class 5: N/A (no samples)
+==================================================
+
+Epoch 11: Train Loss = -0.1460 | Test Loss = 0.4974
+  Train Acc = 0.9025 | Overall Test Acc = 0.8633
+  Target Classes ([2]) Test Acc = 0.3833
+  Other Classes Test Acc = 0.9833
+
+Per-class Test Accuracy:
+Class 0: 1.0000 (60/60)
+Class 1: 0.9500 (57/60)
+Class 2: 0.3833 (23/60)
+Class 3: 0.9833 (59/60)
+Class 4: 1.0000 (60/60)
+Class 5: N/A (no samples)
+==================================================
+
+Epoch 12: Train Loss = -0.2240 | Test Loss = 0.6838
+  Train Acc = 0.8742 | Overall Test Acc = 0.8433
+  Target Classes ([2]) Test Acc = 0.2667
+  Other Classes Test Acc = 0.9875
+
+Per-class Test Accuracy:
+Class 0: 1.0000 (60/60)
+Class 1: 0.9500 (57/60)
+Class 2: 0.2667 (16/60)
+Class 3: 1.0000 (60/60)
+Class 4: 1.0000 (60/60)
+Class 5: N/A (no samples)
+==================================================
+
+Epoch 13: Train Loss = -0.3246 | Test Loss = 0.9153
+  Train Acc = 0.8492 | Overall Test Acc = 0.8133
+  Target Classes ([2]) Test Acc = 0.1167
+  Other Classes Test Acc = 0.9875
+
+Per-class Test Accuracy:
+Class 0: 1.0000 (60/60)
+Class 1: 0.9500 (57/60)
+Class 2: 0.1167 (7/60)
+Class 3: 1.0000 (60/60)
+Class 4: 1.0000 (60/60)
+Class 5: N/A (no samples)
+==================================================
+
+Epoch 14: Train Loss = -0.4435 | Test Loss = 1.1754
+  Train Acc = 0.8292 | Overall Test Acc = 0.8033
+  Target Classes ([2]) Test Acc = 0.0667
+  Other Classes Test Acc = 0.9875
+
+Per-class Test Accuracy:
+Class 0: 1.0000 (60/60)
+Class 1: 0.9500 (57/60)
+Class 2: 0.0667 (4/60)
+Class 3: 1.0000 (60/60)
+Class 4: 1.0000 (60/60)
+Class 5: N/A (no samples)
+==================================================
+
+Epoch 15: Train Loss = -0.5705 | Test Loss = 1.4352
+  Train Acc = 0.8183 | Overall Test Acc = 0.7967
+  Target Classes ([2]) Test Acc = 0.0333
+  Other Classes Test Acc = 0.9875
+
+Per-class Test Accuracy:
+Class 0: 1.0000 (60/60)
+Class 1: 0.9500 (57/60)
+Class 2: 0.0333 (2/60)
+Class 3: 1.0000 (60/60)
+Class 4: 1.0000 (60/60)
+Class 5: N/A (no samples)
+==================================================
+
+Epoch 16: Train Loss = -0.6949 | Test Loss = 1.6710
+  Train Acc = 0.8050 | Overall Test Acc = 0.7933
+  Target Classes ([2]) Test Acc = 0.0333
+  Other Classes Test Acc = 0.9833
+
+Per-class Test Accuracy:
+Class 0: 1.0000 (60/60)
+Class 1: 0.9500 (57/60)
+Class 2: 0.0333 (2/60)
+Class 3: 0.9833 (59/60)
+Class 4: 1.0000 (60/60)
+Class 5: N/A (no samples)
+==================================================
+
+Epoch 17: Train Loss = -0.8091 | Test Loss = 1.8763
+  Train Acc = 0.8017 | Overall Test Acc = 0.7867
+  Target Classes ([2]) Test Acc = 0.0167
+  Other Classes Test Acc = 0.9792
+
+Per-class Test Accuracy:
+Class 0: 1.0000 (60/60)
+Class 1: 0.9333 (56/60)
+Class 2: 0.0167 (1/60)
+Class 3: 0.9833 (59/60)
+Class 4: 1.0000 (60/60)
+Class 5: N/A (no samples)
+==================================================
+
+Epoch 18: Train Loss = -0.9081 | Test Loss = 2.0554
+  Train Acc = 0.8000 | Overall Test Acc = 0.7833
+  Target Classes ([2]) Test Acc = 0.0000
+  Other Classes Test Acc = 0.9792
+
+Per-class Test Accuracy:
+Class 0: 1.0000 (60/60)
+Class 1: 0.9333 (56/60)
+Class 2: 0.0000 (0/60)
+Class 3: 0.9833 (59/60)
+Class 4: 1.0000 (60/60)
+Class 5: N/A (no samples)
+==================================================
+
+Generating t-SNE visualization for test data:
+./utils.py:216: UserWarning: The palette list has more values (6) than needed (5), which may not be intended.
+  scatter = sns.scatterplot(
+
+==================================================
+Final Training Accuracy: 80.00%
+Final Validation Accuracy: 78.33%
+Unlearned classes: [2]
+Unlearned accuracy: 0.00%
+Remain accuracy: 97.92%
+==================================================

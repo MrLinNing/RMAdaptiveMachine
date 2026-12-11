@@ -1,0 +1,1746 @@
+Namespace(epochs=800, lr=0.02, unlearn='2', unweight=-0.5, test_size=0.2, model_name='continual_epoch18_lr0.02', tsne_save_dir='./Log_archive/continual_epoch18_lr_20261113/0.02', save_path='./Log_archive/continual_epoch18_lr_20261113/0.02/model.pth', lora_rank=8, continual_lora_rank=8, lora_layers='last_block', continual_lora_layers='all', unlearn_checkpoint='./Fig_version_1/run_unlearn/model.pth', selection_metric='min_retain', max_forget_acc=0.0, loss_mode='worst_class', worst_class_weight=1.0, new_class=5, distill_weight=0.0, new_class_weight=1.0, logit_compactness_weight=0.0, new_class_compactness_weight=0.1, train_adapters='continual', unlearn_class=2, cuda='cuda:0', seed=10, gpu_id=3)
+cpu
+unlearning people id set is [2]
+
+原始数据集大小: 1800
+原始划分结果:
+  训练集大小: 1440
+  验证集大小: 360
+
+过滤后的训练集大小: 1200 (移除了240个样本)
+验证集保持原样大小: 360 (包含所有类别)
+
+从训练集中移除的样本统计:
+总移除样本数: 240
+被移除的类别分布:
+  类别 2: 240 个样本
+
+验证集类别分布 (包含所有类别):
+  类别 0: 60 个样本
+  类别 1: 60 个样本
+  类别 2: 60 个样本
+  类别 3: 60 个样本
+  类别 4: 60 个样本
+  类别 5: 60 个样本
+
+训练集被移除类别后的分布:
+  类别 0: 240 个样本
+  类别 1: 240 个样本
+  类别 3: 240 个样本
+  类别 4: 240 个样本
+  类别 5: 240 个样本
+
+Final dataset sizes:
+Training set size: 1200 samples
+Validation set size: 360 samples
+Processing target module: MixerStack.0.1
+Processing target module: MixerStack.1.1
+Added LoRA branch: lora1 with rank=8
+  Created LoRALinear_Attention with branch 'lora1' at: MixerStack.1.1.mlp3
+Added LoRA branch: lora1 with rank=8
+  Created LoRALinear_Attention with branch 'lora1' at: MixerStack.1.1.mlp4
+Processing target module: OutputMLP
+Added LoRA branch: lora1 with rank=8
+  Created LoRALinear_Attention with branch 'lora1' at: OutputMLP.out_mlp
+
+Updated model parameters:
+Layers:
+- PerPatchMLP.mlp.weight of size torch.Size([20, 16]) -> untrainable
+- MixerStack.0.0.layer_norm.gamma of size torch.Size([20]) -> untrainable
+- MixerStack.0.0.mlp1.weight of size torch.Size([32, 16]) -> untrainable
+- MixerStack.0.0.mlp2.weight of size torch.Size([16, 32]) -> untrainable
+- MixerStack.0.1.layer_norm.gamma of size torch.Size([20]) -> untrainable
+- MixerStack.0.1.mlp3.weight of size torch.Size([32, 20]) -> untrainable
+- MixerStack.0.1.mlp4.weight of size torch.Size([20, 32]) -> untrainable
+- MixerStack.1.0.layer_norm.gamma of size torch.Size([20]) -> untrainable
+- MixerStack.1.0.mlp1.weight of size torch.Size([32, 16]) -> untrainable
+- MixerStack.1.0.mlp2.weight of size torch.Size([16, 32]) -> untrainable
+- MixerStack.1.1.layer_norm.gamma of size torch.Size([20]) -> untrainable
+- MixerStack.1.1.mlp3.lora_branches.lora1.A.weight of size torch.Size([8, 20]) -> trainable
+- MixerStack.1.1.mlp3.lora_branches.lora1.B.weight of size torch.Size([32, 8]) -> trainable
+- MixerStack.1.1.mlp3.pretrained.weight of size torch.Size([32, 20]) -> untrainable
+- MixerStack.1.1.mlp4.lora_branches.lora1.A.weight of size torch.Size([8, 32]) -> trainable
+- MixerStack.1.1.mlp4.lora_branches.lora1.B.weight of size torch.Size([20, 8]) -> trainable
+- MixerStack.1.1.mlp4.pretrained.weight of size torch.Size([20, 32]) -> untrainable
+- OutputMLP.layer_norm.gamma of size torch.Size([20]) -> untrainable
+- OutputMLP.out_mlp.lora_branches.lora1.A.weight of size torch.Size([8, 20]) -> trainable
+- OutputMLP.out_mlp.lora_branches.lora1.B.weight of size torch.Size([6, 8]) -> trainable
+- OutputMLP.out_mlp.pretrained.weight of size torch.Size([6, 20]) -> untrainable
+
+Trainable parameters: 1040
+Untrainable parameters: 5148
+Total parameters: 6188
+Percent trainable: 16.80672268907563%
+Size of trainable parameters: 0.00 mb
+
+Trainable parameters by LoRA branch:
+  lora1: 1040
+Processing target module: MixerStack.0.1
+Added LoRA branch: lora2 with rank=8
+  Created LoRALinear_Attention with branch 'lora2' at: MixerStack.0.1.mlp3
+Added LoRA branch: lora2 with rank=8
+  Created LoRALinear_Attention with branch 'lora2' at: MixerStack.0.1.mlp4
+Processing target module: MixerStack.1.1
+Added LoRA branch: lora2 with rank=8
+  Added branch 'lora2' to existing LoRALinear_Attention at: MixerStack.1.1.mlp3
+Added LoRA branch: lora2 with rank=8
+  Added branch 'lora2' to existing LoRALinear_Attention at: MixerStack.1.1.mlp4
+Processing target module: OutputMLP
+Added LoRA branch: lora2 with rank=8
+  Added branch 'lora2' to existing LoRALinear_Attention at: OutputMLP.out_mlp
+LoRA layers (5), unlearn rank=8, continual rank=8: ['MixerStack.0.1.mlp3', 'MixerStack.0.1.mlp4', 'MixerStack.1.1.mlp3', 'MixerStack.1.1.mlp4', 'OutputMLP.out_mlp']
+Active adapters: lora1 + lora2; trainable adapters: ['lora2']
+Checkpoint output: checkpoint/best_continual_epoch18_lr0.02_model.pth
+
+Updated model parameters:
+Layers:
+- PerPatchMLP.mlp.weight of size torch.Size([20, 16]) -> untrainable
+- MixerStack.0.0.layer_norm.gamma of size torch.Size([20]) -> untrainable
+- MixerStack.0.0.mlp1.weight of size torch.Size([32, 16]) -> untrainable
+- MixerStack.0.0.mlp2.weight of size torch.Size([16, 32]) -> untrainable
+- MixerStack.0.1.layer_norm.gamma of size torch.Size([20]) -> untrainable
+- MixerStack.0.1.mlp3.lora_branches.lora2.A.weight of size torch.Size([8, 20]) -> trainable
+- MixerStack.0.1.mlp3.lora_branches.lora2.B.weight of size torch.Size([32, 8]) -> trainable
+- MixerStack.0.1.mlp3.pretrained.weight of size torch.Size([32, 20]) -> untrainable
+- MixerStack.0.1.mlp4.lora_branches.lora2.A.weight of size torch.Size([8, 32]) -> trainable
+- MixerStack.0.1.mlp4.lora_branches.lora2.B.weight of size torch.Size([20, 8]) -> trainable
+- MixerStack.0.1.mlp4.pretrained.weight of size torch.Size([20, 32]) -> untrainable
+- MixerStack.1.0.layer_norm.gamma of size torch.Size([20]) -> untrainable
+- MixerStack.1.0.mlp1.weight of size torch.Size([32, 16]) -> untrainable
+- MixerStack.1.0.mlp2.weight of size torch.Size([16, 32]) -> untrainable
+- MixerStack.1.1.layer_norm.gamma of size torch.Size([20]) -> untrainable
+- MixerStack.1.1.mlp3.lora_branches.lora1.A.weight of size torch.Size([8, 20]) -> untrainable
+- MixerStack.1.1.mlp3.lora_branches.lora1.B.weight of size torch.Size([32, 8]) -> untrainable
+- MixerStack.1.1.mlp3.lora_branches.lora2.A.weight of size torch.Size([8, 20]) -> trainable
+- MixerStack.1.1.mlp3.lora_branches.lora2.B.weight of size torch.Size([32, 8]) -> trainable
+- MixerStack.1.1.mlp3.pretrained.weight of size torch.Size([32, 20]) -> untrainable
+- MixerStack.1.1.mlp4.lora_branches.lora1.A.weight of size torch.Size([8, 32]) -> untrainable
+- MixerStack.1.1.mlp4.lora_branches.lora1.B.weight of size torch.Size([20, 8]) -> untrainable
+- MixerStack.1.1.mlp4.lora_branches.lora2.A.weight of size torch.Size([8, 32]) -> trainable
+- MixerStack.1.1.mlp4.lora_branches.lora2.B.weight of size torch.Size([20, 8]) -> trainable
+- MixerStack.1.1.mlp4.pretrained.weight of size torch.Size([20, 32]) -> untrainable
+- OutputMLP.layer_norm.gamma of size torch.Size([20]) -> untrainable
+- OutputMLP.out_mlp.lora_branches.lora1.A.weight of size torch.Size([8, 20]) -> untrainable
+- OutputMLP.out_mlp.lora_branches.lora1.B.weight of size torch.Size([6, 8]) -> untrainable
+- OutputMLP.out_mlp.lora_branches.lora2.A.weight of size torch.Size([8, 20]) -> trainable
+- OutputMLP.out_mlp.lora_branches.lora2.B.weight of size torch.Size([6, 8]) -> trainable
+- OutputMLP.out_mlp.pretrained.weight of size torch.Size([6, 20]) -> untrainable
+
+Trainable parameters: 1872
+Untrainable parameters: 6188
+Total parameters: 8060
+Percent trainable: 23.225806451612904%
+Size of trainable parameters: 0.01 mb
+
+Trainable parameters by LoRA branch:
+  lora2: 1872
+  lora1: 0
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.0000 | Mean Retain Acc = 0.5633 | Feasible = True
+Epoch 0: Training Loss = 12.3726 | Test Loss = 3.6249 | Training Acc = 0.7825 | Test Acc = 0.4694 | Best Test Acc = 0.4694
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.0167 | Mean Retain Acc = 0.5100 | Feasible = True
+Epoch 1: Training Loss = 8.2366 | Test Loss = 2.4593 | Training Acc = 0.5733 | Test Acc = 0.4250 | Best Test Acc = 0.4250
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.0000 | Mean Retain Acc = 0.4033 | Feasible = True
+Epoch 2: Training Loss = 2.6585 | Test Loss = 3.2580 | Training Acc = 0.5050 | Test Acc = 0.3361 | Best Test Acc = 0.4250
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.0000 | Mean Retain Acc = 0.4533 | Feasible = True
+Epoch 3: Training Loss = 6.6206 | Test Loss = 2.6838 | Training Acc = 0.4017 | Test Acc = 0.3778 | Best Test Acc = 0.4250
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.1833 | Mean Retain Acc = 0.6100 | Feasible = True
+Epoch 4: Training Loss = 3.5739 | Test Loss = 2.1218 | Training Acc = 0.4925 | Test Acc = 0.5083 | Best Test Acc = 0.5083
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.0000 | Mean Retain Acc = 0.5867 | Feasible = True
+Epoch 5: Training Loss = 1.9488 | Test Loss = 2.0872 | Training Acc = 0.6750 | Test Acc = 0.4889 | Best Test Acc = 0.5083
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.0000 | Mean Retain Acc = 0.5700 | Feasible = True
+Epoch 6: Training Loss = 2.1058 | Test Loss = 2.1001 | Training Acc = 0.6292 | Test Acc = 0.4750 | Best Test Acc = 0.5083
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.0000 | Mean Retain Acc = 0.5833 | Feasible = True
+Epoch 7: Training Loss = 2.6112 | Test Loss = 2.0183 | Training Acc = 0.5850 | Test Acc = 0.4861 | Best Test Acc = 0.5083
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.0000 | Mean Retain Acc = 0.6467 | Feasible = True
+Epoch 8: Training Loss = 2.3013 | Test Loss = 1.9930 | Training Acc = 0.6208 | Test Acc = 0.5389 | Best Test Acc = 0.5083
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.7000 | Mean Retain Acc = 0.8000 | Feasible = True
+Epoch 9: Training Loss = 1.8562 | Test Loss = 2.0258 | Training Acc = 0.6900 | Test Acc = 0.6667 | Best Test Acc = 0.6667
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.0000 | Mean Retain Acc = 0.6100 | Feasible = True
+Epoch 10: Training Loss = 1.4792 | Test Loss = 2.1638 | Training Acc = 0.8292 | Test Acc = 0.5083 | Best Test Acc = 0.6667
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.0000 | Mean Retain Acc = 0.6000 | Feasible = True
+Epoch 11: Training Loss = 2.1372 | Test Loss = 2.2063 | Training Acc = 0.6642 | Test Acc = 0.5000 | Best Test Acc = 0.6667
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.3833 | Mean Retain Acc = 0.6867 | Feasible = True
+Epoch 12: Training Loss = 2.1526 | Test Loss = 2.2666 | Training Acc = 0.6325 | Test Acc = 0.5722 | Best Test Acc = 0.6667
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.6000 | Mean Retain Acc = 0.7833 | Feasible = True
+Epoch 13: Training Loss = 3.0844 | Test Loss = 2.1816 | Training Acc = 0.6900 | Test Acc = 0.6528 | Best Test Acc = 0.6667
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.4500 | Mean Retain Acc = 0.6733 | Feasible = True
+Epoch 14: Training Loss = 1.3698 | Test Loss = 2.3460 | Training Acc = 0.7933 | Test Acc = 0.5611 | Best Test Acc = 0.6667
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.0000 | Mean Retain Acc = 0.5967 | Feasible = True
+Epoch 15: Training Loss = 1.8391 | Test Loss = 2.3356 | Training Acc = 0.7075 | Test Acc = 0.4972 | Best Test Acc = 0.6667
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.0000 | Mean Retain Acc = 0.6033 | Feasible = True
+Epoch 16: Training Loss = 2.0032 | Test Loss = 2.3311 | Training Acc = 0.6525 | Test Acc = 0.5028 | Best Test Acc = 0.6667
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.2167 | Mean Retain Acc = 0.6200 | Feasible = True
+Epoch 17: Training Loss = 2.0099 | Test Loss = 2.3022 | Training Acc = 0.6450 | Test Acc = 0.5167 | Best Test Acc = 0.6667
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.6167 | Mean Retain Acc = 0.7967 | Feasible = True
+Epoch 18: Training Loss = 1.8355 | Test Loss = 2.2092 | Training Acc = 0.6717 | Test Acc = 0.6639 | Best Test Acc = 0.6667
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.7333 | Mean Retain Acc = 0.8133 | Feasible = True
+Epoch 19: Training Loss = 1.6239 | Test Loss = 2.1660 | Training Acc = 0.7975 | Test Acc = 0.6778 | Best Test Acc = 0.6778
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.3500 | Mean Retain Acc = 0.7500 | Feasible = True
+Epoch 20: Training Loss = 1.4066 | Test Loss = 2.1621 | Training Acc = 0.8250 | Test Acc = 0.6250 | Best Test Acc = 0.6778
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.2500 | Mean Retain Acc = 0.6967 | Feasible = True
+Epoch 21: Training Loss = 1.8277 | Test Loss = 2.1506 | Training Acc = 0.7675 | Test Acc = 0.5806 | Best Test Acc = 0.6778
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.3667 | Mean Retain Acc = 0.7333 | Feasible = True
+Epoch 22: Training Loss = 1.8989 | Test Loss = 2.0981 | Training Acc = 0.7325 | Test Acc = 0.6111 | Best Test Acc = 0.6778
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.3667 | Mean Retain Acc = 0.7633 | Feasible = True
+Epoch 23: Training Loss = 1.5893 | Test Loss = 2.0120 | Training Acc = 0.7783 | Test Acc = 0.6361 | Best Test Acc = 0.6778
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.6500 | Mean Retain Acc = 0.7867 | Feasible = True
+Epoch 24: Training Loss = 1.3757 | Test Loss = 1.9226 | Training Acc = 0.8067 | Test Acc = 0.6556 | Best Test Acc = 0.6778
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.6333 | Mean Retain Acc = 0.7933 | Feasible = True
+Epoch 25: Training Loss = 1.2737 | Test Loss = 1.9218 | Training Acc = 0.8317 | Test Acc = 0.6611 | Best Test Acc = 0.6778
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.7000 | Mean Retain Acc = 0.8033 | Feasible = True
+Epoch 26: Training Loss = 1.4014 | Test Loss = 1.9679 | Training Acc = 0.8367 | Test Acc = 0.6694 | Best Test Acc = 0.6778
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.7667 | Mean Retain Acc = 0.8167 | Feasible = True
+Epoch 27: Training Loss = 1.2305 | Test Loss = 2.0366 | Training Acc = 0.8408 | Test Acc = 0.6806 | Best Test Acc = 0.6806
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.6167 | Mean Retain Acc = 0.7900 | Feasible = True
+Epoch 28: Training Loss = 1.0136 | Test Loss = 2.1079 | Training Acc = 0.8267 | Test Acc = 0.6583 | Best Test Acc = 0.6806
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.5833 | Mean Retain Acc = 0.7833 | Feasible = True
+Epoch 29: Training Loss = 1.2265 | Test Loss = 2.1061 | Training Acc = 0.8083 | Test Acc = 0.6528 | Best Test Acc = 0.6806
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.5833 | Mean Retain Acc = 0.8033 | Feasible = True
+Epoch 30: Training Loss = 1.2541 | Test Loss = 2.0335 | Training Acc = 0.8025 | Test Acc = 0.6694 | Best Test Acc = 0.6806
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8000 | Mean Retain Acc = 0.8500 | Feasible = True
+Epoch 31: Training Loss = 1.1518 | Test Loss = 1.9166 | Training Acc = 0.8242 | Test Acc = 0.7083 | Best Test Acc = 0.7083
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.7833 | Mean Retain Acc = 0.8467 | Feasible = True
+Epoch 32: Training Loss = 0.9030 | Test Loss = 1.8505 | Training Acc = 0.8625 | Test Acc = 0.7056 | Best Test Acc = 0.7083
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8000 | Mean Retain Acc = 0.8533 | Feasible = True
+Epoch 33: Training Loss = 1.0658 | Test Loss = 1.8206 | Training Acc = 0.8658 | Test Acc = 0.7111 | Best Test Acc = 0.7111
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8000 | Mean Retain Acc = 0.8600 | Feasible = True
+Epoch 34: Training Loss = 0.9770 | Test Loss = 1.8342 | Training Acc = 0.8742 | Test Acc = 0.7167 | Best Test Acc = 0.7167
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.6500 | Mean Retain Acc = 0.8233 | Feasible = True
+Epoch 35: Training Loss = 0.8563 | Test Loss = 1.8220 | Training Acc = 0.8783 | Test Acc = 0.6861 | Best Test Acc = 0.7167
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.7667 | Mean Retain Acc = 0.8433 | Feasible = True
+Epoch 36: Training Loss = 0.9041 | Test Loss = 1.7587 | Training Acc = 0.8683 | Test Acc = 0.7028 | Best Test Acc = 0.7167
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8000 | Mean Retain Acc = 0.8467 | Feasible = True
+Epoch 37: Training Loss = 0.8346 | Test Loss = 1.6617 | Training Acc = 0.8775 | Test Acc = 0.7056 | Best Test Acc = 0.7167
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8000 | Mean Retain Acc = 0.8567 | Feasible = True
+Epoch 38: Training Loss = 0.7388 | Test Loss = 1.6096 | Training Acc = 0.8883 | Test Acc = 0.7139 | Best Test Acc = 0.7167
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.7833 | Mean Retain Acc = 0.8533 | Feasible = True
+Epoch 39: Training Loss = 0.7349 | Test Loss = 1.5963 | Training Acc = 0.8933 | Test Acc = 0.7111 | Best Test Acc = 0.7167
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.7833 | Mean Retain Acc = 0.8567 | Feasible = True
+Epoch 40: Training Loss = 0.7439 | Test Loss = 1.5569 | Training Acc = 0.8925 | Test Acc = 0.7139 | Best Test Acc = 0.7167
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8000 | Mean Retain Acc = 0.8700 | Feasible = True
+Epoch 41: Training Loss = 0.6957 | Test Loss = 1.5089 | Training Acc = 0.8900 | Test Acc = 0.7250 | Best Test Acc = 0.7250
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.7667 | Mean Retain Acc = 0.8667 | Feasible = True
+Epoch 42: Training Loss = 0.7069 | Test Loss = 1.5009 | Training Acc = 0.8942 | Test Acc = 0.7222 | Best Test Acc = 0.7250
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.7500 | Mean Retain Acc = 0.8567 | Feasible = True
+Epoch 43: Training Loss = 0.6582 | Test Loss = 1.5199 | Training Acc = 0.8950 | Test Acc = 0.7139 | Best Test Acc = 0.7250
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.7500 | Mean Retain Acc = 0.8533 | Feasible = True
+Epoch 44: Training Loss = 0.6607 | Test Loss = 1.5110 | Training Acc = 0.8975 | Test Acc = 0.7111 | Best Test Acc = 0.7250
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.7500 | Mean Retain Acc = 0.8667 | Feasible = True
+Epoch 45: Training Loss = 0.6504 | Test Loss = 1.4739 | Training Acc = 0.9025 | Test Acc = 0.7222 | Best Test Acc = 0.7250
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8500 | Mean Retain Acc = 0.9000 | Feasible = True
+Epoch 46: Training Loss = 0.6256 | Test Loss = 1.4063 | Training Acc = 0.9075 | Test Acc = 0.7500 | Best Test Acc = 0.7500
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8167 | Mean Retain Acc = 0.9067 | Feasible = True
+Epoch 47: Training Loss = 0.6754 | Test Loss = 1.3875 | Training Acc = 0.9217 | Test Acc = 0.7556 | Best Test Acc = 0.7500
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8167 | Mean Retain Acc = 0.8900 | Feasible = True
+Epoch 48: Training Loss = 0.7145 | Test Loss = 1.4007 | Training Acc = 0.9283 | Test Acc = 0.7417 | Best Test Acc = 0.7500
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.7667 | Mean Retain Acc = 0.8867 | Feasible = True
+Epoch 49: Training Loss = 0.6526 | Test Loss = 1.4331 | Training Acc = 0.9267 | Test Acc = 0.7389 | Best Test Acc = 0.7500
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.7833 | Mean Retain Acc = 0.8933 | Feasible = True
+Epoch 50: Training Loss = 0.6827 | Test Loss = 1.4356 | Training Acc = 0.9233 | Test Acc = 0.7444 | Best Test Acc = 0.7500
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.7833 | Mean Retain Acc = 0.8867 | Feasible = True
+Epoch 51: Training Loss = 0.6272 | Test Loss = 1.4303 | Training Acc = 0.9283 | Test Acc = 0.7389 | Best Test Acc = 0.7500
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8167 | Mean Retain Acc = 0.9000 | Feasible = True
+Epoch 52: Training Loss = 0.5445 | Test Loss = 1.3976 | Training Acc = 0.9208 | Test Acc = 0.7500 | Best Test Acc = 0.7500
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8667 | Mean Retain Acc = 0.9133 | Feasible = True
+Epoch 53: Training Loss = 0.6281 | Test Loss = 1.3730 | Training Acc = 0.9225 | Test Acc = 0.7611 | Best Test Acc = 0.7611
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8333 | Mean Retain Acc = 0.8967 | Feasible = True
+Epoch 54: Training Loss = 0.5412 | Test Loss = 1.3782 | Training Acc = 0.9275 | Test Acc = 0.7472 | Best Test Acc = 0.7611
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8000 | Mean Retain Acc = 0.9000 | Feasible = True
+Epoch 55: Training Loss = 0.5551 | Test Loss = 1.3742 | Training Acc = 0.9425 | Test Acc = 0.7500 | Best Test Acc = 0.7611
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8333 | Mean Retain Acc = 0.9033 | Feasible = True
+Epoch 56: Training Loss = 0.5947 | Test Loss = 1.3405 | Training Acc = 0.9433 | Test Acc = 0.7528 | Best Test Acc = 0.7611
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9133 | Feasible = True
+Epoch 57: Training Loss = 0.4992 | Test Loss = 1.3084 | Training Acc = 0.9417 | Test Acc = 0.7611 | Best Test Acc = 0.7611
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9133 | Feasible = True
+Epoch 58: Training Loss = 0.5497 | Test Loss = 1.3013 | Training Acc = 0.9392 | Test Acc = 0.7611 | Best Test Acc = 0.7611
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9167 | Feasible = True
+Epoch 59: Training Loss = 0.5736 | Test Loss = 1.3059 | Training Acc = 0.9358 | Test Acc = 0.7639 | Best Test Acc = 0.7639
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8333 | Mean Retain Acc = 0.9000 | Feasible = True
+Epoch 60: Training Loss = 0.4515 | Test Loss = 1.3404 | Training Acc = 0.9408 | Test Acc = 0.7500 | Best Test Acc = 0.7639
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8167 | Mean Retain Acc = 0.9000 | Feasible = True
+Epoch 61: Training Loss = 0.5325 | Test Loss = 1.3474 | Training Acc = 0.9417 | Test Acc = 0.7500 | Best Test Acc = 0.7639
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8333 | Mean Retain Acc = 0.8900 | Feasible = True
+Epoch 62: Training Loss = 0.5765 | Test Loss = 1.3071 | Training Acc = 0.9408 | Test Acc = 0.7417 | Best Test Acc = 0.7639
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8333 | Mean Retain Acc = 0.9067 | Feasible = True
+Epoch 63: Training Loss = 0.4696 | Test Loss = 1.2572 | Training Acc = 0.9433 | Test Acc = 0.7556 | Best Test Acc = 0.7639
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8500 | Mean Retain Acc = 0.9000 | Feasible = True
+Epoch 64: Training Loss = 0.5014 | Test Loss = 1.1857 | Training Acc = 0.9367 | Test Acc = 0.7500 | Best Test Acc = 0.7639
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8667 | Mean Retain Acc = 0.9167 | Feasible = True
+Epoch 65: Training Loss = 0.6022 | Test Loss = 1.1470 | Training Acc = 0.9392 | Test Acc = 0.7639 | Best Test Acc = 0.7639
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8667 | Mean Retain Acc = 0.9167 | Feasible = True
+Epoch 66: Training Loss = 0.5338 | Test Loss = 1.1664 | Training Acc = 0.9467 | Test Acc = 0.7639 | Best Test Acc = 0.7639
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8333 | Mean Retain Acc = 0.9067 | Feasible = True
+Epoch 67: Training Loss = 0.4563 | Test Loss = 1.2249 | Training Acc = 0.9558 | Test Acc = 0.7556 | Best Test Acc = 0.7639
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8333 | Mean Retain Acc = 0.9033 | Feasible = True
+Epoch 68: Training Loss = 0.5633 | Test Loss = 1.2342 | Training Acc = 0.9467 | Test Acc = 0.7528 | Best Test Acc = 0.7639
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8667 | Mean Retain Acc = 0.9133 | Feasible = True
+Epoch 69: Training Loss = 0.5732 | Test Loss = 1.2027 | Training Acc = 0.9450 | Test Acc = 0.7611 | Best Test Acc = 0.7639
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8000 | Mean Retain Acc = 0.8833 | Feasible = True
+Epoch 70: Training Loss = 0.4260 | Test Loss = 1.2260 | Training Acc = 0.9550 | Test Acc = 0.7361 | Best Test Acc = 0.7639
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8333 | Mean Retain Acc = 0.8967 | Feasible = True
+Epoch 71: Training Loss = 0.5377 | Test Loss = 1.1969 | Training Acc = 0.9375 | Test Acc = 0.7472 | Best Test Acc = 0.7639
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8167 | Mean Retain Acc = 0.8967 | Feasible = True
+Epoch 72: Training Loss = 0.4425 | Test Loss = 1.2013 | Training Acc = 0.9408 | Test Acc = 0.7472 | Best Test Acc = 0.7639
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8667 | Mean Retain Acc = 0.9133 | Feasible = True
+Epoch 73: Training Loss = 0.4243 | Test Loss = 1.1923 | Training Acc = 0.9475 | Test Acc = 0.7611 | Best Test Acc = 0.7639
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8500 | Mean Retain Acc = 0.9100 | Feasible = True
+Epoch 74: Training Loss = 0.4167 | Test Loss = 1.1933 | Training Acc = 0.9600 | Test Acc = 0.7583 | Best Test Acc = 0.7639
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8333 | Mean Retain Acc = 0.9000 | Feasible = True
+Epoch 75: Training Loss = 0.4325 | Test Loss = 1.1935 | Training Acc = 0.9550 | Test Acc = 0.7500 | Best Test Acc = 0.7639
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8500 | Mean Retain Acc = 0.9167 | Feasible = True
+Epoch 76: Training Loss = 0.5711 | Test Loss = 1.2152 | Training Acc = 0.9425 | Test Acc = 0.7639 | Best Test Acc = 0.7639
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8333 | Mean Retain Acc = 0.9100 | Feasible = True
+Epoch 77: Training Loss = 0.4380 | Test Loss = 1.2730 | Training Acc = 0.9525 | Test Acc = 0.7583 | Best Test Acc = 0.7639
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.7833 | Mean Retain Acc = 0.8800 | Feasible = True
+Epoch 78: Training Loss = 0.4589 | Test Loss = 1.3054 | Training Acc = 0.9475 | Test Acc = 0.7333 | Best Test Acc = 0.7639
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8333 | Mean Retain Acc = 0.8933 | Feasible = True
+Epoch 79: Training Loss = 0.5105 | Test Loss = 1.2816 | Training Acc = 0.9383 | Test Acc = 0.7444 | Best Test Acc = 0.7639
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8667 | Mean Retain Acc = 0.9133 | Feasible = True
+Epoch 80: Training Loss = 0.4347 | Test Loss = 1.2295 | Training Acc = 0.9492 | Test Acc = 0.7611 | Best Test Acc = 0.7639
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9167 | Feasible = True
+Epoch 81: Training Loss = 0.3373 | Test Loss = 1.1957 | Training Acc = 0.9592 | Test Acc = 0.7639 | Best Test Acc = 0.7639
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9167 | Feasible = True
+Epoch 82: Training Loss = 0.4646 | Test Loss = 1.1956 | Training Acc = 0.9550 | Test Acc = 0.7639 | Best Test Acc = 0.7639
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8667 | Mean Retain Acc = 0.9167 | Feasible = True
+Epoch 83: Training Loss = 0.4744 | Test Loss = 1.2224 | Training Acc = 0.9558 | Test Acc = 0.7639 | Best Test Acc = 0.7639
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9033 | Feasible = True
+Epoch 84: Training Loss = 0.3587 | Test Loss = 1.2885 | Training Acc = 0.9675 | Test Acc = 0.7528 | Best Test Acc = 0.7639
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8500 | Mean Retain Acc = 0.9000 | Feasible = True
+Epoch 85: Training Loss = 0.3622 | Test Loss = 1.3286 | Training Acc = 0.9658 | Test Acc = 0.7500 | Best Test Acc = 0.7639
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8667 | Mean Retain Acc = 0.9033 | Feasible = True
+Epoch 86: Training Loss = 0.4027 | Test Loss = 1.3215 | Training Acc = 0.9525 | Test Acc = 0.7528 | Best Test Acc = 0.7639
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8667 | Mean Retain Acc = 0.9033 | Feasible = True
+Epoch 87: Training Loss = 0.3435 | Test Loss = 1.3100 | Training Acc = 0.9608 | Test Acc = 0.7528 | Best Test Acc = 0.7639
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8667 | Mean Retain Acc = 0.9133 | Feasible = True
+Epoch 88: Training Loss = 0.4013 | Test Loss = 1.2554 | Training Acc = 0.9550 | Test Acc = 0.7611 | Best Test Acc = 0.7639
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 89: Training Loss = 0.4376 | Test Loss = 1.2399 | Training Acc = 0.9633 | Test Acc = 0.7667 | Best Test Acc = 0.7667
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9100 | Feasible = True
+Epoch 90: Training Loss = 0.3204 | Test Loss = 1.2969 | Training Acc = 0.9733 | Test Acc = 0.7583 | Best Test Acc = 0.7667
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8500 | Mean Retain Acc = 0.8967 | Feasible = True
+Epoch 91: Training Loss = 0.3232 | Test Loss = 1.3267 | Training Acc = 0.9667 | Test Acc = 0.7472 | Best Test Acc = 0.7667
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8333 | Mean Retain Acc = 0.9100 | Feasible = True
+Epoch 92: Training Loss = 0.3587 | Test Loss = 1.2752 | Training Acc = 0.9625 | Test Acc = 0.7583 | Best Test Acc = 0.7667
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8167 | Mean Retain Acc = 0.9133 | Feasible = True
+Epoch 93: Training Loss = 0.3058 | Test Loss = 1.2492 | Training Acc = 0.9675 | Test Acc = 0.7611 | Best Test Acc = 0.7667
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8167 | Mean Retain Acc = 0.9100 | Feasible = True
+Epoch 94: Training Loss = 0.3024 | Test Loss = 1.2583 | Training Acc = 0.9667 | Test Acc = 0.7583 | Best Test Acc = 0.7667
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8667 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 95: Training Loss = 0.2969 | Test Loss = 1.2566 | Training Acc = 0.9633 | Test Acc = 0.7667 | Best Test Acc = 0.7667
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 96: Training Loss = 0.2575 | Test Loss = 1.2281 | Training Acc = 0.9733 | Test Acc = 0.7694 | Best Test Acc = 0.7694
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8667 | Mean Retain Acc = 0.9167 | Feasible = True
+Epoch 97: Training Loss = 0.2592 | Test Loss = 1.2391 | Training Acc = 0.9767 | Test Acc = 0.7639 | Best Test Acc = 0.7694
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8667 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 98: Training Loss = 0.2444 | Test Loss = 1.2222 | Training Acc = 0.9783 | Test Acc = 0.7667 | Best Test Acc = 0.7694
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8667 | Mean Retain Acc = 0.9167 | Feasible = True
+Epoch 99: Training Loss = 0.2348 | Test Loss = 1.2442 | Training Acc = 0.9817 | Test Acc = 0.7639 | Best Test Acc = 0.7694
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8500 | Mean Retain Acc = 0.9133 | Feasible = True
+Epoch 100: Training Loss = 0.2082 | Test Loss = 1.2453 | Training Acc = 0.9808 | Test Acc = 0.7611 | Best Test Acc = 0.7694
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8667 | Mean Retain Acc = 0.9167 | Feasible = True
+Epoch 101: Training Loss = 0.2150 | Test Loss = 1.2526 | Training Acc = 0.9825 | Test Acc = 0.7639 | Best Test Acc = 0.7694
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 102: Training Loss = 0.2088 | Test Loss = 1.2838 | Training Acc = 0.9842 | Test Acc = 0.7694 | Best Test Acc = 0.7694
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 103: Training Loss = 0.1951 | Test Loss = 1.2848 | Training Acc = 0.9883 | Test Acc = 0.7722 | Best Test Acc = 0.7722
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9367 | Feasible = True
+Epoch 104: Training Loss = 0.1944 | Test Loss = 1.2947 | Training Acc = 0.9858 | Test Acc = 0.7806 | Best Test Acc = 0.7806
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 105: Training Loss = 0.2014 | Test Loss = 1.2633 | Training Acc = 0.9850 | Test Acc = 0.7750 | Best Test Acc = 0.7806
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8667 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 106: Training Loss = 0.1726 | Test Loss = 1.2564 | Training Acc = 0.9883 | Test Acc = 0.7667 | Best Test Acc = 0.7806
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 107: Training Loss = 0.1844 | Test Loss = 1.2402 | Training Acc = 0.9867 | Test Acc = 0.7694 | Best Test Acc = 0.7806
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9400 | Feasible = True
+Epoch 108: Training Loss = 0.1660 | Test Loss = 1.2237 | Training Acc = 0.9875 | Test Acc = 0.7833 | Best Test Acc = 0.7833
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 109: Training Loss = 0.1846 | Test Loss = 1.1770 | Training Acc = 0.9883 | Test Acc = 0.7722 | Best Test Acc = 0.7833
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9367 | Feasible = True
+Epoch 110: Training Loss = 0.1826 | Test Loss = 1.1631 | Training Acc = 0.9900 | Test Acc = 0.7806 | Best Test Acc = 0.7833
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9367 | Feasible = True
+Epoch 111: Training Loss = 0.1685 | Test Loss = 1.1817 | Training Acc = 0.9900 | Test Acc = 0.7806 | Best Test Acc = 0.7833
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9400 | Feasible = True
+Epoch 112: Training Loss = 0.1466 | Test Loss = 1.2105 | Training Acc = 0.9908 | Test Acc = 0.7833 | Best Test Acc = 0.7833
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9533 | Feasible = True
+Epoch 113: Training Loss = 0.1497 | Test Loss = 1.2418 | Training Acc = 0.9925 | Test Acc = 0.7944 | Best Test Acc = 0.7944
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9400 | Feasible = True
+Epoch 114: Training Loss = 0.1631 | Test Loss = 1.2308 | Training Acc = 0.9900 | Test Acc = 0.7833 | Best Test Acc = 0.7944
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 115: Training Loss = 0.1344 | Test Loss = 1.2500 | Training Acc = 0.9925 | Test Acc = 0.7722 | Best Test Acc = 0.7944
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8333 | Mean Retain Acc = 0.9167 | Feasible = True
+Epoch 116: Training Loss = 0.1455 | Test Loss = 1.2982 | Training Acc = 0.9883 | Test Acc = 0.7639 | Best Test Acc = 0.7944
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9467 | Feasible = True
+Epoch 117: Training Loss = 0.1649 | Test Loss = 1.3013 | Training Acc = 0.9867 | Test Acc = 0.7889 | Best Test Acc = 0.7944
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9467 | Feasible = True
+Epoch 118: Training Loss = 0.1210 | Test Loss = 1.3365 | Training Acc = 0.9933 | Test Acc = 0.7889 | Best Test Acc = 0.7944
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9533 | Feasible = True
+Epoch 119: Training Loss = 0.1855 | Test Loss = 1.3546 | Training Acc = 0.9833 | Test Acc = 0.7944 | Best Test Acc = 0.7944
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8500 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 120: Training Loss = 0.1705 | Test Loss = 1.3521 | Training Acc = 0.9892 | Test Acc = 0.7750 | Best Test Acc = 0.7944
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8667 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 121: Training Loss = 0.1498 | Test Loss = 1.3195 | Training Acc = 0.9875 | Test Acc = 0.7722 | Best Test Acc = 0.7944
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9467 | Feasible = True
+Epoch 122: Training Loss = 0.1873 | Test Loss = 1.3077 | Training Acc = 0.9900 | Test Acc = 0.7889 | Best Test Acc = 0.7944
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9333 | Mean Retain Acc = 0.9600 | Feasible = True
+Epoch 123: Training Loss = 0.1152 | Test Loss = 1.3291 | Training Acc = 0.9950 | Test Acc = 0.8000 | Best Test Acc = 0.8000
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9333 | Mean Retain Acc = 0.9533 | Feasible = True
+Epoch 124: Training Loss = 0.1243 | Test Loss = 1.3230 | Training Acc = 0.9933 | Test Acc = 0.7944 | Best Test Acc = 0.8000
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9333 | Mean Retain Acc = 0.9567 | Feasible = True
+Epoch 125: Training Loss = 0.1287 | Test Loss = 1.3048 | Training Acc = 0.9917 | Test Acc = 0.7972 | Best Test Acc = 0.8000
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9400 | Feasible = True
+Epoch 126: Training Loss = 0.1071 | Test Loss = 1.2824 | Training Acc = 0.9950 | Test Acc = 0.7833 | Best Test Acc = 0.8000
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 127: Training Loss = 0.1183 | Test Loss = 1.2804 | Training Acc = 0.9933 | Test Acc = 0.7778 | Best Test Acc = 0.8000
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 128: Training Loss = 0.1165 | Test Loss = 1.2773 | Training Acc = 0.9933 | Test Acc = 0.7750 | Best Test Acc = 0.8000
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9333 | Mean Retain Acc = 0.9533 | Feasible = True
+Epoch 129: Training Loss = 0.1066 | Test Loss = 1.2923 | Training Acc = 0.9925 | Test Acc = 0.7944 | Best Test Acc = 0.8000
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9467 | Feasible = True
+Epoch 130: Training Loss = 0.1018 | Test Loss = 1.2887 | Training Acc = 0.9925 | Test Acc = 0.7889 | Best Test Acc = 0.8000
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9333 | Mean Retain Acc = 0.9533 | Feasible = True
+Epoch 131: Training Loss = 0.1385 | Test Loss = 1.2456 | Training Acc = 0.9908 | Test Acc = 0.7944 | Best Test Acc = 0.8000
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9367 | Feasible = True
+Epoch 132: Training Loss = 0.0927 | Test Loss = 1.2260 | Training Acc = 0.9942 | Test Acc = 0.7806 | Best Test Acc = 0.8000
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9433 | Feasible = True
+Epoch 133: Training Loss = 0.1103 | Test Loss = 1.2191 | Training Acc = 0.9942 | Test Acc = 0.7861 | Best Test Acc = 0.8000
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9433 | Feasible = True
+Epoch 134: Training Loss = 0.1196 | Test Loss = 1.2286 | Training Acc = 0.9967 | Test Acc = 0.7861 | Best Test Acc = 0.8000
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9567 | Feasible = True
+Epoch 135: Training Loss = 0.1001 | Test Loss = 1.2521 | Training Acc = 0.9975 | Test Acc = 0.7972 | Best Test Acc = 0.8000
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9567 | Feasible = True
+Epoch 136: Training Loss = 0.0918 | Test Loss = 1.2828 | Training Acc = 0.9958 | Test Acc = 0.7972 | Best Test Acc = 0.8000
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9333 | Mean Retain Acc = 0.9533 | Feasible = True
+Epoch 137: Training Loss = 0.1267 | Test Loss = 1.2632 | Training Acc = 0.9933 | Test Acc = 0.7944 | Best Test Acc = 0.8000
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 138: Training Loss = 0.0919 | Test Loss = 1.2525 | Training Acc = 0.9958 | Test Acc = 0.7778 | Best Test Acc = 0.8000
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9400 | Feasible = True
+Epoch 139: Training Loss = 0.0971 | Test Loss = 1.2498 | Training Acc = 0.9967 | Test Acc = 0.7833 | Best Test Acc = 0.8000
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9433 | Feasible = True
+Epoch 140: Training Loss = 0.1208 | Test Loss = 1.2447 | Training Acc = 0.9975 | Test Acc = 0.7861 | Best Test Acc = 0.8000
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9400 | Feasible = True
+Epoch 141: Training Loss = 0.0952 | Test Loss = 1.2649 | Training Acc = 0.9975 | Test Acc = 0.7833 | Best Test Acc = 0.8000
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9333 | Mean Retain Acc = 0.9500 | Feasible = True
+Epoch 142: Training Loss = 0.0850 | Test Loss = 1.2950 | Training Acc = 0.9967 | Test Acc = 0.7917 | Best Test Acc = 0.8000
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9333 | Mean Retain Acc = 0.9567 | Feasible = True
+Epoch 143: Training Loss = 0.0996 | Test Loss = 1.3036 | Training Acc = 0.9942 | Test Acc = 0.7972 | Best Test Acc = 0.8000
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9333 | Mean Retain Acc = 0.9533 | Feasible = True
+Epoch 144: Training Loss = 0.0807 | Test Loss = 1.3118 | Training Acc = 0.9958 | Test Acc = 0.7944 | Best Test Acc = 0.8000
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9500 | Mean Retain Acc = 0.9567 | Feasible = True
+Epoch 145: Training Loss = 0.0784 | Test Loss = 1.3177 | Training Acc = 0.9975 | Test Acc = 0.7972 | Best Test Acc = 0.7972
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9500 | Mean Retain Acc = 0.9600 | Feasible = True
+Epoch 146: Training Loss = 0.0751 | Test Loss = 1.3207 | Training Acc = 0.9983 | Test Acc = 0.8000 | Best Test Acc = 0.8000
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9500 | Mean Retain Acc = 0.9633 | Feasible = True
+Epoch 147: Training Loss = 0.0849 | Test Loss = 1.3242 | Training Acc = 0.9983 | Test Acc = 0.8028 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9333 | Mean Retain Acc = 0.9600 | Feasible = True
+Epoch 148: Training Loss = 0.0801 | Test Loss = 1.3191 | Training Acc = 0.9983 | Test Acc = 0.8000 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9333 | Mean Retain Acc = 0.9567 | Feasible = True
+Epoch 149: Training Loss = 0.0686 | Test Loss = 1.3160 | Training Acc = 0.9983 | Test Acc = 0.7972 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9500 | Mean Retain Acc = 0.9567 | Feasible = True
+Epoch 150: Training Loss = 0.0715 | Test Loss = 1.3141 | Training Acc = 0.9983 | Test Acc = 0.7972 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9333 | Mean Retain Acc = 0.9533 | Feasible = True
+Epoch 151: Training Loss = 0.0722 | Test Loss = 1.3067 | Training Acc = 0.9983 | Test Acc = 0.7944 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9333 | Mean Retain Acc = 0.9500 | Feasible = True
+Epoch 152: Training Loss = 0.0671 | Test Loss = 1.2961 | Training Acc = 0.9975 | Test Acc = 0.7917 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9333 | Mean Retain Acc = 0.9500 | Feasible = True
+Epoch 153: Training Loss = 0.0692 | Test Loss = 1.2943 | Training Acc = 0.9967 | Test Acc = 0.7917 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9333 | Mean Retain Acc = 0.9533 | Feasible = True
+Epoch 154: Training Loss = 0.0766 | Test Loss = 1.2884 | Training Acc = 0.9958 | Test Acc = 0.7944 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9333 | Mean Retain Acc = 0.9533 | Feasible = True
+Epoch 155: Training Loss = 0.0734 | Test Loss = 1.2702 | Training Acc = 0.9975 | Test Acc = 0.7944 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9400 | Feasible = True
+Epoch 156: Training Loss = 0.0624 | Test Loss = 1.2757 | Training Acc = 0.9975 | Test Acc = 0.7833 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9433 | Feasible = True
+Epoch 157: Training Loss = 0.0766 | Test Loss = 1.2688 | Training Acc = 0.9975 | Test Acc = 0.7861 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9500 | Feasible = True
+Epoch 158: Training Loss = 0.0806 | Test Loss = 1.2599 | Training Acc = 0.9967 | Test Acc = 0.7917 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9500 | Mean Retain Acc = 0.9600 | Feasible = True
+Epoch 159: Training Loss = 0.0671 | Test Loss = 1.2592 | Training Acc = 0.9983 | Test Acc = 0.8000 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9467 | Feasible = True
+Epoch 160: Training Loss = 0.0640 | Test Loss = 1.2764 | Training Acc = 0.9975 | Test Acc = 0.7889 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9567 | Feasible = True
+Epoch 161: Training Loss = 0.0851 | Test Loss = 1.2890 | Training Acc = 0.9958 | Test Acc = 0.7972 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9533 | Feasible = True
+Epoch 162: Training Loss = 0.0846 | Test Loss = 1.3001 | Training Acc = 0.9983 | Test Acc = 0.7944 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9433 | Feasible = True
+Epoch 163: Training Loss = 0.0609 | Test Loss = 1.3350 | Training Acc = 0.9983 | Test Acc = 0.7861 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9467 | Feasible = True
+Epoch 164: Training Loss = 0.0863 | Test Loss = 1.3282 | Training Acc = 0.9958 | Test Acc = 0.7889 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9467 | Feasible = True
+Epoch 165: Training Loss = 0.0676 | Test Loss = 1.3108 | Training Acc = 0.9975 | Test Acc = 0.7889 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9467 | Feasible = True
+Epoch 166: Training Loss = 0.0619 | Test Loss = 1.2881 | Training Acc = 0.9992 | Test Acc = 0.7889 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9333 | Mean Retain Acc = 0.9500 | Feasible = True
+Epoch 167: Training Loss = 0.0594 | Test Loss = 1.2767 | Training Acc = 0.9992 | Test Acc = 0.7917 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9333 | Mean Retain Acc = 0.9533 | Feasible = True
+Epoch 168: Training Loss = 0.0619 | Test Loss = 1.2721 | Training Acc = 0.9992 | Test Acc = 0.7944 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9333 | Mean Retain Acc = 0.9533 | Feasible = True
+Epoch 169: Training Loss = 0.0621 | Test Loss = 1.2811 | Training Acc = 0.9983 | Test Acc = 0.7944 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9333 | Mean Retain Acc = 0.9467 | Feasible = True
+Epoch 170: Training Loss = 0.0574 | Test Loss = 1.2944 | Training Acc = 0.9983 | Test Acc = 0.7889 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9400 | Feasible = True
+Epoch 171: Training Loss = 0.0533 | Test Loss = 1.3095 | Training Acc = 0.9992 | Test Acc = 0.7833 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 172: Training Loss = 0.0611 | Test Loss = 1.3148 | Training Acc = 0.9983 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9467 | Feasible = True
+Epoch 173: Training Loss = 0.0657 | Test Loss = 1.2951 | Training Acc = 0.9983 | Test Acc = 0.7889 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9567 | Feasible = True
+Epoch 174: Training Loss = 0.0528 | Test Loss = 1.2973 | Training Acc = 0.9992 | Test Acc = 0.7972 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9333 | Mean Retain Acc = 0.9567 | Feasible = True
+Epoch 175: Training Loss = 0.0469 | Test Loss = 1.3168 | Training Acc = 0.9983 | Test Acc = 0.7972 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9467 | Feasible = True
+Epoch 176: Training Loss = 0.0616 | Test Loss = 1.3061 | Training Acc = 0.9983 | Test Acc = 0.7889 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9400 | Feasible = True
+Epoch 177: Training Loss = 0.0602 | Test Loss = 1.2915 | Training Acc = 0.9983 | Test Acc = 0.7833 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9400 | Feasible = True
+Epoch 178: Training Loss = 0.0580 | Test Loss = 1.2755 | Training Acc = 0.9992 | Test Acc = 0.7833 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9433 | Feasible = True
+Epoch 179: Training Loss = 0.0504 | Test Loss = 1.2728 | Training Acc = 0.9992 | Test Acc = 0.7861 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9500 | Mean Retain Acc = 0.9533 | Feasible = True
+Epoch 180: Training Loss = 0.0481 | Test Loss = 1.2824 | Training Acc = 0.9992 | Test Acc = 0.7944 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9333 | Mean Retain Acc = 0.9567 | Feasible = True
+Epoch 181: Training Loss = 0.0430 | Test Loss = 1.3041 | Training Acc = 0.9983 | Test Acc = 0.7972 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9333 | Mean Retain Acc = 0.9533 | Feasible = True
+Epoch 182: Training Loss = 0.0529 | Test Loss = 1.3303 | Training Acc = 0.9983 | Test Acc = 0.7944 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9333 | Mean Retain Acc = 0.9500 | Feasible = True
+Epoch 183: Training Loss = 0.0503 | Test Loss = 1.3599 | Training Acc = 0.9983 | Test Acc = 0.7917 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9433 | Feasible = True
+Epoch 184: Training Loss = 0.0557 | Test Loss = 1.3769 | Training Acc = 0.9992 | Test Acc = 0.7861 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9467 | Feasible = True
+Epoch 185: Training Loss = 0.0502 | Test Loss = 1.3754 | Training Acc = 0.9992 | Test Acc = 0.7889 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9500 | Feasible = True
+Epoch 186: Training Loss = 0.0421 | Test Loss = 1.3838 | Training Acc = 0.9992 | Test Acc = 0.7917 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9333 | Mean Retain Acc = 0.9567 | Feasible = True
+Epoch 187: Training Loss = 0.0399 | Test Loss = 1.4020 | Training Acc = 0.9992 | Test Acc = 0.7972 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9533 | Feasible = True
+Epoch 188: Training Loss = 0.0443 | Test Loss = 1.4211 | Training Acc = 0.9992 | Test Acc = 0.7944 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9367 | Feasible = True
+Epoch 189: Training Loss = 0.0487 | Test Loss = 1.4187 | Training Acc = 0.9983 | Test Acc = 0.7806 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9367 | Feasible = True
+Epoch 190: Training Loss = 0.0463 | Test Loss = 1.4067 | Training Acc = 0.9992 | Test Acc = 0.7806 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9433 | Feasible = True
+Epoch 191: Training Loss = 0.0462 | Test Loss = 1.3959 | Training Acc = 0.9992 | Test Acc = 0.7861 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9467 | Feasible = True
+Epoch 192: Training Loss = 0.0463 | Test Loss = 1.3865 | Training Acc = 0.9992 | Test Acc = 0.7889 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9433 | Feasible = True
+Epoch 193: Training Loss = 0.0410 | Test Loss = 1.3832 | Training Acc = 0.9992 | Test Acc = 0.7861 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9500 | Feasible = True
+Epoch 194: Training Loss = 0.0394 | Test Loss = 1.3957 | Training Acc = 0.9992 | Test Acc = 0.7917 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9500 | Feasible = True
+Epoch 195: Training Loss = 0.0417 | Test Loss = 1.4122 | Training Acc = 0.9992 | Test Acc = 0.7917 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9400 | Feasible = True
+Epoch 196: Training Loss = 0.0394 | Test Loss = 1.4303 | Training Acc = 0.9992 | Test Acc = 0.7833 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9367 | Feasible = True
+Epoch 197: Training Loss = 0.0441 | Test Loss = 1.4298 | Training Acc = 1.0000 | Test Acc = 0.7806 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9400 | Feasible = True
+Epoch 198: Training Loss = 0.0420 | Test Loss = 1.4138 | Training Acc = 1.0000 | Test Acc = 0.7833 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9500 | Feasible = True
+Epoch 199: Training Loss = 0.0354 | Test Loss = 1.4111 | Training Acc = 1.0000 | Test Acc = 0.7917 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9333 | Mean Retain Acc = 0.9533 | Feasible = True
+Epoch 200: Training Loss = 0.0349 | Test Loss = 1.4146 | Training Acc = 1.0000 | Test Acc = 0.7944 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9333 | Mean Retain Acc = 0.9500 | Feasible = True
+Epoch 201: Training Loss = 0.0341 | Test Loss = 1.4223 | Training Acc = 1.0000 | Test Acc = 0.7917 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9333 | Mean Retain Acc = 0.9500 | Feasible = True
+Epoch 202: Training Loss = 0.0347 | Test Loss = 1.4247 | Training Acc = 0.9992 | Test Acc = 0.7917 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9467 | Feasible = True
+Epoch 203: Training Loss = 0.0353 | Test Loss = 1.4241 | Training Acc = 0.9992 | Test Acc = 0.7889 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9400 | Feasible = True
+Epoch 204: Training Loss = 0.0332 | Test Loss = 1.4206 | Training Acc = 0.9992 | Test Acc = 0.7833 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9467 | Feasible = True
+Epoch 205: Training Loss = 0.0353 | Test Loss = 1.4179 | Training Acc = 1.0000 | Test Acc = 0.7889 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9467 | Feasible = True
+Epoch 206: Training Loss = 0.0340 | Test Loss = 1.4289 | Training Acc = 1.0000 | Test Acc = 0.7889 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9433 | Feasible = True
+Epoch 207: Training Loss = 0.0320 | Test Loss = 1.4475 | Training Acc = 1.0000 | Test Acc = 0.7861 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9467 | Feasible = True
+Epoch 208: Training Loss = 0.0293 | Test Loss = 1.4598 | Training Acc = 1.0000 | Test Acc = 0.7889 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9467 | Feasible = True
+Epoch 209: Training Loss = 0.0300 | Test Loss = 1.4610 | Training Acc = 1.0000 | Test Acc = 0.7889 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9433 | Feasible = True
+Epoch 210: Training Loss = 0.0293 | Test Loss = 1.4643 | Training Acc = 1.0000 | Test Acc = 0.7861 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9433 | Feasible = True
+Epoch 211: Training Loss = 0.0287 | Test Loss = 1.4694 | Training Acc = 1.0000 | Test Acc = 0.7861 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9467 | Feasible = True
+Epoch 212: Training Loss = 0.0281 | Test Loss = 1.4746 | Training Acc = 1.0000 | Test Acc = 0.7889 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9467 | Feasible = True
+Epoch 213: Training Loss = 0.0273 | Test Loss = 1.4702 | Training Acc = 1.0000 | Test Acc = 0.7889 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9467 | Feasible = True
+Epoch 214: Training Loss = 0.0278 | Test Loss = 1.4607 | Training Acc = 1.0000 | Test Acc = 0.7889 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9467 | Feasible = True
+Epoch 215: Training Loss = 0.0254 | Test Loss = 1.4521 | Training Acc = 1.0000 | Test Acc = 0.7889 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9433 | Feasible = True
+Epoch 216: Training Loss = 0.0247 | Test Loss = 1.4454 | Training Acc = 1.0000 | Test Acc = 0.7861 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9400 | Feasible = True
+Epoch 217: Training Loss = 0.0249 | Test Loss = 1.4309 | Training Acc = 1.0000 | Test Acc = 0.7833 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9433 | Feasible = True
+Epoch 218: Training Loss = 0.0261 | Test Loss = 1.4162 | Training Acc = 1.0000 | Test Acc = 0.7861 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9433 | Feasible = True
+Epoch 219: Training Loss = 0.0237 | Test Loss = 1.4077 | Training Acc = 1.0000 | Test Acc = 0.7861 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9433 | Feasible = True
+Epoch 220: Training Loss = 0.0235 | Test Loss = 1.4038 | Training Acc = 1.0000 | Test Acc = 0.7861 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9433 | Feasible = True
+Epoch 221: Training Loss = 0.0227 | Test Loss = 1.3974 | Training Acc = 1.0000 | Test Acc = 0.7861 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9500 | Feasible = True
+Epoch 222: Training Loss = 0.0215 | Test Loss = 1.3988 | Training Acc = 1.0000 | Test Acc = 0.7917 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9500 | Feasible = True
+Epoch 223: Training Loss = 0.0229 | Test Loss = 1.4029 | Training Acc = 1.0000 | Test Acc = 0.7917 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9500 | Feasible = True
+Epoch 224: Training Loss = 0.0221 | Test Loss = 1.4133 | Training Acc = 1.0000 | Test Acc = 0.7917 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9467 | Feasible = True
+Epoch 225: Training Loss = 0.0206 | Test Loss = 1.4225 | Training Acc = 1.0000 | Test Acc = 0.7889 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9467 | Feasible = True
+Epoch 226: Training Loss = 0.0205 | Test Loss = 1.4308 | Training Acc = 1.0000 | Test Acc = 0.7889 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9433 | Feasible = True
+Epoch 227: Training Loss = 0.0207 | Test Loss = 1.4433 | Training Acc = 1.0000 | Test Acc = 0.7861 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9433 | Feasible = True
+Epoch 228: Training Loss = 0.0206 | Test Loss = 1.4649 | Training Acc = 1.0000 | Test Acc = 0.7861 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9433 | Feasible = True
+Epoch 229: Training Loss = 0.0198 | Test Loss = 1.4920 | Training Acc = 1.0000 | Test Acc = 0.7861 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9467 | Feasible = True
+Epoch 230: Training Loss = 0.0194 | Test Loss = 1.5137 | Training Acc = 1.0000 | Test Acc = 0.7889 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9500 | Feasible = True
+Epoch 231: Training Loss = 0.0192 | Test Loss = 1.5343 | Training Acc = 1.0000 | Test Acc = 0.7917 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9500 | Feasible = True
+Epoch 232: Training Loss = 0.0187 | Test Loss = 1.5489 | Training Acc = 1.0000 | Test Acc = 0.7917 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9167 | Mean Retain Acc = 0.9500 | Feasible = True
+Epoch 233: Training Loss = 0.0188 | Test Loss = 1.5611 | Training Acc = 1.0000 | Test Acc = 0.7917 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9467 | Feasible = True
+Epoch 234: Training Loss = 0.0182 | Test Loss = 1.5732 | Training Acc = 1.0000 | Test Acc = 0.7889 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9467 | Feasible = True
+Epoch 235: Training Loss = 0.0182 | Test Loss = 1.5839 | Training Acc = 1.0000 | Test Acc = 0.7889 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9467 | Feasible = True
+Epoch 236: Training Loss = 0.0180 | Test Loss = 1.5922 | Training Acc = 1.0000 | Test Acc = 0.7889 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9433 | Feasible = True
+Epoch 237: Training Loss = 0.0177 | Test Loss = 1.5939 | Training Acc = 1.0000 | Test Acc = 0.7861 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9467 | Feasible = True
+Epoch 238: Training Loss = 0.0169 | Test Loss = 1.5900 | Training Acc = 1.0000 | Test Acc = 0.7889 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9433 | Feasible = True
+Epoch 239: Training Loss = 0.0187 | Test Loss = 1.5806 | Training Acc = 1.0000 | Test Acc = 0.7861 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9467 | Feasible = True
+Epoch 240: Training Loss = 0.0169 | Test Loss = 1.5737 | Training Acc = 1.0000 | Test Acc = 0.7889 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9467 | Feasible = True
+Epoch 241: Training Loss = 0.0168 | Test Loss = 1.5694 | Training Acc = 1.0000 | Test Acc = 0.7889 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9433 | Feasible = True
+Epoch 242: Training Loss = 0.0173 | Test Loss = 1.5640 | Training Acc = 1.0000 | Test Acc = 0.7861 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9433 | Feasible = True
+Epoch 243: Training Loss = 0.0178 | Test Loss = 1.5521 | Training Acc = 1.0000 | Test Acc = 0.7861 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9400 | Feasible = True
+Epoch 244: Training Loss = 0.0163 | Test Loss = 1.5386 | Training Acc = 1.0000 | Test Acc = 0.7833 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9433 | Feasible = True
+Epoch 245: Training Loss = 0.0163 | Test Loss = 1.5334 | Training Acc = 1.0000 | Test Acc = 0.7861 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9433 | Feasible = True
+Epoch 246: Training Loss = 0.0169 | Test Loss = 1.5327 | Training Acc = 1.0000 | Test Acc = 0.7861 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9400 | Feasible = True
+Epoch 247: Training Loss = 0.0162 | Test Loss = 1.5364 | Training Acc = 1.0000 | Test Acc = 0.7833 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9400 | Feasible = True
+Epoch 248: Training Loss = 0.0156 | Test Loss = 1.5417 | Training Acc = 1.0000 | Test Acc = 0.7833 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9400 | Feasible = True
+Epoch 249: Training Loss = 0.0156 | Test Loss = 1.5463 | Training Acc = 1.0000 | Test Acc = 0.7833 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9400 | Feasible = True
+Epoch 250: Training Loss = 0.0160 | Test Loss = 1.5421 | Training Acc = 1.0000 | Test Acc = 0.7833 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9400 | Feasible = True
+Epoch 251: Training Loss = 0.0150 | Test Loss = 1.5335 | Training Acc = 1.0000 | Test Acc = 0.7833 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9400 | Feasible = True
+Epoch 252: Training Loss = 0.0145 | Test Loss = 1.5298 | Training Acc = 1.0000 | Test Acc = 0.7833 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9433 | Feasible = True
+Epoch 253: Training Loss = 0.0148 | Test Loss = 1.5319 | Training Acc = 1.0000 | Test Acc = 0.7861 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9433 | Feasible = True
+Epoch 254: Training Loss = 0.0148 | Test Loss = 1.5369 | Training Acc = 1.0000 | Test Acc = 0.7861 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9400 | Feasible = True
+Epoch 255: Training Loss = 0.0146 | Test Loss = 1.5441 | Training Acc = 1.0000 | Test Acc = 0.7833 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9400 | Feasible = True
+Epoch 256: Training Loss = 0.0139 | Test Loss = 1.5528 | Training Acc = 1.0000 | Test Acc = 0.7833 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9433 | Feasible = True
+Epoch 257: Training Loss = 0.0133 | Test Loss = 1.5604 | Training Acc = 1.0000 | Test Acc = 0.7861 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9433 | Feasible = True
+Epoch 258: Training Loss = 0.0138 | Test Loss = 1.5671 | Training Acc = 1.0000 | Test Acc = 0.7861 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9433 | Feasible = True
+Epoch 259: Training Loss = 0.0135 | Test Loss = 1.5688 | Training Acc = 1.0000 | Test Acc = 0.7861 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9400 | Feasible = True
+Epoch 260: Training Loss = 0.0134 | Test Loss = 1.5716 | Training Acc = 1.0000 | Test Acc = 0.7833 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9400 | Feasible = True
+Epoch 261: Training Loss = 0.0129 | Test Loss = 1.5762 | Training Acc = 1.0000 | Test Acc = 0.7833 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9400 | Feasible = True
+Epoch 262: Training Loss = 0.0129 | Test Loss = 1.5843 | Training Acc = 1.0000 | Test Acc = 0.7833 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9367 | Feasible = True
+Epoch 263: Training Loss = 0.0127 | Test Loss = 1.5976 | Training Acc = 1.0000 | Test Acc = 0.7806 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9367 | Feasible = True
+Epoch 264: Training Loss = 0.0132 | Test Loss = 1.6066 | Training Acc = 1.0000 | Test Acc = 0.7806 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9367 | Feasible = True
+Epoch 265: Training Loss = 0.0129 | Test Loss = 1.6121 | Training Acc = 1.0000 | Test Acc = 0.7806 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9367 | Feasible = True
+Epoch 266: Training Loss = 0.0124 | Test Loss = 1.6229 | Training Acc = 1.0000 | Test Acc = 0.7806 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9400 | Feasible = True
+Epoch 267: Training Loss = 0.0123 | Test Loss = 1.6374 | Training Acc = 1.0000 | Test Acc = 0.7833 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9433 | Feasible = True
+Epoch 268: Training Loss = 0.0122 | Test Loss = 1.6507 | Training Acc = 1.0000 | Test Acc = 0.7861 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9467 | Feasible = True
+Epoch 269: Training Loss = 0.0119 | Test Loss = 1.6621 | Training Acc = 1.0000 | Test Acc = 0.7889 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9400 | Feasible = True
+Epoch 270: Training Loss = 0.0117 | Test Loss = 1.6697 | Training Acc = 1.0000 | Test Acc = 0.7833 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9400 | Feasible = True
+Epoch 271: Training Loss = 0.0122 | Test Loss = 1.6683 | Training Acc = 1.0000 | Test Acc = 0.7833 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9467 | Feasible = True
+Epoch 272: Training Loss = 0.0117 | Test Loss = 1.6608 | Training Acc = 1.0000 | Test Acc = 0.7889 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9433 | Feasible = True
+Epoch 273: Training Loss = 0.0113 | Test Loss = 1.6538 | Training Acc = 1.0000 | Test Acc = 0.7861 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9400 | Feasible = True
+Epoch 274: Training Loss = 0.0117 | Test Loss = 1.6481 | Training Acc = 1.0000 | Test Acc = 0.7833 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9400 | Feasible = True
+Epoch 275: Training Loss = 0.0116 | Test Loss = 1.6436 | Training Acc = 1.0000 | Test Acc = 0.7833 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9400 | Feasible = True
+Epoch 276: Training Loss = 0.0114 | Test Loss = 1.6400 | Training Acc = 1.0000 | Test Acc = 0.7833 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9367 | Feasible = True
+Epoch 277: Training Loss = 0.0111 | Test Loss = 1.6405 | Training Acc = 1.0000 | Test Acc = 0.7806 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9367 | Feasible = True
+Epoch 278: Training Loss = 0.0109 | Test Loss = 1.6391 | Training Acc = 1.0000 | Test Acc = 0.7806 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9433 | Feasible = True
+Epoch 279: Training Loss = 0.0108 | Test Loss = 1.6356 | Training Acc = 1.0000 | Test Acc = 0.7861 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9367 | Feasible = True
+Epoch 280: Training Loss = 0.0107 | Test Loss = 1.6339 | Training Acc = 1.0000 | Test Acc = 0.7806 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 281: Training Loss = 0.0104 | Test Loss = 1.6350 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 282: Training Loss = 0.0108 | Test Loss = 1.6372 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 283: Training Loss = 0.0107 | Test Loss = 1.6398 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 284: Training Loss = 0.0106 | Test Loss = 1.6378 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9367 | Feasible = True
+Epoch 285: Training Loss = 0.0101 | Test Loss = 1.6336 | Training Acc = 1.0000 | Test Acc = 0.7806 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9367 | Feasible = True
+Epoch 286: Training Loss = 0.0102 | Test Loss = 1.6332 | Training Acc = 1.0000 | Test Acc = 0.7806 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9367 | Feasible = True
+Epoch 287: Training Loss = 0.0104 | Test Loss = 1.6361 | Training Acc = 1.0000 | Test Acc = 0.7806 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9367 | Feasible = True
+Epoch 288: Training Loss = 0.0102 | Test Loss = 1.6396 | Training Acc = 1.0000 | Test Acc = 0.7806 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9367 | Feasible = True
+Epoch 289: Training Loss = 0.0100 | Test Loss = 1.6433 | Training Acc = 1.0000 | Test Acc = 0.7806 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9367 | Feasible = True
+Epoch 290: Training Loss = 0.0096 | Test Loss = 1.6467 | Training Acc = 1.0000 | Test Acc = 0.7806 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9367 | Feasible = True
+Epoch 291: Training Loss = 0.0096 | Test Loss = 1.6456 | Training Acc = 1.0000 | Test Acc = 0.7806 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 292: Training Loss = 0.0100 | Test Loss = 1.6414 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 293: Training Loss = 0.0093 | Test Loss = 1.6379 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 294: Training Loss = 0.0093 | Test Loss = 1.6312 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 295: Training Loss = 0.0091 | Test Loss = 1.6272 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 296: Training Loss = 0.0092 | Test Loss = 1.6294 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 297: Training Loss = 0.0091 | Test Loss = 1.6380 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 298: Training Loss = 0.0090 | Test Loss = 1.6466 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9367 | Feasible = True
+Epoch 299: Training Loss = 0.0090 | Test Loss = 1.6534 | Training Acc = 1.0000 | Test Acc = 0.7806 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9367 | Feasible = True
+Epoch 300: Training Loss = 0.0087 | Test Loss = 1.6586 | Training Acc = 1.0000 | Test Acc = 0.7806 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 301: Training Loss = 0.0090 | Test Loss = 1.6641 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 302: Training Loss = 0.0087 | Test Loss = 1.6706 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 303: Training Loss = 0.0087 | Test Loss = 1.6780 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 304: Training Loss = 0.0088 | Test Loss = 1.6855 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 305: Training Loss = 0.0088 | Test Loss = 1.6890 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9367 | Feasible = True
+Epoch 306: Training Loss = 0.0085 | Test Loss = 1.6899 | Training Acc = 1.0000 | Test Acc = 0.7806 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 307: Training Loss = 0.0083 | Test Loss = 1.6913 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 308: Training Loss = 0.0086 | Test Loss = 1.6937 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 309: Training Loss = 0.0085 | Test Loss = 1.6974 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 310: Training Loss = 0.0080 | Test Loss = 1.7011 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 311: Training Loss = 0.0080 | Test Loss = 1.7019 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 312: Training Loss = 0.0080 | Test Loss = 1.6999 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 313: Training Loss = 0.0080 | Test Loss = 1.6992 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 314: Training Loss = 0.0078 | Test Loss = 1.6999 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 315: Training Loss = 0.0080 | Test Loss = 1.7019 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9367 | Feasible = True
+Epoch 316: Training Loss = 0.0078 | Test Loss = 1.7061 | Training Acc = 1.0000 | Test Acc = 0.7806 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 317: Training Loss = 0.0076 | Test Loss = 1.7097 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 318: Training Loss = 0.0078 | Test Loss = 1.7095 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9367 | Feasible = True
+Epoch 319: Training Loss = 0.0076 | Test Loss = 1.7068 | Training Acc = 1.0000 | Test Acc = 0.7806 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9367 | Feasible = True
+Epoch 320: Training Loss = 0.0074 | Test Loss = 1.7057 | Training Acc = 1.0000 | Test Acc = 0.7806 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9367 | Feasible = True
+Epoch 321: Training Loss = 0.0076 | Test Loss = 1.7069 | Training Acc = 1.0000 | Test Acc = 0.7806 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9367 | Feasible = True
+Epoch 322: Training Loss = 0.0074 | Test Loss = 1.7107 | Training Acc = 1.0000 | Test Acc = 0.7806 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 323: Training Loss = 0.0073 | Test Loss = 1.7162 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 324: Training Loss = 0.0073 | Test Loss = 1.7212 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 325: Training Loss = 0.0074 | Test Loss = 1.7229 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 326: Training Loss = 0.0071 | Test Loss = 1.7219 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 327: Training Loss = 0.0070 | Test Loss = 1.7223 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 328: Training Loss = 0.0070 | Test Loss = 1.7243 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 329: Training Loss = 0.0070 | Test Loss = 1.7259 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 330: Training Loss = 0.0070 | Test Loss = 1.7265 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 331: Training Loss = 0.0069 | Test Loss = 1.7261 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 332: Training Loss = 0.0067 | Test Loss = 1.7217 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 333: Training Loss = 0.0065 | Test Loss = 1.7150 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 334: Training Loss = 0.0068 | Test Loss = 1.7093 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 335: Training Loss = 0.0066 | Test Loss = 1.7069 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 336: Training Loss = 0.0065 | Test Loss = 1.7060 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 337: Training Loss = 0.0066 | Test Loss = 1.7059 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 338: Training Loss = 0.0065 | Test Loss = 1.7075 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 339: Training Loss = 0.0065 | Test Loss = 1.7076 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 340: Training Loss = 0.0061 | Test Loss = 1.7069 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 341: Training Loss = 0.0066 | Test Loss = 1.7071 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 342: Training Loss = 0.0064 | Test Loss = 1.7095 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 343: Training Loss = 0.0062 | Test Loss = 1.7141 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 344: Training Loss = 0.0062 | Test Loss = 1.7191 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 345: Training Loss = 0.0061 | Test Loss = 1.7238 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 346: Training Loss = 0.0062 | Test Loss = 1.7259 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 347: Training Loss = 0.0059 | Test Loss = 1.7294 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 348: Training Loss = 0.0059 | Test Loss = 1.7345 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 349: Training Loss = 0.0059 | Test Loss = 1.7407 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 350: Training Loss = 0.0058 | Test Loss = 1.7437 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 351: Training Loss = 0.0058 | Test Loss = 1.7478 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 352: Training Loss = 0.0056 | Test Loss = 1.7531 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 353: Training Loss = 0.0056 | Test Loss = 1.7575 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 354: Training Loss = 0.0057 | Test Loss = 1.7656 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 355: Training Loss = 0.0056 | Test Loss = 1.7769 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 356: Training Loss = 0.0056 | Test Loss = 1.7868 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 357: Training Loss = 0.0056 | Test Loss = 1.7939 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 358: Training Loss = 0.0054 | Test Loss = 1.7988 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 359: Training Loss = 0.0054 | Test Loss = 1.8033 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 360: Training Loss = 0.0056 | Test Loss = 1.8065 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 361: Training Loss = 0.0055 | Test Loss = 1.8091 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 362: Training Loss = 0.0053 | Test Loss = 1.8106 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 363: Training Loss = 0.0052 | Test Loss = 1.8109 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 364: Training Loss = 0.0053 | Test Loss = 1.8083 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 365: Training Loss = 0.0051 | Test Loss = 1.8034 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 366: Training Loss = 0.0054 | Test Loss = 1.7991 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 367: Training Loss = 0.0052 | Test Loss = 1.7979 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 368: Training Loss = 0.0052 | Test Loss = 1.7969 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 369: Training Loss = 0.0052 | Test Loss = 1.7955 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 370: Training Loss = 0.0052 | Test Loss = 1.7934 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 371: Training Loss = 0.0051 | Test Loss = 1.7885 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 372: Training Loss = 0.0049 | Test Loss = 1.7815 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 373: Training Loss = 0.0049 | Test Loss = 1.7754 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 374: Training Loss = 0.0054 | Test Loss = 1.7676 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 375: Training Loss = 0.0049 | Test Loss = 1.7634 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 376: Training Loss = 0.0049 | Test Loss = 1.7625 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 377: Training Loss = 0.0050 | Test Loss = 1.7625 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 378: Training Loss = 0.0052 | Test Loss = 1.7610 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 379: Training Loss = 0.0050 | Test Loss = 1.7591 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 380: Training Loss = 0.0048 | Test Loss = 1.7590 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 381: Training Loss = 0.0047 | Test Loss = 1.7645 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 382: Training Loss = 0.0048 | Test Loss = 1.7724 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 383: Training Loss = 0.0046 | Test Loss = 1.7819 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 384: Training Loss = 0.0046 | Test Loss = 1.7911 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 385: Training Loss = 0.0046 | Test Loss = 1.7957 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 386: Training Loss = 0.0046 | Test Loss = 1.7999 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 387: Training Loss = 0.0045 | Test Loss = 1.8015 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 388: Training Loss = 0.0043 | Test Loss = 1.8047 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 389: Training Loss = 0.0044 | Test Loss = 1.8115 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 390: Training Loss = 0.0044 | Test Loss = 1.8215 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 391: Training Loss = 0.0044 | Test Loss = 1.8310 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 392: Training Loss = 0.0043 | Test Loss = 1.8397 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 393: Training Loss = 0.0042 | Test Loss = 1.8460 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 394: Training Loss = 0.0042 | Test Loss = 1.8497 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 395: Training Loss = 0.0043 | Test Loss = 1.8529 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 396: Training Loss = 0.0044 | Test Loss = 1.8559 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 397: Training Loss = 0.0043 | Test Loss = 1.8594 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 398: Training Loss = 0.0041 | Test Loss = 1.8614 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 399: Training Loss = 0.0041 | Test Loss = 1.8622 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 400: Training Loss = 0.0041 | Test Loss = 1.8656 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 401: Training Loss = 0.0041 | Test Loss = 1.8687 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 402: Training Loss = 0.0040 | Test Loss = 1.8709 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 403: Training Loss = 0.0040 | Test Loss = 1.8742 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 404: Training Loss = 0.0039 | Test Loss = 1.8757 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 405: Training Loss = 0.0039 | Test Loss = 1.8735 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 406: Training Loss = 0.0039 | Test Loss = 1.8699 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 407: Training Loss = 0.0039 | Test Loss = 1.8637 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 408: Training Loss = 0.0038 | Test Loss = 1.8589 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 409: Training Loss = 0.0038 | Test Loss = 1.8553 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 410: Training Loss = 0.0038 | Test Loss = 1.8523 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 411: Training Loss = 0.0037 | Test Loss = 1.8499 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 412: Training Loss = 0.0037 | Test Loss = 1.8503 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 413: Training Loss = 0.0038 | Test Loss = 1.8489 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 414: Training Loss = 0.0037 | Test Loss = 1.8459 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 415: Training Loss = 0.0036 | Test Loss = 1.8455 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 416: Training Loss = 0.0036 | Test Loss = 1.8450 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 417: Training Loss = 0.0036 | Test Loss = 1.8452 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 418: Training Loss = 0.0036 | Test Loss = 1.8453 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 419: Training Loss = 0.0035 | Test Loss = 1.8470 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 420: Training Loss = 0.0035 | Test Loss = 1.8467 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 421: Training Loss = 0.0035 | Test Loss = 1.8448 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 422: Training Loss = 0.0035 | Test Loss = 1.8440 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 423: Training Loss = 0.0035 | Test Loss = 1.8453 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 424: Training Loss = 0.0034 | Test Loss = 1.8495 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 425: Training Loss = 0.0034 | Test Loss = 1.8546 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 426: Training Loss = 0.0035 | Test Loss = 1.8593 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 427: Training Loss = 0.0035 | Test Loss = 1.8619 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 428: Training Loss = 0.0034 | Test Loss = 1.8628 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 429: Training Loss = 0.0033 | Test Loss = 1.8664 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 430: Training Loss = 0.0033 | Test Loss = 1.8721 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 431: Training Loss = 0.0033 | Test Loss = 1.8780 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 432: Training Loss = 0.0033 | Test Loss = 1.8841 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 433: Training Loss = 0.0033 | Test Loss = 1.8882 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 434: Training Loss = 0.0032 | Test Loss = 1.8906 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 435: Training Loss = 0.0033 | Test Loss = 1.8945 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 436: Training Loss = 0.0032 | Test Loss = 1.9006 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 437: Training Loss = 0.0032 | Test Loss = 1.9060 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 438: Training Loss = 0.0032 | Test Loss = 1.9101 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 439: Training Loss = 0.0032 | Test Loss = 1.9116 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 440: Training Loss = 0.0032 | Test Loss = 1.9122 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 441: Training Loss = 0.0031 | Test Loss = 1.9123 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 442: Training Loss = 0.0031 | Test Loss = 1.9135 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 443: Training Loss = 0.0031 | Test Loss = 1.9122 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 444: Training Loss = 0.0031 | Test Loss = 1.9126 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 445: Training Loss = 0.0030 | Test Loss = 1.9120 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 446: Training Loss = 0.0031 | Test Loss = 1.9116 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 447: Training Loss = 0.0030 | Test Loss = 1.9114 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 448: Training Loss = 0.0030 | Test Loss = 1.9113 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 449: Training Loss = 0.0029 | Test Loss = 1.9118 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 450: Training Loss = 0.0030 | Test Loss = 1.9130 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 451: Training Loss = 0.0030 | Test Loss = 1.9109 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 452: Training Loss = 0.0030 | Test Loss = 1.9065 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 453: Training Loss = 0.0029 | Test Loss = 1.9029 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 454: Training Loss = 0.0029 | Test Loss = 1.9021 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 455: Training Loss = 0.0029 | Test Loss = 1.9017 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 456: Training Loss = 0.0029 | Test Loss = 1.9018 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 457: Training Loss = 0.0028 | Test Loss = 1.9021 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 458: Training Loss = 0.0028 | Test Loss = 1.9015 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 459: Training Loss = 0.0028 | Test Loss = 1.9020 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 460: Training Loss = 0.0028 | Test Loss = 1.9008 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 461: Training Loss = 0.0028 | Test Loss = 1.9000 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 462: Training Loss = 0.0028 | Test Loss = 1.8998 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 463: Training Loss = 0.0027 | Test Loss = 1.9015 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 464: Training Loss = 0.0027 | Test Loss = 1.9021 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 465: Training Loss = 0.0027 | Test Loss = 1.9020 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 466: Training Loss = 0.0027 | Test Loss = 1.9053 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 467: Training Loss = 0.0027 | Test Loss = 1.9088 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 468: Training Loss = 0.0027 | Test Loss = 1.9132 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 469: Training Loss = 0.0026 | Test Loss = 1.9198 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 470: Training Loss = 0.0027 | Test Loss = 1.9246 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 471: Training Loss = 0.0026 | Test Loss = 1.9274 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 472: Training Loss = 0.0026 | Test Loss = 1.9302 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 473: Training Loss = 0.0027 | Test Loss = 1.9338 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 474: Training Loss = 0.0026 | Test Loss = 1.9374 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 475: Training Loss = 0.0026 | Test Loss = 1.9396 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 476: Training Loss = 0.0026 | Test Loss = 1.9414 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 477: Training Loss = 0.0026 | Test Loss = 1.9451 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 478: Training Loss = 0.0025 | Test Loss = 1.9473 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 479: Training Loss = 0.0025 | Test Loss = 1.9489 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 480: Training Loss = 0.0025 | Test Loss = 1.9490 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 481: Training Loss = 0.0025 | Test Loss = 1.9507 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 482: Training Loss = 0.0025 | Test Loss = 1.9525 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 483: Training Loss = 0.0025 | Test Loss = 1.9542 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 484: Training Loss = 0.0025 | Test Loss = 1.9544 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 485: Training Loss = 0.0025 | Test Loss = 1.9563 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 486: Training Loss = 0.0024 | Test Loss = 1.9567 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 487: Training Loss = 0.0024 | Test Loss = 1.9568 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 488: Training Loss = 0.0024 | Test Loss = 1.9567 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 489: Training Loss = 0.0024 | Test Loss = 1.9582 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 490: Training Loss = 0.0024 | Test Loss = 1.9582 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 491: Training Loss = 0.0024 | Test Loss = 1.9583 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 492: Training Loss = 0.0024 | Test Loss = 1.9585 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 493: Training Loss = 0.0024 | Test Loss = 1.9600 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 494: Training Loss = 0.0024 | Test Loss = 1.9597 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 495: Training Loss = 0.0024 | Test Loss = 1.9581 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 496: Training Loss = 0.0023 | Test Loss = 1.9567 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 497: Training Loss = 0.0023 | Test Loss = 1.9578 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 498: Training Loss = 0.0023 | Test Loss = 1.9589 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 499: Training Loss = 0.0023 | Test Loss = 1.9605 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 500: Training Loss = 0.0023 | Test Loss = 1.9624 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 501: Training Loss = 0.0023 | Test Loss = 1.9624 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 502: Training Loss = 0.0023 | Test Loss = 1.9630 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 503: Training Loss = 0.0023 | Test Loss = 1.9619 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 504: Training Loss = 0.0023 | Test Loss = 1.9599 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 505: Training Loss = 0.0022 | Test Loss = 1.9583 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 506: Training Loss = 0.0022 | Test Loss = 1.9596 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 507: Training Loss = 0.0022 | Test Loss = 1.9612 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 508: Training Loss = 0.0022 | Test Loss = 1.9633 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 509: Training Loss = 0.0022 | Test Loss = 1.9658 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 510: Training Loss = 0.0022 | Test Loss = 1.9694 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 511: Training Loss = 0.0022 | Test Loss = 1.9705 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 512: Training Loss = 0.0022 | Test Loss = 1.9694 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9333 | Feasible = True
+Epoch 513: Training Loss = 0.0022 | Test Loss = 1.9671 | Training Acc = 1.0000 | Test Acc = 0.7778 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 514: Training Loss = 0.0022 | Test Loss = 1.9669 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 515: Training Loss = 0.0022 | Test Loss = 1.9672 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 516: Training Loss = 0.0022 | Test Loss = 1.9685 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9300 | Feasible = True
+Epoch 517: Training Loss = 0.0022 | Test Loss = 1.9707 | Training Acc = 1.0000 | Test Acc = 0.7750 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 518: Training Loss = 0.0021 | Test Loss = 1.9729 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 519: Training Loss = 0.0021 | Test Loss = 1.9766 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 520: Training Loss = 0.0021 | Test Loss = 1.9784 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 521: Training Loss = 0.0021 | Test Loss = 1.9781 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 522: Training Loss = 0.0021 | Test Loss = 1.9765 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 523: Training Loss = 0.0021 | Test Loss = 1.9766 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 524: Training Loss = 0.0021 | Test Loss = 1.9774 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 525: Training Loss = 0.0021 | Test Loss = 1.9790 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 526: Training Loss = 0.0021 | Test Loss = 1.9806 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 527: Training Loss = 0.0020 | Test Loss = 1.9843 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 528: Training Loss = 0.0020 | Test Loss = 1.9874 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 529: Training Loss = 0.0020 | Test Loss = 1.9887 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 530: Training Loss = 0.0020 | Test Loss = 1.9880 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 531: Training Loss = 0.0020 | Test Loss = 1.9885 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 532: Training Loss = 0.0020 | Test Loss = 1.9890 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 533: Training Loss = 0.0020 | Test Loss = 1.9898 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 534: Training Loss = 0.0019 | Test Loss = 1.9896 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 535: Training Loss = 0.0020 | Test Loss = 1.9914 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 536: Training Loss = 0.0019 | Test Loss = 1.9929 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 537: Training Loss = 0.0019 | Test Loss = 1.9941 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 538: Training Loss = 0.0019 | Test Loss = 1.9942 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 539: Training Loss = 0.0019 | Test Loss = 1.9930 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 540: Training Loss = 0.0020 | Test Loss = 1.9932 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 541: Training Loss = 0.0019 | Test Loss = 1.9937 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 542: Training Loss = 0.0019 | Test Loss = 1.9946 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 543: Training Loss = 0.0019 | Test Loss = 1.9952 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 544: Training Loss = 0.0019 | Test Loss = 1.9948 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 545: Training Loss = 0.0019 | Test Loss = 1.9959 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 546: Training Loss = 0.0019 | Test Loss = 1.9958 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 547: Training Loss = 0.0018 | Test Loss = 1.9949 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 548: Training Loss = 0.0018 | Test Loss = 1.9963 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 549: Training Loss = 0.0019 | Test Loss = 1.9983 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 550: Training Loss = 0.0019 | Test Loss = 2.0006 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 551: Training Loss = 0.0018 | Test Loss = 2.0028 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 552: Training Loss = 0.0018 | Test Loss = 2.0046 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 553: Training Loss = 0.0018 | Test Loss = 2.0072 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 554: Training Loss = 0.0018 | Test Loss = 2.0075 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 555: Training Loss = 0.0018 | Test Loss = 2.0057 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 556: Training Loss = 0.0018 | Test Loss = 2.0029 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 557: Training Loss = 0.0018 | Test Loss = 2.0023 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 558: Training Loss = 0.0018 | Test Loss = 2.0028 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 559: Training Loss = 0.0018 | Test Loss = 2.0042 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 560: Training Loss = 0.0018 | Test Loss = 2.0059 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 561: Training Loss = 0.0018 | Test Loss = 2.0076 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 562: Training Loss = 0.0017 | Test Loss = 2.0110 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 563: Training Loss = 0.0018 | Test Loss = 2.0125 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 564: Training Loss = 0.0018 | Test Loss = 2.0120 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 565: Training Loss = 0.0017 | Test Loss = 2.0101 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 566: Training Loss = 0.0017 | Test Loss = 2.0096 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 567: Training Loss = 0.0017 | Test Loss = 2.0096 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 568: Training Loss = 0.0017 | Test Loss = 2.0102 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 569: Training Loss = 0.0017 | Test Loss = 2.0110 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 570: Training Loss = 0.0017 | Test Loss = 2.0119 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 571: Training Loss = 0.0017 | Test Loss = 2.0145 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 572: Training Loss = 0.0017 | Test Loss = 2.0157 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 573: Training Loss = 0.0017 | Test Loss = 2.0152 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 574: Training Loss = 0.0017 | Test Loss = 2.0136 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 575: Training Loss = 0.0017 | Test Loss = 2.0138 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 576: Training Loss = 0.0017 | Test Loss = 2.0145 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 577: Training Loss = 0.0017 | Test Loss = 2.0158 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 578: Training Loss = 0.0016 | Test Loss = 2.0171 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 579: Training Loss = 0.0016 | Test Loss = 2.0184 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 580: Training Loss = 0.0016 | Test Loss = 2.0209 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 581: Training Loss = 0.0016 | Test Loss = 2.0217 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 582: Training Loss = 0.0016 | Test Loss = 2.0208 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 583: Training Loss = 0.0016 | Test Loss = 2.0189 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 584: Training Loss = 0.0016 | Test Loss = 2.0190 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 585: Training Loss = 0.0016 | Test Loss = 2.0197 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 586: Training Loss = 0.0016 | Test Loss = 2.0211 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 587: Training Loss = 0.0016 | Test Loss = 2.0233 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 588: Training Loss = 0.0016 | Test Loss = 2.0255 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 589: Training Loss = 0.0016 | Test Loss = 2.0294 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 590: Training Loss = 0.0016 | Test Loss = 2.0316 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 591: Training Loss = 0.0016 | Test Loss = 2.0323 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 592: Training Loss = 0.0016 | Test Loss = 2.0318 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 593: Training Loss = 0.0016 | Test Loss = 2.0331 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 594: Training Loss = 0.0016 | Test Loss = 2.0367 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 595: Training Loss = 0.0016 | Test Loss = 2.0401 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 596: Training Loss = 0.0016 | Test Loss = 2.0435 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 597: Training Loss = 0.0016 | Test Loss = 2.0466 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 598: Training Loss = 0.0015 | Test Loss = 2.0490 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 599: Training Loss = 0.0015 | Test Loss = 2.0498 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 600: Training Loss = 0.0015 | Test Loss = 2.0488 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 601: Training Loss = 0.0016 | Test Loss = 2.0481 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 602: Training Loss = 0.0015 | Test Loss = 2.0484 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 603: Training Loss = 0.0015 | Test Loss = 2.0487 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 604: Training Loss = 0.0015 | Test Loss = 2.0492 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 605: Training Loss = 0.0015 | Test Loss = 2.0487 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 606: Training Loss = 0.0015 | Test Loss = 2.0484 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 607: Training Loss = 0.0015 | Test Loss = 2.0475 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 608: Training Loss = 0.0015 | Test Loss = 2.0467 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 609: Training Loss = 0.0015 | Test Loss = 2.0480 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 610: Training Loss = 0.0015 | Test Loss = 2.0507 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 611: Training Loss = 0.0015 | Test Loss = 2.0522 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 612: Training Loss = 0.0014 | Test Loss = 2.0526 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 613: Training Loss = 0.0015 | Test Loss = 2.0532 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 614: Training Loss = 0.0014 | Test Loss = 2.0540 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 615: Training Loss = 0.0014 | Test Loss = 2.0547 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 616: Training Loss = 0.0014 | Test Loss = 2.0550 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 617: Training Loss = 0.0014 | Test Loss = 2.0561 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 618: Training Loss = 0.0014 | Test Loss = 2.0553 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 619: Training Loss = 0.0014 | Test Loss = 2.0531 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 620: Training Loss = 0.0014 | Test Loss = 2.0502 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 621: Training Loss = 0.0014 | Test Loss = 2.0477 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 622: Training Loss = 0.0014 | Test Loss = 2.0463 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 623: Training Loss = 0.0014 | Test Loss = 2.0473 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 624: Training Loss = 0.0014 | Test Loss = 2.0485 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 625: Training Loss = 0.0014 | Test Loss = 2.0503 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 626: Training Loss = 0.0014 | Test Loss = 2.0510 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 627: Training Loss = 0.0014 | Test Loss = 2.0504 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 628: Training Loss = 0.0014 | Test Loss = 2.0511 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 629: Training Loss = 0.0014 | Test Loss = 2.0507 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 630: Training Loss = 0.0014 | Test Loss = 2.0501 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 631: Training Loss = 0.0014 | Test Loss = 2.0499 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 632: Training Loss = 0.0013 | Test Loss = 2.0502 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 633: Training Loss = 0.0014 | Test Loss = 2.0521 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 634: Training Loss = 0.0013 | Test Loss = 2.0530 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 635: Training Loss = 0.0013 | Test Loss = 2.0531 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 636: Training Loss = 0.0013 | Test Loss = 2.0533 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 637: Training Loss = 0.0013 | Test Loss = 2.0556 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 638: Training Loss = 0.0013 | Test Loss = 2.0576 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 639: Training Loss = 0.0013 | Test Loss = 2.0586 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 640: Training Loss = 0.0013 | Test Loss = 2.0596 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 641: Training Loss = 0.0013 | Test Loss = 2.0607 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 642: Training Loss = 0.0013 | Test Loss = 2.0626 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 643: Training Loss = 0.0013 | Test Loss = 2.0628 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 644: Training Loss = 0.0013 | Test Loss = 2.0618 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 645: Training Loss = 0.0013 | Test Loss = 2.0609 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 646: Training Loss = 0.0013 | Test Loss = 2.0602 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 647: Training Loss = 0.0013 | Test Loss = 2.0615 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 648: Training Loss = 0.0013 | Test Loss = 2.0632 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 649: Training Loss = 0.0013 | Test Loss = 2.0641 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 650: Training Loss = 0.0013 | Test Loss = 2.0642 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 651: Training Loss = 0.0013 | Test Loss = 2.0647 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 652: Training Loss = 0.0013 | Test Loss = 2.0667 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 653: Training Loss = 0.0012 | Test Loss = 2.0702 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 654: Training Loss = 0.0013 | Test Loss = 2.0726 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 655: Training Loss = 0.0013 | Test Loss = 2.0740 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 656: Training Loss = 0.0013 | Test Loss = 2.0755 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 657: Training Loss = 0.0013 | Test Loss = 2.0773 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 658: Training Loss = 0.0012 | Test Loss = 2.0789 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 659: Training Loss = 0.0012 | Test Loss = 2.0821 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 660: Training Loss = 0.0012 | Test Loss = 2.0863 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 661: Training Loss = 0.0012 | Test Loss = 2.0889 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 662: Training Loss = 0.0012 | Test Loss = 2.0899 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 663: Training Loss = 0.0012 | Test Loss = 2.0899 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 664: Training Loss = 0.0012 | Test Loss = 2.0898 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 665: Training Loss = 0.0012 | Test Loss = 2.0901 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 666: Training Loss = 0.0012 | Test Loss = 2.0910 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 667: Training Loss = 0.0012 | Test Loss = 2.0930 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 668: Training Loss = 0.0012 | Test Loss = 2.0964 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 669: Training Loss = 0.0012 | Test Loss = 2.0992 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 670: Training Loss = 0.0012 | Test Loss = 2.1002 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 671: Training Loss = 0.0012 | Test Loss = 2.0995 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 672: Training Loss = 0.0012 | Test Loss = 2.0976 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 673: Training Loss = 0.0012 | Test Loss = 2.0957 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 674: Training Loss = 0.0012 | Test Loss = 2.0945 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 675: Training Loss = 0.0012 | Test Loss = 2.0951 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 676: Training Loss = 0.0012 | Test Loss = 2.0971 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 677: Training Loss = 0.0012 | Test Loss = 2.0994 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 678: Training Loss = 0.0012 | Test Loss = 2.1018 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 679: Training Loss = 0.0012 | Test Loss = 2.1028 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 680: Training Loss = 0.0012 | Test Loss = 2.1024 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 681: Training Loss = 0.0012 | Test Loss = 2.1012 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 682: Training Loss = 0.0012 | Test Loss = 2.0999 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 683: Training Loss = 0.0012 | Test Loss = 2.1005 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 684: Training Loss = 0.0012 | Test Loss = 2.1010 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9200 | Feasible = True
+Epoch 685: Training Loss = 0.0011 | Test Loss = 2.1014 | Training Acc = 1.0000 | Test Acc = 0.7667 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 686: Training Loss = 0.0011 | Test Loss = 2.1030 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 687: Training Loss = 0.0011 | Test Loss = 2.1034 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 688: Training Loss = 0.0011 | Test Loss = 2.1036 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 689: Training Loss = 0.0011 | Test Loss = 2.1023 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 690: Training Loss = 0.0011 | Test Loss = 2.1012 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 691: Training Loss = 0.0011 | Test Loss = 2.1005 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 692: Training Loss = 0.0011 | Test Loss = 2.0990 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 693: Training Loss = 0.0011 | Test Loss = 2.0988 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 694: Training Loss = 0.0011 | Test Loss = 2.1005 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 695: Training Loss = 0.0011 | Test Loss = 2.1022 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 696: Training Loss = 0.0011 | Test Loss = 2.1031 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 697: Training Loss = 0.0011 | Test Loss = 2.1036 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 698: Training Loss = 0.0011 | Test Loss = 2.1033 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 699: Training Loss = 0.0011 | Test Loss = 2.1030 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 700: Training Loss = 0.0011 | Test Loss = 2.1027 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 701: Training Loss = 0.0011 | Test Loss = 2.1037 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 702: Training Loss = 0.0011 | Test Loss = 2.1045 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 703: Training Loss = 0.0011 | Test Loss = 2.1036 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 704: Training Loss = 0.0011 | Test Loss = 2.1014 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 705: Training Loss = 0.0011 | Test Loss = 2.0995 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 706: Training Loss = 0.0011 | Test Loss = 2.0987 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 707: Training Loss = 0.0011 | Test Loss = 2.0987 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 708: Training Loss = 0.0011 | Test Loss = 2.0987 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 709: Training Loss = 0.0011 | Test Loss = 2.0982 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 710: Training Loss = 0.0011 | Test Loss = 2.0971 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 711: Training Loss = 0.0011 | Test Loss = 2.0962 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 712: Training Loss = 0.0010 | Test Loss = 2.0956 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 713: Training Loss = 0.0011 | Test Loss = 2.0968 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 714: Training Loss = 0.0010 | Test Loss = 2.0994 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 715: Training Loss = 0.0010 | Test Loss = 2.1009 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 716: Training Loss = 0.0010 | Test Loss = 2.1011 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 717: Training Loss = 0.0011 | Test Loss = 2.1016 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 718: Training Loss = 0.0011 | Test Loss = 2.1024 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 719: Training Loss = 0.0010 | Test Loss = 2.1035 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 720: Training Loss = 0.0010 | Test Loss = 2.1040 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 721: Training Loss = 0.0010 | Test Loss = 2.1058 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 722: Training Loss = 0.0010 | Test Loss = 2.1090 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 723: Training Loss = 0.0010 | Test Loss = 2.1113 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 724: Training Loss = 0.0010 | Test Loss = 2.1129 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 725: Training Loss = 0.0010 | Test Loss = 2.1142 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 726: Training Loss = 0.0010 | Test Loss = 2.1155 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 727: Training Loss = 0.0010 | Test Loss = 2.1167 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 728: Training Loss = 0.0010 | Test Loss = 2.1182 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 729: Training Loss = 0.0010 | Test Loss = 2.1185 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 730: Training Loss = 0.0010 | Test Loss = 2.1191 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 731: Training Loss = 0.0010 | Test Loss = 2.1204 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 732: Training Loss = 0.0010 | Test Loss = 2.1207 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 733: Training Loss = 0.0010 | Test Loss = 2.1211 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 734: Training Loss = 0.0010 | Test Loss = 2.1216 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 735: Training Loss = 0.0010 | Test Loss = 2.1212 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 736: Training Loss = 0.0010 | Test Loss = 2.1209 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 737: Training Loss = 0.0010 | Test Loss = 2.1208 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 738: Training Loss = 0.0010 | Test Loss = 2.1203 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 739: Training Loss = 0.0010 | Test Loss = 2.1213 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 740: Training Loss = 0.0010 | Test Loss = 2.1236 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 741: Training Loss = 0.0010 | Test Loss = 2.1249 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 742: Training Loss = 0.0010 | Test Loss = 2.1266 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 743: Training Loss = 0.0010 | Test Loss = 2.1273 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 744: Training Loss = 0.0010 | Test Loss = 2.1282 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 745: Training Loss = 0.0010 | Test Loss = 2.1294 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 746: Training Loss = 0.0010 | Test Loss = 2.1298 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 747: Training Loss = 0.0010 | Test Loss = 2.1303 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 748: Training Loss = 0.0010 | Test Loss = 2.1320 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 749: Training Loss = 0.0010 | Test Loss = 2.1350 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 750: Training Loss = 0.0009 | Test Loss = 2.1369 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 751: Training Loss = 0.0010 | Test Loss = 2.1377 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 752: Training Loss = 0.0009 | Test Loss = 2.1383 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 753: Training Loss = 0.0009 | Test Loss = 2.1387 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 754: Training Loss = 0.0009 | Test Loss = 2.1395 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 755: Training Loss = 0.0009 | Test Loss = 2.1406 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 756: Training Loss = 0.0009 | Test Loss = 2.1405 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 757: Training Loss = 0.0009 | Test Loss = 2.1412 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 758: Training Loss = 0.0009 | Test Loss = 2.1406 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 759: Training Loss = 0.0009 | Test Loss = 2.1393 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 760: Training Loss = 0.0009 | Test Loss = 2.1381 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 761: Training Loss = 0.0009 | Test Loss = 2.1371 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 762: Training Loss = 0.0009 | Test Loss = 2.1364 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 763: Training Loss = 0.0009 | Test Loss = 2.1372 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 764: Training Loss = 0.0009 | Test Loss = 2.1382 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 765: Training Loss = 0.0009 | Test Loss = 2.1379 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 766: Training Loss = 0.0009 | Test Loss = 2.1364 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 767: Training Loss = 0.0009 | Test Loss = 2.1353 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 768: Training Loss = 0.0009 | Test Loss = 2.1347 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 769: Training Loss = 0.0009 | Test Loss = 2.1355 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 770: Training Loss = 0.0009 | Test Loss = 2.1377 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 771: Training Loss = 0.0009 | Test Loss = 2.1392 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 772: Training Loss = 0.0009 | Test Loss = 2.1399 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 773: Training Loss = 0.0009 | Test Loss = 2.1406 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 774: Training Loss = 0.0009 | Test Loss = 2.1412 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 775: Training Loss = 0.0009 | Test Loss = 2.1419 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 776: Training Loss = 0.0009 | Test Loss = 2.1431 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 777: Training Loss = 0.0009 | Test Loss = 2.1452 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 778: Training Loss = 0.0009 | Test Loss = 2.1457 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 779: Training Loss = 0.0009 | Test Loss = 2.1448 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 780: Training Loss = 0.0009 | Test Loss = 2.1429 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 781: Training Loss = 0.0009 | Test Loss = 2.1417 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 782: Training Loss = 0.0009 | Test Loss = 2.1412 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 783: Training Loss = 0.0009 | Test Loss = 2.1424 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 784: Training Loss = 0.0009 | Test Loss = 2.1437 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 785: Training Loss = 0.0009 | Test Loss = 2.1449 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 786: Training Loss = 0.0009 | Test Loss = 2.1452 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 787: Training Loss = 0.0009 | Test Loss = 2.1447 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 788: Training Loss = 0.0009 | Test Loss = 2.1436 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 789: Training Loss = 0.0009 | Test Loss = 2.1441 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 790: Training Loss = 0.0009 | Test Loss = 2.1451 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 791: Training Loss = 0.0008 | Test Loss = 2.1467 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 792: Training Loss = 0.0008 | Test Loss = 2.1497 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 793: Training Loss = 0.0008 | Test Loss = 2.1524 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 794: Training Loss = 0.0008 | Test Loss = 2.1539 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 795: Training Loss = 0.0008 | Test Loss = 2.1542 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 796: Training Loss = 0.0008 | Test Loss = 2.1537 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 797: Training Loss = 0.0008 | Test Loss = 2.1537 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.9000 | Mean Retain Acc = 0.9267 | Feasible = True
+Epoch 798: Training Loss = 0.0008 | Test Loss = 2.1551 | Training Acc = 1.0000 | Test Acc = 0.7722 | Best Test Acc = 0.8028
+  Selection metrics: Forget Acc = 0.0000 | Min Retain Acc = 0.8833 | Mean Retain Acc = 0.9233 | Feasible = True
+Epoch 799: Training Loss = 0.0008 | Test Loss = 2.1582 | Training Acc = 1.0000 | Test Acc = 0.7694 | Best Test Acc = 0.8028
+Restored best checkpoint from Epoch 147 using min_retain selection
+Class 0: 0.9500 (57/60)
+Class 1: 0.9833 (59/60)
+Class 2: 0.0000 (0/60)
+Class 3: 0.9667 (58/60)
+Class 4: 0.9500 (57/60)
+Class 5: 0.9667 (58/60)
+Generating t-SNE visualization for test data:
+Saved best continual-learning checkpoint to ./Log_archive/continual_epoch18_lr_20261113/0.02/model.pth
