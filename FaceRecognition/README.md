@@ -35,3 +35,16 @@ bash run_baseline_continual.sh
 ```
 bash run_continual.sh
 ```
+
+## Reproduce Figure 3g
+
+Figure 3g compares per-identity accuracy for RM and RM-DLoRA across Learn, Unlearn and Continual Learn. The [plotting script](figure_3g/plot_accuracy.py) reads the [reported accuracy values](figure_3g/accuracy_data.csv), rounded to two decimal places. ID 5 is introduced during Continual Learn and is plotted as zero in the two earlier panels.
+
+From the repository root, run:
+
+```bash
+python -m pip install numpy==1.26.4 matplotlib==3.10.3
+python FaceRecognition/figure_3g/plot_accuracy.py
+```
+
+The script writes `FaceRecognition/figure_3g/outputs/Figure_3g.pdf`. Use `--output DIRECTORY` to choose another output directory.
